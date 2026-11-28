@@ -1,0 +1,19 @@
+{
+  "image": "localhost/strukturbo-nautobot:3.2.8-first-contact-c7f03b791694f08b",
+  "image_id": "sha256:c7f03b791694f08bb7896213da1f0f38faacc154c7bc99033c9a7ecb26dd4c1e",
+  "manifest_digest": "sha256:12aba4371aa6db4d7b6583f59d378fa7027ce13010dc9a76aac7db916d84b019",
+  "archive": {
+    "file": "nautobot-first-contact-c7f03b791694f08b.oci",
+    "sha256": "d4a0d59d7487d0987794654b9135d87d2f9801bf4e94b27608ee6015468c967d",
+    "size": 352192512
+  },
+  "wheel_sha256": "6dbd02a15463892200e06a1b3280578ffaa486684d2b00117327990945d2c24e",
+  "containers_recipe_commit": "3d074ee867e13085813015e7f4f6921c0eea1d01",
+  "mode": "local-evidence-first-contact-candidate",
+  "core_version": "3.2.8",
+  "app_version": "0.5.0",
+  "source_commit": "4ee92f6be3312ab752f50ee37ffd257fd017b7b4",
+  "source_tree": "5aa71ed277a6d5bb587ec920b12d36c9d614a9ed",
+  "base_image_id": "sha256:82b16ffd79c4058ec43dc19f193c76a29896c4a990f46c710d6ae8bbba46bb09",
+  "app_source_sha256": "82f2789f9f226f2566df9b7ffeab09e0e0eb9276f4842f99e47c2760f7094e69"
+}

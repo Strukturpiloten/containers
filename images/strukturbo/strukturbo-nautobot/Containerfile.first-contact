@@ -1,0 +1,24 @@
+# Offline candidate extension of the exact retained 0.4.0 runtime.
+# Use only the reviewed wheel, source provenance and verify-image.py in context.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+USER 0
+ARG WHEEL_SHA256
+ARG BOOTSTRAP_REVISION
+ARG RECIPE_REVISION
+LABEL org.opencontainers.image.revision="${RECIPE_REVISION}" \
+      org.opencontainers.image.source="https://github.com/Strukturpiloten/containers" \
+      io.strukturbo.app.revision="${BOOTSTRAP_REVISION}" \
+      io.strukturbo.runtime.scope="retained-first-contact-candidate"
+COPY nautobot_strukturbo-0.5.0-py3-none-any.whl /tmp/registry-wheels/
+COPY --chmod=0644 provenance.json /usr/share/strukturpiloten/strukturbo-nautobot.json
+COPY verify-image.py /tmp/verify-image.py
+RUN printf '%s  %s\n' "${WHEEL_SHA256}" /tmp/registry-wheels/nautobot_strukturbo-0.5.0-py3-none-any.whl | sha256sum -c - \
+    && python -c "import json,sys; from importlib.metadata import version; from pathlib import Path; r=json.loads(Path('/usr/share/strukturpiloten/strukturbo-nautobot.json').read_text()); assert version('nautobot') == '3.2.8' and version('nautobot-strukturbo') == '0.4.0' and r['sourceCommit'] == sys.argv[1] and r['versions']['nautobot-strukturbo'] == '0.5.0'" "${BOOTSTRAP_REVISION}" \
+    && python -m pip install --no-cache-dir --no-deps --no-index /tmp/registry-wheels/nautobot_strukturbo-0.5.0-py3-none-any.whl \
+    && python -m pip check \
+    && python /tmp/verify-image.py \
+    && rm -rf /tmp/registry-wheels /tmp/verify-image.py
+USER 999:999
+RUN test -r /usr/share/strukturpiloten/strukturbo-nautobot.json
