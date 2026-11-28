@@ -1,0 +1,9 @@
+{
+  "repository": "Strukturpiloten/strukturbo-bootstrap",
+  "sourceCommit": "4ee92f6be3312ab752f50ee37ffd257fd017b7b4",
+  "sourceTree": "5aa71ed277a6d5bb587ec920b12d36c9d614a9ed",
+  "appVersion": "0.5.0",
+  "baseImageID": "sha256:82b16ffd79c4058ec43dc19f193c76a29896c4a990f46c710d6ae8bbba46bb09",
+  "baseManifestDigest": "sha256:9e11cd69fb154b237b26e4be612f4d3543134c6947933716d98dc6efad7e4c35",
+  "baseArchiveSHA256": "2c92d2287a54a3373d5486c8eeb281c51476a7c745b89fedc69d6dd09963b8f3"
+}
