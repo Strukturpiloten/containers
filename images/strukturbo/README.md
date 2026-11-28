@@ -89,3 +89,22 @@ The recipe preserves the unprivileged runtime user, Entrypoint and Cmd of the
 verified base. The existing catalogue recipe, image publication, source pin
 and live deployment contract are unchanged. This separate candidate carries
 no GHCR-hosted release claim or live selection.
+
+## Retained first-contact candidate 0.5.0
+
+[Containerfile.first-contact](strukturbo-nautobot/Containerfile.first-contact)
+extends the exact retained 0.4.0 image and keeps Nautobot at 3.2.8.
+[The source pin](strukturbo-nautobot/first-contact-source.json) records the
+published Bootstrap commit, tree and base OCI identities. Use the pinned
+private source through the supported host acquisition path. Verify the
+retained base archive before importing it and verify the local image by
+configuration ID. Its transport manifest digest comes from the verified
+archive.
+
+Use the existing offline wheel-extension workflow with a build context
+containing the candidate recipe, the 0.5.0 wheel, its source and package
+provenance, and `verify-image.py`. Supply the exact base image ID,
+`WHEEL_SHA256`, `BOOTSTRAP_REVISION` and `RECIPE_REVISION`, with
+`--pull=never --network=none`. The installed version provenance must be
+readable by UID 999. Retain the OCI archive and its [candidate pin](strukturbo-nautobot/first-contact-candidate.json).
+The existing catalogue and GitOps selection remain separate.
