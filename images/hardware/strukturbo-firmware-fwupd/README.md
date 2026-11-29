@@ -9,26 +9,30 @@ object from standard input. Every result includes `schemaVersion`, `provider`,
 ```
 
 The runner supplies the host fwupd daemon's system bus socket and disables
-networking in the container. Assessment uses the daemon's current local metadata
-and enumerates every component. Prerequisites and release metadata determine
-applicability, including for system firmware using UEFI capsules. A cabinet must
-have one unambiguous advertised SHA-256 and a usable HTTPS source. Results
-reference the cabinet by digest. The controller and runner supply the approved
-catalogue-to-location mapping.
+networking in the container. The provider uses the fwupd 2.1.9 D-Bus interface,
+which preserves release lookup errors. It reports metadata failures, device
+inhibits and pending activation as assessment failures so a vendor updater
+cannot take over fwupd-owned hardware. Results reference applicable cabinets
+by SHA-256. The controller and runner supply the approved catalogue mapping.
 
-Provider overlap uses a PCI alias only when fwupd identifies the address or its
-subsystem-qualified PCI identity uniquely matches a sysfs device.
+Assessment reports a PCI alias when fwupd provides it or the subsystem-qualified
+identity uniquely matches a sysfs device. Post-activation readback identifies
+the device by its unique fwupd DeviceId and retains the approved component
+identity even if its PCI address moved.
 
-Apply and verify take the exact ordered plan step's component, previous version,
-target version, activation, dependencies and payload descriptor. Apply uses the
-read-only cabinet mounted at `/payload/firmware`, checks its digest and supported
-device GUID and version, and invokes `fwupdmgr local-install` for the selected
-device ID. The runner grants one invocation after a durable controller intent.
-An uncertain invocation requires running version readback and controller
-recovery. Tool success acknowledges the request. Verification requires the
-running target version after the required activation.
+Apply requires the exact approved step and its current applicable release.
+It copies the cabinet from `/payload/firmware` into a sealed RAM file and checks
+the approved digest. It passes the same sealed file to the daemon for cabinet
+inspection and install. The archive must name one firmware component and one
+release, and the daemon must identify one compatible device with no composite
+or multi-release queue. The runner grants one invocation after recording its
+intent. An uncertain invocation requires running-version readback and
+controller recovery. A successful install acknowledges the request.
+Verification reads the running target version after activation.
 
-Capsules need a working firmware ESRT and a qualified EFI System Partition path
-supported by the host daemon. This image supplies no daemon service, automatic
-reboot or partition mounting. Runtime checks use disposable fixtures. Physical
-plugin, capsule and platform qualification is separate.
+Device eligibility comes from fwupd and includes UEFI capsules where qualified.
+Capsules require a working firmware ESRT and a qualified EFI System Partition
+path configured for the host daemon. This image supplies no daemon service,
+automatic reboot or partition mounting. Disposable runtime checks use the
+fwupd test plugin. Physical devices and activation mechanisms require separate
+qualification.
