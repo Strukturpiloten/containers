@@ -361,7 +361,7 @@
       "additionalProperties": false,
       "required": ["role"],
       "properties": {
-        "role": {"enum": ["builder", "discovery", "admin", "provisioning", "lab-authority", "fwupd"]}
+        "role": {"enum": ["builder", "discovery", "admin", "provisioning", "lab-authority", "fwupd", "nvidia-provider"]}
       }
     }
   }

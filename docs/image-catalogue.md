@@ -46,6 +46,7 @@ Lifecycle is repository policy. Registry availability and runtime coverage requi
 | docker-ubuntu-26.04-rootless | maintained | isolated-test | 2026-10-27 | unknown | unknown | unknown |
 | nextcloud-notifypush | maintained | production | 2026-12-31 | unknown | unknown | unknown |
 | nextcloud-phpfpm | maintained | production | 2026-12-31 | unknown | unknown | unknown |
+| nvidia-networking | experimental | isolated-test | 2027-02-28 | unknown | unknown | unknown |
 | podman-5.4-rootful | legacy | isolated-test | 2026-12-31 | unknown | unknown | unknown |
 | podman-5.4-rootless | legacy | isolated-test | 2026-12-31 | unknown | unknown | unknown |
 | podman-5.5-rootful | legacy | isolated-test | 2026-12-31 | unknown | unknown | unknown |

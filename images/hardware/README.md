@@ -11,7 +11,7 @@ These generic Fedora 44 tool images support the separately maintained Strukturbo
 | [strukturbo-hardware-admin](strukturbo-hardware-admin/container.yaml) | Shell, DNS, routing, SSH client and packet diagnostics | linux/amd64 |
 | [strukturbo-firmware-fwupd](strukturbo-firmware-fwupd/README.md) | Scoped fwupd maintenance provider | linux/amd64 |
 
-These images are experimental, admitted only for isolated tests, and excluded from scheduled builds. Local qualification does not establish GHCR publication, firmware compatibility, HTTP boot, disk safety on physical hardware or production admission. The firmware provider requires an authorized maintenance runner with a qualified host daemon.
+These images are experimental, admitted only for isolated tests, and excluded from scheduled builds. Local qualification does not establish GHCR publication, firmware compatibility, HTTP boot, disk safety on physical hardware or production admission. The general-purpose images include no target OS installer. The fwupd provider requires an authorized maintenance runner with a qualified host daemon. The [NVIDIA Networking provider](nvidia-networking/README.md) uses locally supplied vendor tools and images.
 
 ## Source and updates
 
