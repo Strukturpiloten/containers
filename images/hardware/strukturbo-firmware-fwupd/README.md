@@ -13,7 +13,7 @@ networking in the container. Assessment uses the daemon's current local metadata
 and enumerates every component. Prerequisites and release metadata determine
 applicability, including for system firmware using UEFI capsules. A cabinet must
 have one unambiguous advertised SHA-256 and a usable HTTPS source. Results
-reference the cabinet by digest; the controller and runner supply the approved
+reference the cabinet by digest. The controller and runner supply the approved
 catalogue-to-location mapping.
 
 Provider overlap uses a PCI alias only when fwupd identifies the address or its
@@ -25,7 +25,7 @@ read-only cabinet mounted at `/payload/firmware`, checks its digest and supporte
 device GUID and version, and invokes `fwupdmgr local-install` for the selected
 device ID. The runner grants one invocation after a durable controller intent.
 An uncertain invocation requires running version readback and controller
-recovery. A tool success acknowledges the request; verification requires the
+recovery. Tool success acknowledges the request. Verification requires the
 running target version after the required activation.
 
 Capsules need a working firmware ESRT and a qualified EFI System Partition path
