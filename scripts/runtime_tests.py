@@ -601,6 +601,28 @@ def _hardware(ctx: RuntimeContext, profile: dict[str, Any]) -> None:
     }
     role = profile["role"]
     options = ("--read-only", "--network=none", "--cap-drop=all", "--security-opt=no-new-privileges")
+    if role == "nvidia-provider":
+        request = '{"schemaVersion":"strukturbo.firmware-provider/v1"}'
+        output = ctx.run(
+            "NVIDIA provider empty isolated inventory",
+            "-c",
+            'printf "%s" "$1" | python3 /usr/lib/strukturbo/nvidia-provider.py assess',
+            "provider",
+            request,
+            options=(*options, "--entrypoint=/bin/sh", "--tmpfs=/sys/bus/pci/devices:ro"),
+        )
+        ctx.assert_equal(
+            "NVIDIA provider assessment",
+            json.loads(output),
+            {
+                "schemaVersion": "strukturbo.firmware-provider/v1",
+                "provider": "nvidia-networking",
+                "operation": "assess",
+                "status": "ok",
+                "components": [],
+            },
+        )
+        return
     if role == "fwupd":
         ctx.run("fwupd provider entrypoint", "--help", options=options)
         options = (*options, "--entrypoint", "/bin/sh")

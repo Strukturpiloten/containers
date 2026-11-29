@@ -260,6 +260,7 @@ class PlanningTests(unittest.TestCase):
             "strukturbo-hardware-admin",
             "strukturbo-firmware-fwupd",
             "strukturbo-provisioning",
+            "nvidia-networking",
             "strukturbo-provisioning-lab-authority",
         }
         for event in ("schedule", "push", "pull_request", "merge_group", "workflow_dispatch"):
