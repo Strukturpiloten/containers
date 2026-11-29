@@ -258,9 +258,7 @@ class PlanningTests(unittest.TestCase):
             "strukturbo-hardware-builder",
             "strukturbo-hardware-discovery",
             "strukturbo-hardware-admin",
-            "strukturbo-firmware-fwupd",
             "strukturbo-provisioning",
-            "nvidia-networking",
             "strukturbo-provisioning-lab-authority",
         }
         for event in ("schedule", "push", "pull_request", "merge_group", "workflow_dispatch"):
@@ -279,6 +277,27 @@ class PlanningTests(unittest.TestCase):
                 for matrix in matrices:
                     self.assertTrue(held_names.isdisjoint(entry["name"] for entry in matrix["include"]))
                 self.assertIn("strukturbo-nautobot", engine._plan_summary(plan))
+
+    def test_firmware_provider_targeted_staging_is_one_image_without_main_tags(self) -> None:
+        images = engine._load_images()
+        ref = "staging/firmware-providers-v0.1"
+        for name in ("nvidia-networking", "strukturbo-firmware-fwupd"):
+            options = engine.PlanOptions("workflow_dispatch", ref, "main", None, "c" * 40, None, "image", name)
+            with self.subTest(image=name):
+                plan = engine._build_plan(images, options)
+                self.assertEqual([entry["name"] for entry in plan["images"]], [name])
+                self.assertEqual(
+                    [(entry["name"], entry["arch"]) for entry in plan["smokeBuildMatrix"]["include"]],
+                    [(name, "amd64")],
+                )
+                self.assertEqual(plan["payloadMatrix"], {"include": []})
+                self.assertEqual(plan["selection"]["githubActionsHeldImages"], [])
+                self.assertEqual(
+                    engine.promotion_tags(
+                        event_name=options.event_name, ref_name=ref, default_branch="main", sha="c" * 40
+                    ),
+                    ["staging-firmware-providers-v0.1"],
+                )
 
     def test_manual_exact_and_family_selection_do_not_override_hold(self) -> None:
         for scope, target in (("image", "strukturbo-nautobot"), ("family", "strukturbo")):
