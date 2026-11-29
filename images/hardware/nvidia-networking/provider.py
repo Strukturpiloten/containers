@@ -51,6 +51,11 @@ ED25519_SPKI_PREFIX = bytes.fromhex("302a300506032b6570032100")
 VPD_END_TAG = 0x78
 VPD_READ_ONLY_TAG = 0x90
 VPD_FIELDS = (b"PN", b"EC", b"SN")
+# Linux UAPI (include/uapi/linux/fcntl.h, x86-64). Some Python builds omit
+# these names even when the running kernel supports sealing.
+LINUX_F_ADD_SEALS = 1033
+LINUX_F_GET_SEALS = 1034
+LINUX_REQUIRED_SEALS = 0x000F  # F_SEAL_SEAL | F_SEAL_SHRINK | F_SEAL_GROW | F_SEAL_WRITE
 type JSONObject = dict[str, Any]
 
 
@@ -79,14 +84,21 @@ def read_regular(path: Path, maximum: int) -> bytes:
 @contextlib.contextmanager
 def sealed(data: bytes) -> Iterator[tuple[str, int]]:
     """Pass an immutable byte snapshot to Flint or OpenSSL."""
-    fd = os.memfd_create("firmware-provider-input", os.MFD_ALLOW_SEALING | os.MFD_CLOEXEC)
+    try:
+        fd = os.memfd_create("firmware-provider-input", os.MFD_ALLOW_SEALING | os.MFD_CLOEXEC)
+    except (AttributeError, OSError) as exc:
+        raise RefusalError("Cannot create an immutable firmware snapshot with memfd") from exc
     with os.fdopen(fd, "w+b") as handle:
         handle.write(data)
         handle.flush()
         handle.seek(0)
-        fcntl.fcntl(
-            fd, fcntl.F_ADD_SEALS, fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL
-        )
+        try:
+            fcntl.fcntl(fd, LINUX_F_ADD_SEALS, LINUX_REQUIRED_SEALS)
+            seals = fcntl.fcntl(fd, LINUX_F_GET_SEALS)
+        except OSError as exc:
+            raise RefusalError("Cannot enforce immutable firmware snapshot seals") from exc
+        if seals & LINUX_REQUIRED_SEALS != LINUX_REQUIRED_SEALS:
+            raise RefusalError("Kernel did not report all required firmware snapshot seals")
         yield f"/proc/self/fd/{fd}", fd
 
 

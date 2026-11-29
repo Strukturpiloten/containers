@@ -1,9 +1,12 @@
 """Synthetic NVIDIA provider workflows with a pinned signed fixture."""
 
 import copy
+import errno
+import fcntl
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -25,6 +28,36 @@ def vpd(**fields: str) -> bytes:
     """Encode the fixture PCI VPD read-only resource."""
     contents = b"".join(key.encode() + bytes([len(value)]) + value.encode() for key, value in fields.items())
     return b"\x90" + len(contents).to_bytes(2, "little") + contents + b"\x78"
+
+
+class NvidiaSnapshotTest(unittest.TestCase):
+    def test_kernel_enforces_immutability_without_python_seal_constants(self) -> None:
+        with patch.dict(vars(fcntl)):
+            for name in ("F_ADD_SEALS", "F_GET_SEALS", "F_SEAL_SEAL", "F_SEAL_SHRINK", "F_SEAL_GROW", "F_SEAL_WRITE"):
+                vars(fcntl).pop(name, None)
+            with provider.sealed(IMAGE) as (path, fd):
+                with self.assertRaises(PermissionError):
+                    os.pwrite(fd, b"x", 0)
+                for size in (0, len(IMAGE) + 1):
+                    with self.assertRaises(PermissionError):
+                        os.ftruncate(fd, size)
+                self.assertEqual(Path(path).read_bytes(), IMAGE)
+
+    def test_does_not_expose_snapshot_if_kernel_refuses_sealing(self) -> None:
+        with (
+            patch.object(fcntl, "fcntl", side_effect=OSError(errno.EINVAL, "unsupported")),
+            self.assertRaisesRegex(provider.RefusalError, "Cannot enforce immutable firmware snapshot seals"),
+            provider.sealed(IMAGE),
+        ):
+            self.fail("Unsealed snapshot was exposed")
+
+    def test_does_not_expose_snapshot_without_all_seals_in_readback(self) -> None:
+        with (
+            patch.object(fcntl, "fcntl", side_effect=[0, 0]),
+            self.assertRaisesRegex(provider.RefusalError, "Kernel did not report all required"),
+            provider.sealed(IMAGE),
+        ):
+            self.fail("Snapshot with incomplete seals was exposed")
 
 
 class NvidiaProviderTest(unittest.TestCase):
