@@ -6,7 +6,7 @@ image: ghcr.io/strukturpiloten/strukturbo-firmware-fwupd
 title: Strukturbo fwupd firmware provider
 description: Scoped fwupd firmware assessment, approved installation and version readback
 build:
-  githubActions: false
+  githubActions: true
   context: .
   containerfile: images/hardware/strukturbo-firmware-fwupd/Containerfile
   architectures:
