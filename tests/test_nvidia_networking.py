@@ -176,13 +176,19 @@ class NvidiaProviderTest(unittest.TestCase):
         self.assertEqual(observed["updates"][0]["activation"], "reboot")
         self.assertEqual(provider.handle("apply", self.request)["status"], "write-accepted")
         self.flash = TARGET
-        self.assertEqual(provider.handle("verify", self.request)["status"], "not-at-target")
+        self.assertEqual(
+            provider.handle("verify", self.request),
+            {"status": "not-at-target", "runningVersion": PREVIOUS, "component": self.request["component"]},
+        )
         with self.assertRaisesRegex(provider.RefusalError, "flash identity"):
             provider.handle("apply", self.request)
         self.assertEqual(sum(args[-1] == "burn" for args in self.calls), 1)
         (self.rdma / "fw_ver").write_text(TARGET)
         self.device.rename(self.device.with_name("0000:04:00.0"))
-        self.assertEqual(provider.handle("verify", self.request), {"status": "verified", "runningVersion": TARGET})
+        self.assertEqual(
+            provider.handle("verify", self.request),
+            {"status": "verified", "runningVersion": TARGET, "component": self.request["component"]},
+        )
         self.assertEqual(self.assessment()["status"], "up-to-date")
         with self.assertRaisesRegex(provider.RefusalError, "predecessor"):
             provider.handle("apply", self.request)
@@ -190,14 +196,19 @@ class NvidiaProviderTest(unittest.TestCase):
     def test_catalog_read_only_and_wrong_predecessor_do_not_enable_write(self) -> None:
         for mutation in (
             {"mode": "image-only", "activation": None},
-            {"fromVersions": ["2.0.0"]},
+            {"mode": "write-qualified", "activation": "reboot", "fromVersions": ["2.0.0"]},
         ):
             with self.subTest(mode=mutation):
                 self.entry["qualification"].update(mutation)
                 self.sign()
                 observed = self.assessment()
                 self.assertTrue(json.loads(observed["diagnostics"])["candidate"]["imageVerified"])
-                self.assertEqual(json.loads(observed["diagnostics"])["reason"], "write-path-unqualified")
+                expected = (
+                    "write-path-unqualified"
+                    if mutation.get("mode") == "image-only"
+                    else "unsupported-direct-transition"
+                )
+                self.assertEqual(json.loads(observed["diagnostics"])["reason"], expected)
                 self.assertEqual(observed["updates"], [])
                 with self.assertRaisesRegex(provider.RefusalError, "No exact write-qualified"):
                     provider.handle("apply", self.request)
@@ -245,13 +256,16 @@ class NvidiaProviderTest(unittest.TestCase):
         (self.device / "vpd").write_bytes(vpd(SN="other-fixture", PN="FIXTURE-BOARD", EC="A5"))
         with self.assertRaisesRegex(provider.RefusalError, "absent or ambiguous"):
             provider.handle("apply", self.request)
-        self.assertEqual(provider.handle("verify", self.request)["status"], "unavailable")
+        self.assertEqual(provider.handle("verify", self.request), {"status": "unavailable", "runningVersion": None})
         self.assertEqual(self.calls, [])
 
     def test_uncertain_vendor_exit_stays_unverified(self) -> None:
         self.burn_status = 7
         self.assertEqual(provider.handle("apply", self.request)["status"], "unknown")
-        self.assertEqual(provider.handle("verify", self.request)["status"], "not-at-target")
+        self.assertEqual(
+            provider.handle("verify", self.request),
+            {"status": "not-at-target", "runningVersion": PREVIOUS, "component": self.request["component"]},
+        )
 
     def test_strict_wire_fields_for_actionable_and_unavailable_identity(self) -> None:
         required = {"id", "matchKeys", "runningVersion", "status", "updates", "diagnostics"}
@@ -266,3 +280,28 @@ class NvidiaProviderTest(unittest.TestCase):
         self.assertEqual(set(row), required)
         self.assertEqual(row["status"], "assessment-failed")
         self.assertEqual(row["updates"], [])
+
+    def test_ordering_refuses_downgrade_and_recognizes_numeric_equality(self) -> None:
+        for version, status, reason in (
+            ("2.10.0", "unsupported", "newer-installed"),
+            ("02.09.00", "up-to-date", None),
+            ("2.2.0", "unsupported", "unsupported-direct-transition"),
+        ):
+            with self.subTest(version=version):
+                (self.rdma / "fw_ver").write_text(version)
+                row = self.assessment()
+                self.assertEqual(row["status"], status)
+                self.assertEqual(json.loads(row["diagnostics"]).get("reason"), reason)
+                self.assertEqual(row["updates"], [])
+        self.assertFalse(any(args[-1] == "burn" for args in self.calls))
+        self.entry["qualification"]["fromVersions"] = ["2.10.0"]
+        self.sign()
+        with self.assertRaisesRegex(provider.RefusalError, "predecessors must be older"):
+            self.assessment()
+
+    def test_verify_does_not_echo_unmatched_or_duplicate_stable_identity(self) -> None:
+        duplicate = self.device.parent / "0000:05:00.0"
+        import shutil  # noqa: PLC0415 -- Only the duplicate-inventory fixture needs a tree copy.
+
+        shutil.copytree(self.device, duplicate)
+        self.assertEqual(provider.handle("verify", self.request), {"status": "unavailable", "runningVersion": None})

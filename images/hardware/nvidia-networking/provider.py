@@ -189,6 +189,10 @@ def validate_entry(entry: JSONObject) -> None:
         or not 0 < payload["bytes"] <= MAX_IMAGE
     ):
         raise RefusalError("Invalid catalog payload pins")
+    if "tool" in entry:
+        tool = entry["tool"]
+        if tool["sha256"] != TOOL_SHA256 or tool["version"] != TOOL_VERSION:
+            raise RefusalError("Signed catalog tool differs from the pinned NVIDIA executable")
     if (
         policy["mode"] not in ("image-only", "write-qualified")
         or not isinstance(policy["fromVersions"], list)
@@ -203,6 +207,10 @@ def validate_entry(entry: JSONObject) -> None:
         not policy["fromVersions"] or not policy["evidence"] or policy["activation"] not in ACTIVATIONS
     ):
         raise RefusalError("Incomplete write qualification")
+    if policy["mode"] == "write-qualified" and any(
+        version_parts(value) >= version_parts(entry["targetVersion"]) for value in policy["fromVersions"]
+    ):
+        raise RefusalError("Write-qualified predecessors must be older than the target")
 
 
 def vpd_read_only(block: bytes) -> dict[str, str]:
@@ -409,15 +417,31 @@ def selector_matches(device: JSONObject, match: JSONObject) -> bool:
     return all(device[key] == match[key] for key in fields) and device["boardRevision"] in match["boardRevisions"]
 
 
+def version_parts(version: str) -> tuple[int, ...]:
+    """Compare the three decimal firmware version components numerically."""
+    return tuple(map(int, version.split(".")))
+
+
+def transition(entry: JSONObject, running: str) -> str:
+    """Classify a running version against the signed catalog and target."""
+    current, target = version_parts(running), version_parts(entry["targetVersion"])
+    if current == target:
+        return "up-to-date"
+    if current > target:
+        return "newer-installed"
+    policy = entry["qualification"]
+    if policy["mode"] == "image-only":
+        return "image-only"
+    if current not in {version_parts(value) for value in policy["fromVersions"]}:
+        return "unsupported-direct-transition"
+    return "write-qualified"
+
+
 def approved_update(entry: JSONObject, running: str) -> JSONObject | None:
     """Return an executable update only for a qualified predecessor and target."""
-    if not VERSION.fullmatch(entry["targetVersion"]) or tuple(map(int, running.split("."))) >= tuple(
-        map(int, entry["targetVersion"].split("."))
-    ):
+    if transition(entry, running) != "write-qualified":
         return None
     policy = entry["qualification"]
-    if policy["mode"] != "write-qualified" or running not in policy["fromVersions"]:
-        return None
     descriptor = entry["payload"]
     return {
         "targetVersion": entry["targetVersion"],
@@ -454,8 +478,11 @@ def assess_device(device: JSONObject, entries: list[JSONObject]) -> JSONObject: 
         return {**device, "status": "unsupported", "reason": reason, "updates": []}
     entry = matched[0]
     candidate = {"reference": entry["payload"]["reference"], "targetVersion": entry["targetVersion"]}
-    if device["runningVersion"] == entry["targetVersion"]:
+    classification = transition(entry, device["runningVersion"])
+    if classification == "up-to-date":
         return {**device, "status": "up-to-date", "candidate": candidate, "updates": []}
+    if classification == "newer-installed":
+        return {**device, "status": "unsupported", "reason": classification, "candidate": candidate, "updates": []}
     try:
         check_tool()
         with sealed(payload_bytes(entry["payload"])) as (path, fd):
@@ -476,7 +503,7 @@ def assess_device(device: JSONObject, entries: list[JSONObject]) -> JSONObject: 
         return {
             **device,
             "status": "unsupported",
-            "reason": "write-path-unqualified",
+            "reason": "write-path-unqualified" if classification == "image-only" else classification,
             "candidate": candidate,
             "updates": [],
         }
@@ -528,7 +555,11 @@ def verify(request: JSONObject, devices: list[JSONObject]) -> JSONObject:
     if len(matches) != 1:
         return {"status": "unavailable", "runningVersion": None}
     running = matches[0]["runningVersion"]
-    return {"status": "verified" if running == request["targetVersion"] else "not-at-target", "runningVersion": running}
+    return {
+        "status": "verified" if running == request["targetVersion"] else "not-at-target",
+        "runningVersion": running,
+        "component": request["component"],
+    }
 
 
 def handle(operation: str, request: JSONObject) -> JSONObject:
