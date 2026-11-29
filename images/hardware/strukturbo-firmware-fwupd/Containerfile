@@ -1,0 +1,13 @@
+ARG FEDORA_IMAGE
+FROM ${FEDORA_IMAGE}
+RUN dnf --assumeyes install --setopt=install_weak_deps=False fwupd python3 \
+    && dnf clean all && rm -rf /var/cache/dnf /var/log/dnf* \
+    && mkdir -p /usr/share/strukturbo \
+    && rpm -qa --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' | sort > /usr/share/strukturbo/packages.txt
+COPY images/hardware/strukturbo-firmware-fwupd/provider.py /usr/libexec/strukturbo-fwupd-provider
+ARG OCI_REVISION=""
+ARG OCI_VERSION=""
+LABEL org.opencontainers.image.source="https://github.com/Strukturpiloten/containers" \
+      org.opencontainers.image.revision="${OCI_REVISION}" \
+      org.opencontainers.image.version="${OCI_VERSION}"
+ENTRYPOINT ["/usr/bin/python3", "/usr/libexec/strukturbo-fwupd-provider"]

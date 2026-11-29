@@ -3490,6 +3490,38 @@
         "reason": "No successful build result supplied.",
         "status": "unknown"
       },
+      "image": "ghcr.io/strukturpiloten/strukturbo-firmware-fwupd",
+      "lifecycle": {
+        "admission": "isolated-test",
+        "requiredRuntimeProfiles": [
+          "hardware"
+        ],
+        "reviewAfter": "2026-12-31",
+        "state": "experimental",
+        "supportBoundary": "Disposable daemon qualification; physical firmware and capsule activation need device qualification."
+      },
+      "name": "strukturbo-firmware-fwupd",
+      "registry": {
+        "status": "unknown"
+      },
+      "runtimeCoverage": {
+        "amd64": {
+          "hardware": {
+            "checks": [],
+            "status": "unknown"
+          }
+        }
+      },
+      "version": "v0.1.0"
+    },
+    {
+      "architectures": [
+        "amd64"
+      ],
+      "build": {
+        "reason": "No successful build result supplied.",
+        "status": "unknown"
+      },
       "image": "ghcr.io/strukturpiloten/strukturbo-hardware-admin",
       "lifecycle": {
         "admission": "isolated-test",
