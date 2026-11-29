@@ -16,6 +16,9 @@ have one unambiguous advertised SHA-256 and a usable HTTPS source. Results
 reference the cabinet by digest; the controller and runner supply the approved
 catalogue-to-location mapping.
 
+Provider overlap uses a PCI alias only when fwupd identifies the address or its
+subsystem-qualified PCI identity uniquely matches a sysfs device.
+
 Apply and verify take the exact ordered plan step's component, previous version,
 target version, activation, dependencies and payload descriptor. Apply uses the
 read-only cabinet mounted at `/payload/firmware`, checks its digest and supported

@@ -111,3 +111,21 @@ class FwupdProviderTests(unittest.TestCase):
         self.uncertain_write = True
         self.assertEqual(provider.apply(self.request)["status"], "unknown")
         self.assertEqual(self.writes, 1)
+
+    def test_fwupd_pci_instance_id_requires_unique_full_sysfs_match(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, patch.object(provider, "PCI_DEVICES", Path(directory)):
+            self.device.pop("PhysicalId")
+            self.device["InstanceIds"] = [r"PCI\VEN_15B3&DEV_1003&SUBSYS_15B3F012", r"PCI\VEN_15B3&DEV_1003"]
+            for name in ("0000:01:00.0", "0000:02:00.0"):
+                path = Path(directory, name)
+                path.mkdir()
+                for field, value in {
+                    "vendor": "0x15b3",
+                    "device": "0x1003",
+                    "subsystem_vendor": "0x15b3",
+                    "subsystem_device": "0xf012" if name == "0000:01:00.0" else "0xf013",
+                }.items():
+                    (path / field).write_text(value)
+            self.assertEqual(provider.assess()["components"][0]["matchKeys"], ["pci:0000:01:00.0"])
+            Path(directory, "0000:02:00.0", "subsystem_device").write_text("0xf012")
+            self.assertEqual(provider.assess()["components"][0]["matchKeys"], [])

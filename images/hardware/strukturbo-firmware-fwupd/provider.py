@@ -19,6 +19,8 @@ PAYLOAD = Path("/payload/firmware")
 DEVICE_ID = re.compile(r"[0-9a-f]{40}")
 SHA = re.compile(r"[0-9a-f]{64}")
 PCI = re.compile(r"(?:^|[=/])([0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7])(?:$|/)")
+PCI_ID = re.compile(r"PCI\\VEN_([0-9A-F]{4})&DEV_([0-9A-F]{4})&SUBSYS_([0-9A-F]{4})([0-9A-F]{4})(?:&REV_[0-9A-F]{2})?")
+PCI_DEVICES = Path("/sys/bus/pci/devices")
 MAX_MESSAGE = 1024 * 1024
 FWUPD_NOTHING_TO_DO = 2
 
@@ -32,6 +34,8 @@ class FwupdError(ValueError):
 def fwupd(command: str, *args: str, no_updates: bool = False, install: bool = False) -> JSON:
     """Invoke the fixed fwupdmgr binary against the host bus."""
     options = ["--json", "--no-unreported-check", "--no-metadata-check", "--no-remote-check"]
+    if command == "get-devices":
+        options.append("--show-all")
     if install:
         options += ["--assume-yes", "--no-reboot-check"]
     # The binary and command names are fixed; identifiers are validated and paths are local.
@@ -76,6 +80,24 @@ def _flags(record: JSON) -> set[str]:
     return set(record.get("Flags", []))
 
 
+def _pci_alias(device: JSON) -> str | None:
+    ids = {match.groups() for value in device.get("InstanceIds", []) if (match := PCI_ID.fullmatch(value))}
+    if not ids:
+        return None
+    fields = ("vendor", "device", "subsystem_vendor", "subsystem_device")
+    matches = []
+    for path in PCI_DEVICES.glob("*"):
+        if not PCI.fullmatch(path.name):
+            continue
+        try:
+            observed = tuple((path / field).read_text().strip().removeprefix("0x").upper() for field in fields)
+        except OSError:
+            continue
+        if observed in ids:
+            matches.append(path.name)
+    return "pci:" + matches[0] if len(matches) == 1 else None
+
+
 def _identity(device: JSON) -> JSON:
     identifier = device.get("DeviceId", "")
     if not DEVICE_ID.fullmatch(identifier):
@@ -85,6 +107,8 @@ def _identity(device: JSON) -> JSON:
     physical = device.get("PhysicalId", "")
     if isinstance(physical, str) and (match := PCI.search(physical.lower())):
         matches.append("pci:" + match.group(1))
+    elif alias := _pci_alias(device):
+        matches.append(alias)
     return {"id": "fwupd:" + identifier, "matchKeys": matches}
 
 
