@@ -196,8 +196,8 @@ class NvidiaProviderTest(unittest.TestCase):
                 self.entry["qualification"].update(mutation)
                 self.sign()
                 observed = self.assessment()
-                self.assertTrue(observed["candidate"]["imageVerified"])
-                self.assertEqual(observed["reason"], "write-path-unqualified")
+                self.assertTrue(json.loads(observed["diagnostics"])["candidate"]["imageVerified"])
+                self.assertEqual(json.loads(observed["diagnostics"])["reason"], "write-path-unqualified")
                 self.assertEqual(observed["updates"], [])
                 with self.assertRaisesRegex(provider.RefusalError, "No exact write-qualified"):
                     provider.handle("apply", self.request)
@@ -215,7 +215,7 @@ class NvidiaProviderTest(unittest.TestCase):
                 self.entry = copy.deepcopy(original)
                 self.entry["match"][field] = replacement
                 self.sign()
-                self.assertEqual(self.assessment()["reason"], "no-exact-catalog-match")
+                self.assertEqual(json.loads(self.assessment()["diagnostics"])["reason"], "no-exact-catalog-match")
                 with self.assertRaisesRegex(provider.RefusalError, "No exact write-qualified"):
                     provider.handle("apply", self.request)
         self.assertEqual(self.calls, [])
@@ -252,3 +252,17 @@ class NvidiaProviderTest(unittest.TestCase):
         self.burn_status = 7
         self.assertEqual(provider.handle("apply", self.request)["status"], "unknown")
         self.assertEqual(provider.handle("verify", self.request)["status"], "not-at-target")
+
+    def test_strict_wire_fields_for_actionable_and_unavailable_identity(self) -> None:
+        required = {"id", "matchKeys", "runningVersion", "status", "updates", "diagnostics"}
+        row = self.assessment()
+        self.assertTrue(row["id"].startswith("nvidia-networking:"))
+        self.assertEqual(set(row), required | {"serial", "model", "subsystem", "psid"})
+        self.assertEqual(row["status"], "update-available")
+        self.assertEqual(json.loads(row["diagnostics"])["personality"], ["ethernet", "ethernet"])
+        (self.device / "vpd").write_bytes(vpd(PN="FIXTURE-BOARD", EC="A5"))
+        row = self.assessment()
+        self.assertTrue(row["id"].startswith("nvidia-networking:"))
+        self.assertEqual(set(row), required)
+        self.assertEqual(row["status"], "assessment-failed")
+        self.assertEqual(row["updates"], [])

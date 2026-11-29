@@ -36,6 +36,8 @@ TOOL_VERSION = "4.22.1-417"
 TOOL_SHA256 = "a0689c71b2236d3c046dfa5c8ec0eb7a7b93fff0e980915ba31d20aff6278861"
 MAX_IMAGE = 64 * 1024 * 1024
 MAX_CATALOG = 256 * 1024
+MAX_COMPONENTS = 128
+MAX_DIAGNOSTIC_REASON = 160
 MAX_SYSFS = 4096
 MAX_VPD_FIELD = 80
 BDF = re.compile(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]")
@@ -287,7 +289,11 @@ def identity(device: Path) -> JSONObject:
     running = read_sysfs(rdma / "fw_ver")
     if not re.fullmatch(r"[A-Za-z0-9_]{4,32}", psid) or not VERSION.fullmatch(running):
         raise RefusalError("Invalid running firmware identity")
+    if not {"PN", "EC", "SN"} <= vpd.keys():
+        raise RefusalError("PCI VPD lacks a part number, board revision or serial")
     model, revision, serial = (vpd[field] for field in ("PN", "EC", "SN"))
+    if serial.lower() in {"unknown", "n/a", "none", "000000"}:
+        raise RefusalError("PCI VPD has no stable serial")
     subsystem = f"{pci_field(device / 'subsystem_vendor')}:{pci_field(device / 'subsystem_device')}"
     ports = rdma / "ports"
     if {port.name for port in ports.iterdir()} != {"1", "2"}:
@@ -297,7 +303,7 @@ def identity(device: Path) -> JSONObject:
         raise RefusalError("Unknown port personality")
     pci = f"{pci_field(device / 'vendor')}:{pci_field(device / 'device')}"
     fields = [serial, model, subsystem, psid, revision, personality, pci]
-    identifier = "nvidia:" + hashlib.sha256(json.dumps(fields, separators=(",", ":")).encode()).hexdigest()
+    identifier = NAME + ":" + hashlib.sha256(json.dumps(fields, separators=(",", ":")).encode()).hexdigest()
     return {
         "id": identifier,
         "matchKeys": [f"pci:{device.name}"],
@@ -319,7 +325,7 @@ def inventory() -> Iterator[JSONObject]:
             continue
         if pci_field(device / "device") != "1003":
             yield {
-                "id": f"nvidia:unsupported:{device.name}",
+                "id": f"{NAME}:unsupported:{device.name}",
                 "matchKeys": [f"pci:{device.name}"],
                 "runningVersion": None,
                 "status": "unsupported",
@@ -330,7 +336,7 @@ def inventory() -> Iterator[JSONObject]:
             yield identity(device)
         except (OSError, ValueError, KeyError) as exc:
             yield {
-                "id": f"nvidia:unavailable:{device.name}",
+                "id": f"{NAME}:unavailable:{device.name}",
                 "matchKeys": [f"pci:{device.name}"],
                 "runningVersion": None,
                 "status": "assessment-failed",
@@ -546,18 +552,56 @@ def handle(operation: str, request: JSONObject) -> JSONObject:
     entries = catalog()
     if operation == "apply":
         return apply(request, devices, entries)
-    seen = {}
+    return {"status": "ok", "components": assessment_rows(devices, entries)}
+
+
+def assessment_rows(devices: list[JSONObject], entries: list[JSONObject]) -> list[JSONObject]:
+    """Project assessment findings onto the v1 controller's strict field set."""
+    if len(devices) > MAX_COMPONENTS:
+        raise RefusalError("NVIDIA inventory exceeds the provider limit")
+    seen: dict[str, int] = {}
     for item in devices:
         seen[item["id"]] = seen.get(item["id"], 0) + 1
-    results = []
+    result = []
     for item in devices:
         if seen[item["id"]] > 1:
-            results.append(
-                {**item, "status": "assessment-failed", "reason": "ambiguous-stable-identity", "updates": []}
+            alias = item["matchKeys"][0].removeprefix("pci:")
+            result.append(
+                {
+                    "id": f"{NAME}:unavailable:{alias}",
+                    "matchKeys": item["matchKeys"],
+                    "runningVersion": None,
+                    "status": "assessment-failed",
+                    "updates": [],
+                    "diagnostics": '{"reason":"ambiguous-stable-identity"}',
+                }
             )
-        else:
-            results.append(assess_device(item, entries))
-    return {"status": "ok", "components": results}
+            continue
+        assessed = assess_device(item, entries)
+        row = {
+            key: assessed[key]
+            for key in (
+                "id",
+                "matchKeys",
+                "runningVersion",
+                "status",
+                "updates",
+                "serial",
+                "model",
+                "subsystem",
+                "psid",
+            )
+            if key in assessed
+        }
+        details = {
+            key: assessed[key] for key in ("pci", "boardRevision", "personality", "candidate") if key in assessed
+        }
+        if "reason" in assessed:
+            details["reason"] = assessed["reason"][:MAX_DIAGNOSTIC_REASON]
+        if details:
+            row["diagnostics"] = json.dumps(details, ensure_ascii=True, separators=(",", ":"))
+        result.append(row)
+    return result
 
 
 def main() -> None:
@@ -575,12 +619,14 @@ def main() -> None:
         statuses = {
             "apply": "refused-before-write",
             "verify": "unavailable",
-            "assess": "failed",
+            "assess": "assessment-failed",
             "inspect-image": "failed",
         }
         result = {"status": statuses[operation], "diagnostics": str(exc)[:240]}
         if operation == "verify":
             result["runningVersion"] = None
+        elif operation == "assess":
+            result["components"] = []
     sys.stdout.write(
         json.dumps({"schemaVersion": SCHEMA, "provider": NAME, "operation": operation, **result}, allow_nan=False)
         + "\n"
