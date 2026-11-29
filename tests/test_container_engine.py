@@ -253,6 +253,11 @@ class PlanningTests(unittest.TestCase):
 
     def test_github_actions_hold_excludes_candidate_from_every_event_matrix(self) -> None:
         images = engine._load_images()
+        # The scratch CI manifests enable both providers for smoke builds.
+        # Supply their held configuration to this planner-policy test.
+        for image in images:
+            if image["name"] in {"nvidia-networking", "strukturbo-firmware-fwupd"}:
+                image["build"]["githubActions"] = False
         held_names = {
             "strukturbo-nautobot",
             "strukturbo-hardware-builder",
