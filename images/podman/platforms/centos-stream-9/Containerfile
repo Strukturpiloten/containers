@@ -2,6 +2,7 @@ ARG DISTRO_IMAGE
 
 FROM ${DISTRO_IMAGE}
 
+# Keep the file capabilities and modes that shadow-utils ships for the UID/GID mapping helpers.
 RUN set -eux; \
     dnf --assumeyes --refresh upgrade; \
     dnf --assumeyes install --setopt=install_weak_deps=False ca-certificates crun fuse-overlayfs iproute iptables podman procps-ng shadow-utils slirp4netns tar; \
@@ -25,9 +26,7 @@ RUN set -eux; \
     mkdir -p /etc/containers /var/lib/containers /run/user/1000 /home/podman/.config/containers /home/podman/.local/share/containers; \
     chown -R podman:podman /run/user/1000 /home/podman; \
     chmod 0755 /run/user; \
-    chmod 0700 /run/user/1000; \
-    if [ -x /usr/bin/newuidmap ]; then chmod u+s /usr/bin/newuidmap; fi; \
-    if [ -x /usr/bin/newgidmap ]; then chmod u+s /usr/bin/newgidmap; fi
+    chmod 0700 /run/user/1000
 
 COPY images/podman/platforms/centos-stream-9/containers.conf /etc/containers/containers.conf
 COPY images/podman/platforms/centos-stream-9/rootless-containers.conf /home/podman/.config/containers/containers.conf
