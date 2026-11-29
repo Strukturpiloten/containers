@@ -380,8 +380,14 @@ def _sealed_cabinet(digest: str) -> Iterator[int]:
         if not size or measured.hexdigest() != digest:
             msg = "Approved cabinet checksum mismatch"
             raise FwupdError(msg)
-        seals = fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL
-        fcntl.fcntl(fd, fcntl.F_ADD_SEALS, seals)
+        # Some CPython builds omit the constants from Linux's fcntl ABI.
+        seals = (
+            getattr(fcntl, "F_SEAL_WRITE", 0x08)
+            | getattr(fcntl, "F_SEAL_GROW", 0x04)
+            | getattr(fcntl, "F_SEAL_SHRINK", 0x02)
+            | getattr(fcntl, "F_SEAL_SEAL", 0x01)
+        )
+        fcntl.fcntl(fd, getattr(fcntl, "F_ADD_SEALS", 1033), seals)
         yield fd
     finally:
         os.close(fd)
