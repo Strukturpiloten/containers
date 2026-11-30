@@ -28,7 +28,7 @@ build:
       value: docker.io/networktocode/nautobot:3.2.10@sha256:b964c89a19f2da6cf63fcab9ce47bd54d8612da4f39acb18901f03addea19f43
       type: external-image
     DATABASE_IMAGE:
-      value: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie@sha256:04aba475dfd2ee7ad4a8ad22e77a3b5597cba7f48437ba014e9730e87d00ae4b
+      value: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie@sha256:1af62b4632729943943c9cbb1735ad9616b590c34e31c7cbf40a93078f2c2abd
       type: external-image
     REDIS_IMAGE:
       value: docker.io/library/redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
