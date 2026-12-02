@@ -1,0 +1,80 @@
+ARG DISTRO_IMAGE
+ARG BUILD_PAYLOAD_IMAGE
+FROM ${BUILD_PAYLOAD_IMAGE} AS payload
+FROM ${DISTRO_IMAGE} AS probe
+COPY images/docker/conformance/resource-probe.c /resource-probe.c
+COPY images/docker/conformance/build-probe.sh /build-probe.sh
+RUN sh /build-probe.sh debian-13
+
+FROM ${DISTRO_IMAGE}
+
+COPY --from=payload --chown=0:0 /payload/engine/ /usr/local/bin/
+COPY --from=payload --chown=0:0 /payload/rootless/ /usr/local/bin/
+COPY --from=payload --chown=0:0 /payload/provenance/ /usr/share/strukturpiloten/docker/
+COPY --from=probe /probe/ /usr/share/strukturpiloten/docker/
+COPY images/docker/conformance/start-systemd.sh /usr/local/bin/start-conformance-systemd
+COPY images/docker/upstream/start-rootless.sh /usr/local/bin/start-dockerd
+COPY images/docker/docker-29-8-1-conformance-rootless/docker.service /etc/systemd/user/docker.service
+RUN set -eux; \
+    export DEBIAN_FRONTEND=noninteractive; \
+    apt-get update; \
+    apt-get --yes upgrade; \
+    apt-get install --yes --no-install-recommends busybox ca-certificates curl dbus-user-session \
+      fuse-overlayfs iproute2 iptables libpam-systemd passwd procps slirp4netns systemd-sysv tar uidmap; \
+    groupadd --gid 1000 dockertest; \
+    useradd --uid 1000 --gid 1000 --create-home --home-dir /home/docker dockertest; \
+    printf 'dockertest:100000:65536\n' > /etc/subuid; \
+    printf 'dockertest:100000:65536\n' > /etc/subgid; \
+    chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap; \
+    install -d -o 1000 -g 1000 /home/docker/.local/share/docker /dockerlens-native; \
+    install -d /etc/systemd/system/user@1000.service.d /etc/systemd/system/multi-user.target.wants \
+      /etc/systemd/user/default.target.wants /var/lib/systemd/linger; \
+    touch /var/lib/systemd/linger/dockertest; \
+    ln -s /lib/systemd/system/user@.service /etc/systemd/system/multi-user.target.wants/user@1000.service; \
+    ln -s ../docker.service /etc/systemd/user/default.target.wants/docker.service; \
+    printf '[Service]\nDelegate=memory pids\nTasksMax=infinity\n' > /etc/systemd/system/user@1000.service.d/delegate.conf; \
+    systemctl --root=/ mask docker.service docker.socket containerd.service systemd-sysctl.service \
+      systemd-modules-load.service systemd-udevd.service systemd-udev-trigger.service \
+      systemd-remount-fs.service systemd-timesyncd.service systemd-random-seed.service systemd-journald-audit.socket; \
+    : > /etc/machine-id; \
+    rm -f /var/lib/dbus/machine-id; \
+    ln -s /etc/machine-id /var/lib/dbus/machine-id; \
+    provenance=/usr/share/strukturpiloten/docker; \
+    mv "$provenance/docker-resource-probe" /usr/local/bin/; \
+    chmod 0755 /usr/local/bin/start-conformance-systemd; \
+    printf 'rootless\n' > "$provenance/conformance-mode"; \
+    /usr/bin/curl --disable --version > "$provenance/curl-version"; \
+    dpkg-query --show --showformat='${binary:Package}=${Version}\n' | sort > "$provenance/os-packages"; \
+    apt-cache policy systemd dbus-user-session libpam-systemd uidmap slirp4netns > "$provenance/conformance-source"; \
+    rm -rf /var/lib/apt/lists/*
+
+ARG OCI_BASE_DIGEST=""
+ARG OCI_BASE_NAME=""
+ARG OCI_CREATED=""
+ARG OCI_DESCRIPTION=""
+ARG OCI_DOCUMENTATION=""
+ARG OCI_LICENSES="Apache-2.0"
+ARG OCI_REVISION=""
+ARG OCI_SOURCE=""
+ARG OCI_TITLE=""
+ARG OCI_URL=""
+ARG OCI_VENDOR=""
+ARG OCI_VERSION=""
+LABEL org.opencontainers.image.base.digest="${OCI_BASE_DIGEST}" \
+      org.opencontainers.image.base.name="${OCI_BASE_NAME}" \
+      org.opencontainers.image.created="${OCI_CREATED}" \
+      org.opencontainers.image.description="${OCI_DESCRIPTION}" \
+      org.opencontainers.image.documentation="${OCI_DOCUMENTATION}" \
+      org.opencontainers.image.licenses="${OCI_LICENSES}" \
+      org.opencontainers.image.revision="${OCI_REVISION}" \
+      org.opencontainers.image.source="${OCI_SOURCE}" \
+      org.opencontainers.image.title="${OCI_TITLE}" \
+      org.opencontainers.image.url="${OCI_URL}" \
+      org.opencontainers.image.vendor="${OCI_VENDOR}" \
+      org.opencontainers.image.version="${OCI_VERSION}"
+
+ENV container=podman DOCKER_HOST=unix:///run/user/1000/docker.sock
+USER 0
+VOLUME ["/home/docker/.local/share/docker"]
+STOPSIGNAL SIGRTMIN+3
+CMD ["/usr/local/bin/start-conformance-systemd"]

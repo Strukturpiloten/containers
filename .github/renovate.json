@@ -753,6 +753,7 @@
       ],
       "matchFileNames": [
         "/^images\\/docker\\/upstream\\/.+\\/payload\\.yaml$/",
+        "/^images\\/docker\\/conformance\\/29\\.8\\.1\\/payload\\.yaml$/",
         "/^images\\/docker\\/docker-\\d+(?:\\.\\d+)?-(?:rootful|rootless)\\/container\\.yaml$/"
       ],
       "matchUpdateTypes": [
@@ -833,7 +834,8 @@
       ],
       "matchCurrentValue": "/^11$/",
       "matchFileNames": [
-        "/^images\\/(?:docker\\/docker|podman\\/podman)-debian-11-(?:rootful|rootless)\\/container\\.yaml$/"
+        "/^images\\/(?:docker\\/docker|podman\\/podman)-debian-11-(?:rootful|rootless)\\/container\\.yaml$/",
+        "images/docker/docker-debian-11-conformance-rootless/container.yaml"
       ],
       "matchUpdateTypes": [
         "digest"
@@ -873,7 +875,8 @@
       ],
       "matchCurrentValue": "/^13$/",
       "matchFileNames": [
-        "/^images\\/(?:docker\\/docker|podman\\/podman)-debian-13-(?:rootful|rootless)\\/container\\.yaml$/"
+        "/^images\\/(?:docker\\/docker|podman\\/podman)-debian-13-(?:rootful|rootless)\\/container\\.yaml$/",
+        "images/docker/docker-29-8-1-conformance-rootless/container.yaml"
       ],
       "matchUpdateTypes": [
         "digest"
@@ -1054,6 +1057,22 @@
         "registry.fedoraproject.org/fedora"
       ],
       "allowedVersions": "/^44$/"
+    },
+    {
+      "description": "Keep exact DockerLens rootless fixture bases on reviewed OS releases",
+      "matchFileNames": [
+        "/^images\\/docker\\/docker-(?:debian-11|29-8-1)-conformance-rootless\\/container\\.yaml$/",
+        "/^images\\/docker\\/conformance\\/29\\.8\\.1\\/payload\\.yaml$/"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch"
+      ],
+      "enabled": false
     }
   ],
   "gitIgnoredAuthors": [

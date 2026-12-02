@@ -254,6 +254,7 @@ class PlanningTests(unittest.TestCase):
     def test_github_actions_hold_excludes_candidate_from_every_event_matrix(self) -> None:
         images = engine._load_images()
         held_names = {
+            "docker-debian-11-conformance-rootless",
             "strukturbo-nautobot",
             "strukturbo-hardware-builder",
             "strukturbo-hardware-discovery",
@@ -269,7 +270,11 @@ class PlanningTests(unittest.TestCase):
                 self.assertIn("nextcloud-notifypush", {image["name"] for image in plan["images"]})
                 # Hardware candidates already opt out of nightly selection;
                 # every other event selects them before applying the hold.
-                expected_excluded = {"strukturbo-nautobot"} if event == "schedule" else held_names
+                expected_excluded = (
+                    {"docker-debian-11-conformance-rootless", "strukturbo-nautobot"}
+                    if event == "schedule"
+                    else held_names
+                )
                 self.assertEqual(expected_excluded, set(plan["selection"]["githubActionsHeldImages"]))
                 matrices = [plan["smokeBuildMatrix"]]
                 for stage in plan["stageMatrices"]:

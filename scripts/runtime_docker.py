@@ -10,7 +10,10 @@ import socket
 import time
 from typing import TYPE_CHECKING, Any
 
+from scripts.runtime_docker_conformance import _user as conformance_user_exec
+from scripts.runtime_docker_conformance import verify_enforcement, verify_systemd
 from scripts.runtime_resource_budgets import (
+    MEMORY_LIMIT_BYTES,
     IsolatedStoreDiskBudget,
     outer_container_limits,
     verify_outer_container_limits,
@@ -51,17 +54,6 @@ def _wait_http(port: int, marker: bytes, *, timeout: int = 20) -> None:
     raise ProbeError(f"published nested Docker port {port} did not serve the synthetic marker: {last_result}")
 
 
-def _checked_exec(ctx: RuntimeContext, budget: IsolatedStoreDiskBudget, name: str, container: str, *args: str) -> str:
-    budget.checkpoint()
-    output = ctx.exec(name, container, *args)
-    budget.checkpoint()
-    return output
-
-
-def _docker(ctx: RuntimeContext, budget: IsolatedStoreDiskBudget, container: str, name: str, *args: str) -> str:
-    return _checked_exec(ctx, budget, name, container, "docker", *args)
-
-
 def run_docker(
     ctx: RuntimeContext,
     profile: dict[str, Any],
@@ -80,6 +72,7 @@ def run_docker(
         "--security-opt",
         "label=disable",
         *outer_container_limits(),
+        *(["--user", "1000:1000"] if profile.get("launcher") == "systemd" else []),
         ctx.image_ref,
         "sh",
         "-euc",
@@ -128,10 +121,11 @@ echo setuid-only""",
         _run_nested_docker(ctx, profile, expected_uid, budget)
 
 
-def _run_nested_docker(
+def _run_nested_docker(  # noqa: C901, PLR0912 - shared lifecycle retains one cleanup scope
     ctx: RuntimeContext, profile: dict[str, Any], expected_uid: str, budget: IsolatedStoreDiskBudget
 ) -> None:
     mode = profile["mode"]
+    systemd = profile.get("launcher") == "systemd"
     # A Docker archive of the exact built image is a version-pinned, offline fixture.
     # The inner daemon receives no host Docker socket and the outer launcher stays Podman.
     fixture = ctx.directory / "docker-native-fixture.tar"
@@ -156,7 +150,7 @@ def _run_nested_docker(
         "--publish",
         "127.0.0.1::18080",
     ]
-    if ctx.name == "docker-debian-11-rootless":
+    if ctx.name in {"docker-debian-11-rootless", "docker-debian-11-conformance-rootless"}:
         # Native Bullseye Docker 20.10.5 predates the OOM-score fix in Moby #46626.
         # With an inherited positive score, its runc cannot lower a nested container
         # to Docker's default score of zero (Moby #46563). Normalize the privileged
@@ -166,46 +160,50 @@ def _run_nested_docker(
         outer_args.append("--privileged")
     else:
         outer_args.extend(["--security-opt", "apparmor=unconfined"])
+    if systemd:
+        outer_args.extend(
+            ["--systemd=always", "--memory-swap", str(MEMORY_LIMIT_BYTES), "--tmpfs", "/run", "--tmpfs", "/tmp"]
+        )
     budget.checkpoint()
     container = ctx.start("start nested Docker daemon", options=tuple(outer_args))
+
+    def exec_checked(name: str, *args: str) -> str:
+        budget.checkpoint()
+        output = conformance_user_exec(ctx, container, name, *args) if systemd else ctx.exec(name, container, *args)
+        budget.checkpoint()
+        return output
+
+    def docker(name: str, *args: str) -> str:
+        return exec_checked(name, "docker", *args)
+
     try:
         budget.checkpoint()
         verify_outer_container_limits(ctx, container)
-        if ctx.name == "docker-debian-11-rootless":
-            score = _checked_exec(
-                ctx, budget, "read legacy Docker outer OOM score", container, "cat", "/proc/1/oom_score_adj"
-            )
+        if ctx.name in {"docker-debian-11-rootless", "docker-debian-11-conformance-rootless"}:
+            score = exec_checked("read legacy Docker outer OOM score", "cat", "/proc/1/oom_score_adj")
             ctx.assert_equal("legacy Docker outer OOM score", score, "0")
         budget.checkpoint()
-        _checked_exec(
-            ctx,
-            budget,
+        exec_checked(
             "wait for Docker daemon API",
-            container,
             "sh",
             "-euc",
             "for n in $(seq 1 45); do docker info >/dev/null 2>&1 && exit 0; sleep 1; done; exit 1",
         )
-        uid = _checked_exec(ctx, budget, "inspect inner daemon user", container, "id", "-u")
+        if systemd:
+            verify_systemd(ctx, container)
+        uid = exec_checked("inspect inner daemon user", "id", "-u")
         ctx.assert_equal("inner daemon user", uid, expected_uid)
-        version_text = _docker(
-            ctx, budget, container, "read Docker API versions", "version", "--format", "{{json .Server}}"
-        )
+        version_text = docker("read Docker API versions", "version", "--format", "{{json .Server}}")
         version = json.loads(version_text)
-        engine_version = _checked_exec(
-            ctx,
-            budget,
+        engine_version = exec_checked(
             "read verified Engine version",
-            container,
             "cat",
             "/usr/share/strukturpiloten/docker/engine-version",
         )
         ctx.assert_equal("daemon Engine version", version["Version"], engine_version)
         if not version.get("ApiVersion") or not version.get("MinAPIVersion"):
             raise ProbeError("daemon did not report API version range")
-        info_text = _docker(
-            ctx, budget, container, "inspect Docker storage and security", "info", "--format", "{{json .}}"
-        )
+        info_text = docker("inspect Docker storage and security", "info", "--format", "{{json .}}")
         info = json.loads(info_text)
         if not info.get("Driver"):
             raise ProbeError("daemon did not initialize a storage driver")
@@ -213,26 +211,20 @@ def _run_nested_docker(
         rootless = any("rootless" in value for value in security)
         ctx.assert_equal("daemon rootless security", str(rootless).lower(), str(mode == "rootless").lower())
 
-        _docker(
-            ctx, budget, container, "load synthetic nested image", "load", "--input", "/tmp/docker-native-fixture.tar"
-        )
+        docker("load synthetic nested image", "load", "--input", "/tmp/docker-native-fixture.tar")
+        if systemd:
+            verify_enforcement(ctx, container, ctx.image_ref)
         nested = ctx.image_ref
-        _docker(ctx, budget, container, "create isolated Docker network", "network", "create", "docker-native-probe")
-        _docker(ctx, budget, container, "create isolated Docker volume", "volume", "create", "docker-native-probe")
-        _checked_exec(
-            ctx,
-            budget,
+        docker("create isolated Docker network", "network", "create", "docker-native-probe")
+        docker("create isolated Docker volume", "volume", "create", "docker-native-probe")
+        exec_checked(
             "create synthetic bind source",
-            container,
             "sh",
             "-euc",
             "mkdir -p /tmp/docker-native-bind; echo bind-ok > /tmp/docker-native-bind/marker",
         )
         try:
-            _docker(
-                ctx,
-                budget,
-                container,
+            docker(
                 "write named volume in nested container",
                 "run",
                 "--rm",
@@ -245,10 +237,7 @@ def _run_nested_docker(
                 "-euc",
                 "echo volume-ok > /probe/marker",
             )
-            marker = _docker(
-                ctx,
-                budget,
-                container,
+            marker = docker(
                 "read bind and named volume mounts",
                 "run",
                 "--rm",
@@ -262,10 +251,7 @@ def _run_nested_docker(
                 "cat /volume/marker; cat /bind/marker",
             )
             ctx.assert_equal("nested mount content", marker, "volume-ok\nbind-ok")
-            _docker(
-                ctx,
-                budget,
-                container,
+            docker(
                 "start healthy published-port container",
                 "run",
                 "--detach",
@@ -295,21 +281,15 @@ def _run_nested_docker(
                 "exec busybox nc -lk -p 8080 -e /tmp/serve-http; "
                 "else exec busybox nc -ll -p 8080 -e /tmp/serve-http; fi",
             )
-            _checked_exec(
-                ctx,
-                budget,
+            exec_checked(
                 "wait for synthetic HTTP container",
-                container,
                 "sh",
                 "-euc",
                 "for n in $(seq 1 15); do "
                 'test "$(docker inspect --format "{{.State.Health.Status}}" docker-native-web)" = healthy && exit 0; '
                 "sleep 1; done; docker logs docker-native-web; exit 1",
             )
-            settings = _docker(
-                ctx,
-                budget,
-                container,
+            settings = docker(
                 "read health and restart settings",
                 "inspect",
                 "--format",
@@ -318,10 +298,7 @@ def _run_nested_docker(
             )
             if "unless-stopped" not in settings or "wget" not in settings:
                 raise ProbeError(f"nested health/restart settings were not retained: {settings}")
-            _docker(
-                ctx,
-                budget,
-                container,
+            docker(
                 "verify synthetic Docker network DNS",
                 "run",
                 "--rm",
@@ -368,7 +345,7 @@ def _run_nested_docker(
                 container,
                 "sh",
                 "-c",
-                "kill -TERM 1",
+                "systemctl poweroff" if systemd else "kill -TERM 1",
                 check=False,
             )
             ctx.podman("wait for owned Docker daemon exit", "wait", container, timeout=30)

@@ -86,3 +86,7 @@ sudo podman run --rm --privileged --device /dev/fuse --oom-score-adj=0 \
 ```
 
 Both modes declare a separate Docker data-root volume and use only an internal Unix socket. Rootless runs as UID 1000 with subordinate UID/GID ranges and the distribution's RootlessKit. Package-only builds prove package availability, installed binary provenance, and image construction. Publication additionally requires native daemon startup, API compatibility, nested workloads, resource-budget checks and cleanup on every declared architecture. These profiles request AMD64 and ARM64, except Arch, whose official base image provides AMD64 only. Use the immutable release maintenance evidence to establish which exact published digest passed those checks.
+
+## DockerLens rootless systemd fixtures
+
+The [dedicated conformance fixtures](conformance/README.md) preserve exact Debian 11 and upstream 29.8.1 inputs with a guest systemd user service. Read their distinct privilege, delegation and qualification boundaries before using them.
