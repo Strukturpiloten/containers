@@ -38,14 +38,38 @@ def verify_systemd(ctx: RuntimeContext, container: str) -> None:
     ctx.assert_equal("guest PID1", ctx.exec("read guest PID1", container, "cat", "/proc/1/comm"), "systemd")
     ctx.exec("active guest user manager", container, "systemctl", "is-active", "user@1000.service")
     _user(ctx, container, "active Docker user service", "systemctl", "--user", "is-active", "docker.service")
+    # Check the system manager's delegation boundary for the whole user manager.
     ctx.exec(
         "delegated Docker user controllers",
         container,
         "sh",
         "-euc",
-        "path=$(systemctl show user@1000.service --property=ControlGroup --value); "
-        "for control in memory pids; do "
-        'grep -qw "$control" "/sys/fs/cgroup$path/cgroup.controllers"; done',
+        r"""
+unavailable() {
+    echo 'service-cgroup=unavailable' >&2
+    exit 1
+}
+path=$(systemctl show user@1000.service --property=ControlGroup --value 2>/dev/null) || unavailable
+case "$path" in
+    *//*|*/./*|*/../*|*[![:graph:]]*) unavailable ;;
+    /user@1000.service|/*/user@1000.service) ;;
+    *) unavailable ;;
+esac
+controllers=$(cat "/sys/fs/cgroup$path/cgroup.controllers" 2>/dev/null) || unavailable
+memory=absent
+pids=absent
+set -f
+for control in $controllers; do
+    case "$control" in
+        memory) memory=present ;;
+        pids) pids=present ;;
+    esac
+done
+if [ "$memory:$pids" != present:present ]; then
+    printf 'service-cgroup=available memory=%s pids=%s\n' "$memory" "$pids" >&2
+    exit 1
+fi
+""",
     )
     resources = _user(
         ctx,
