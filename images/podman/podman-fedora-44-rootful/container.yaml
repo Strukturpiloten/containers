@@ -26,7 +26,7 @@ build:
   runtimeBaseArg: DISTRO_IMAGE
   args:
     DISTRO_IMAGE:
-      value: registry.fedoraproject.org/fedora:44@sha256:35036f314b7d769954e74e628cadd54c54d7ae90ecf9cb0974aea1a2a92be1b1
+      value: registry.fedoraproject.org/fedora:44@sha256:d679bc1a27b03f6ef411f3dc3864ee5823c5ef4275a6992fe59e1d38e58547d3
       type: external-image
     HOME_DIR: {value: /root, type: static}
     RUN_AS_USER: {value: root, type: static}
