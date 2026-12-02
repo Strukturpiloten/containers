@@ -12,7 +12,7 @@ tests:
     nestedRuntime: true
 build:
   context: .
-  containerfile: images/docker/upstream/rootless.Containerfile
+  containerfile: images/docker/docker-23-rootless/Containerfile
   architectures:
   - amd64
   - arm64
