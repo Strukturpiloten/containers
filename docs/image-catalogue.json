@@ -555,6 +555,45 @@
         "reason": "No successful build result supplied.",
         "status": "unknown"
       },
+      "image": "ghcr.io/strukturpiloten/docker-29-8-1-conformance-rootless",
+      "lifecycle": {
+        "admission": "isolated-test",
+        "requiredRuntimeProfiles": [
+          "docker"
+        ],
+        "reviewAfter": "2027-03-02",
+        "state": "legacy",
+        "supportBoundary": "Exact historical Engine and helper binaries for DockerLens compatibility on a trusted privileged runner with private cgroup v2."
+      },
+      "name": "docker-29-8-1-conformance-rootless",
+      "registry": {
+        "status": "unknown"
+      },
+      "runtimeCoverage": {
+        "amd64": {
+          "docker": {
+            "checks": [],
+            "status": "unknown"
+          }
+        },
+        "arm64": {
+          "docker": {
+            "checks": [],
+            "status": "unknown"
+          }
+        }
+      },
+      "version": "v29.8.1"
+    },
+    {
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "build": {
+        "reason": "No successful build result supplied.",
+        "status": "unknown"
+      },
       "image": "ghcr.io/strukturpiloten/docker-29-rootful",
       "lifecycle": {
         "admission": "isolated-test",
@@ -758,6 +797,45 @@
       },
       "runtimeCoverage": {
         "amd64": {
+          "docker": {
+            "checks": [],
+            "status": "unknown"
+          }
+        }
+      },
+      "version": "v1.0.0"
+    },
+    {
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "build": {
+        "reason": "No successful build result supplied.",
+        "status": "unknown"
+      },
+      "image": "ghcr.io/strukturpiloten/docker-debian-11-conformance-rootless",
+      "lifecycle": {
+        "admission": "isolated-test",
+        "requiredRuntimeProfiles": [
+          "docker"
+        ],
+        "reviewAfter": "2027-03-02",
+        "state": "legacy",
+        "supportBoundary": "Debian 11 is past LTS. Exact archived docker.io 20.10.5+dfsg1-1+deb11u2 is a manually reviewed fixed compatibility input from Debian's signed archives. Engine 20.10.5 predates Moby's rootless OOM-score fix and requires an outer OOM score of zero for nested work. This isolated fixture requires a privileged outer container, private cgroup v2 namespace and delegated controllers. Guest systemd starts a UID 1000 Docker user service with a 168-task ceiling. The daemon uses API 1.41, VFS and the systemd cgroup driver."
+      },
+      "name": "docker-debian-11-conformance-rootless",
+      "registry": {
+        "status": "unknown"
+      },
+      "runtimeCoverage": {
+        "amd64": {
+          "docker": {
+            "checks": [],
+            "status": "unknown"
+          }
+        },
+        "arm64": {
           "docker": {
             "checks": [],
             "status": "unknown"

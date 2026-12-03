@@ -1,0 +1,8 @@
+{
+  "hosts": ["unix:///run/user/1000/docker.sock", "unix:///dockerlens-native/docker.sock"],
+  "data-root": "/home/docker/.local/share/docker",
+  "exec-root": "/run/user/1000/docker",
+  "rootless": true,
+  "exec-opts": ["native.cgroupdriver=systemd"],
+  "storage-driver": "vfs"
+}
