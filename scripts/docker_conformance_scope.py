@@ -52,7 +52,7 @@ _SHARED_TRANSITION = {
     ),
     "scripts/runtime_docker.py": (
         "100644 blob 7a2d4441730500d34cfb6078911ab630c8aec045",
-        "100644 blob dab266d0a093436137b0f8dc9ebc65fb17a25f70",
+        "100644 blob 5e166bd3bff57382d1e526a6cda4b2f22f4afd9a",
     ),
     "tests/test_container_engine.py": (
         "100644 blob 826af59dfc672c349918f4756504c6366b829131",
@@ -61,6 +61,10 @@ _SHARED_TRANSITION = {
     "tests/test_evidence_gate.py": (
         "100644 blob 82698baccb14e235dfc278bf086b1b9d7c08fe2f",
         "100644 blob adc9fb79f4d803b58b94b28280114073f09e7d44",
+    ),
+    "tests/test_runtime_tests.py": (
+        "100644 blob c391e27b30137a53d362dc112cd04ee615fba200",
+        "100644 blob d3999195482f0d3d756960fce6b545fa7f208fd4",
     ),
 }
 

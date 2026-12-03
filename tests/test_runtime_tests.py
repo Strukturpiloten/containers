@@ -11,7 +11,24 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from scripts import runtime_tests
+from scripts.runtime_docker import _HTTP_RESPONDER
 from scripts.runtime_tests import ProbeError, RuntimeContext
+
+
+class DockerHttpFixtureTests(unittest.TestCase):
+    def test_responder_waits_for_complete_get_headers(self) -> None:
+        headers = b"GET / HTTP/1.1\r\nHost: docker-native-web:8080\r\nConnection: close\r\n"
+        response = b"HTTP/1.0 200 OK\r\nContent-Length: 17\r\n\r\ndocker-native-ok\n"
+        for request, expected in ((headers + b"\r\n", response), (headers, b"")):
+            with self.subTest(request=request):
+                result = subprocess.run(  # noqa: S603 - fixed fixture command.
+                    ["/bin/sh", "-ec", _HTTP_RESPONDER],
+                    input=request,
+                    capture_output=True,
+                    timeout=2,
+                    check=True,
+                )
+                self.assertEqual(result.stdout, expected)
 
 
 class RuntimeCommandTests(unittest.TestCase):

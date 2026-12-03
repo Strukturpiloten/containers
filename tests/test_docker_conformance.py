@@ -1,9 +1,13 @@
 """Fail-closed producer fixture enforcement checks."""
 
 import json
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, call, patch
 
+from scripts.runtime_docker import _run_nested_docker
 from scripts.runtime_docker_conformance import _verify_memory, verify_enforcement, verify_systemd
 from scripts.runtime_tests import ProbeError, RuntimeContext
 
@@ -11,6 +15,78 @@ CONTAINER_ID = "c" * 64
 MATCHING_EVENT = json.dumps({"Action": "oom", "Actor": {"ID": CONTAINER_ID}})
 COUNTERS = "before 67108864 0 0\nafter 67108864 1 1\nchild-sigkill"
 FINITE = ("--memory", "64m", "--memory-swap", "64m")
+
+
+class DockerMountTests(unittest.TestCase):
+    def test_guest_bind_source_matches_mount_and_failure_cleanup(self) -> None:
+        temporary_source = "/tmp/docker-native-bind"  # noqa: S108 - path inside the disposable guest.
+        executed = {
+            "read Docker API versions": '{"Version":"20.10.5","ApiVersion":"1.41","MinAPIVersion":"1.12"}',
+            "inspect Docker storage and security": '{"Driver":"vfs","SecurityOptions":["name=rootless"]}',
+        }
+        error = "mount test failed"
+
+        def guest_exec(check: str, _outer: str, *_args: str) -> str:
+            if check == "read bind and named volume mounts":
+                raise ProbeError(error)
+            return executed.get(check, "")
+
+        for name, systemd, source in (
+            ("docker-debian-11-conformance-rootless", True, "/dockerlens-native/docker-native-bind"),
+            ("docker-29-8-1-conformance-rootless", True, temporary_source),
+            ("docker-debian-11-rootless", False, temporary_source),
+        ):
+            with self.subTest(name=name):
+                ctx = Mock(spec=RuntimeContext)
+                ctx.name = name
+                ctx.directory = Path("isolated-store")
+                ctx.image_ref = "fixture"
+                ctx.start.return_value = "outer"
+                profile = {"mode": "rootless", "launcher": "systemd" if systemd else "direct"}
+                ctx.exec.side_effect = guest_exec
+                with (
+                    patch("scripts.runtime_docker.verify_outer_container_limits"),
+                    patch("scripts.runtime_docker.verify_systemd"),
+                    patch("scripts.runtime_docker.verify_enforcement"),
+                    patch(
+                        "scripts.runtime_docker.conformance_user_exec",
+                        side_effect=lambda _, c, n, *a: guest_exec(n, c, *a),
+                    ) as user,
+                    self.assertRaisesRegex(ProbeError, error),
+                ):
+                    _run_nested_docker(ctx, profile | {"outerPrivilege": "privileged"}, "1000", Mock())
+                commands = (
+                    {entry.args[2]: entry.args[3:] for entry in user.call_args_list}
+                    if systemd
+                    else {entry.args[0]: entry.args[2:] for entry in ctx.exec.call_args_list}
+                )
+                self.assertEqual(commands["create synthetic bind source"][-2:], ("--", source))
+                read = commands["read bind and named volume mounts"]
+                self.assertIn(f"type=bind,source={source},target=/bind,readonly", read)
+                self.assertIn("type=volume,source=docker-native-probe,target=/volume", read)
+                self.assertIn("cat /volume/marker; cat /bind/marker", read[-1])
+                self.assertEqual("Read-only file system" in read[-1], source.startswith("/dockerlens-native/"))
+                cleanup, readback = ctx.exec.call_args_list[-2:]
+                self.assertEqual(cleanup.args[-2:], ("--", source))
+                if source.startswith("/dockerlens-native/"):
+                    self.assertEqual(readback.args[-2:], ("--", source))
+                    self.assert_cleanup_readback(readback.args[4])
+                else:
+                    self.assertIn("! docker volume inspect docker-native-probe", readback.args[-1])
+                self.assertEqual(ctx.podman.call_args.args[0], "wait for owned Docker daemon exit")
+
+    def assert_cleanup_readback(self, script: str) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "missing-bind"
+            for daemon, expected in (("return 0", True), ("return 1", False), ("echo resource-id", False)):
+                # Exercise the actual shell readback with empty, unavailable,
+                # and nonempty daemon inventories.
+                result = subprocess.run(  # noqa: S603 - fixed shell command and local arguments.
+                    ["/bin/sh", "-ec", f"docker() {{ {daemon}; }}; {script}", "--", str(source)],
+                    capture_output=True,
+                    check=False,
+                )
+                self.assertEqual(result.returncode == 0, expected)
 
 
 class ConformanceEnforcementTests(unittest.TestCase):

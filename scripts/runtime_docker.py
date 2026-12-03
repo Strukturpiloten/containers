@@ -21,6 +21,18 @@ from scripts.runtime_resource_budgets import (
 from scripts.runtime_tests import ProbeError
 
 MAX_HTTP_RESPONSE = 8192
+_HTTP_RESPONDER = r"""#!/bin/sh
+# Read the request headers before replying so closing the socket can send a FIN.
+cr=$(printf '\r')
+while IFS= read -r line; do
+    case "$line" in
+        ''|"$cr")
+            printf 'HTTP/1.0 200 OK\r\nContent-Length: 17\r\n\r\ndocker-native-ok\n'
+            exit
+            ;;
+    esac
+done
+"""
 
 
 if TYPE_CHECKING:
@@ -126,6 +138,11 @@ def _run_nested_docker(  # noqa: C901, PLR0912 - shared lifecycle retains one cl
 ) -> None:
     mode = profile["mode"]
     systemd = profile.get("launcher") == "systemd"
+    debian_systemd = ctx.name == "docker-debian-11-conformance-rootless"
+    # Bullseye runc cannot remount the guest /tmp tmpfs read-only without
+    # preserving its locked mount flags. Use the existing UID 1000-owned
+    # directory on the guest root filesystem for this run's bind source.
+    bind_source = "/dockerlens-native/docker-native-bind" if debian_systemd else "/tmp/docker-native-bind"
     # A Docker archive of the exact built image is a version-pinned, offline fixture.
     # The inner daemon receives no host Docker socket and the outer launcher stays Podman.
     fixture = ctx.directory / "docker-native-fixture.tar"
@@ -217,13 +234,15 @@ def _run_nested_docker(  # noqa: C901, PLR0912 - shared lifecycle retains one cl
         nested = ctx.image_ref
         docker("create isolated Docker network", "network", "create", "docker-native-probe")
         docker("create isolated Docker volume", "volume", "create", "docker-native-probe")
-        exec_checked(
-            "create synthetic bind source",
-            "sh",
-            "-euc",
-            "mkdir -p /tmp/docker-native-bind; echo bind-ok > /tmp/docker-native-bind/marker",
-        )
         try:
+            exec_checked(
+                "create synthetic bind source",
+                "sh",
+                "-euc",
+                'mkdir -p -- "$1"; echo bind-ok > "$1/marker"',
+                "--",
+                bind_source,
+            )
             docker(
                 "write named volume in nested container",
                 "run",
@@ -237,6 +256,16 @@ def _run_nested_docker(  # noqa: C901, PLR0912 - shared lifecycle retains one cl
                 "-euc",
                 "echo volume-ok > /probe/marker",
             )
+            mount_probe = "cat /volume/marker; cat /bind/marker"
+            if debian_systemd:
+                # Check both access modes in the container that read the markers.
+                mount_probe += (
+                    "; touch /volume/write-test; rm /volume/write-test; "
+                    "if error=$(LC_ALL=C sh -c 'echo write-test > /bind/write-test' 2>&1); then exit 1; fi; "
+                    "printf '%s\n' \"$error\" >&2; "
+                    "case \"$error\" in *'Read-only file system'*) ;; *) exit 1 ;; esac; "
+                    "test ! -e /bind/write-test"
+                )
             marker = docker(
                 "read bind and named volume mounts",
                 "run",
@@ -244,11 +273,11 @@ def _run_nested_docker(  # noqa: C901, PLR0912 - shared lifecycle retains one cl
                 "--mount",
                 "type=volume,source=docker-native-probe,target=/volume",
                 "--mount",
-                "type=bind,source=/tmp/docker-native-bind,target=/bind,readonly",
+                f"type=bind,source={bind_source},target=/bind,readonly",
                 nested,
                 "sh",
                 "-euc",
-                "cat /volume/marker; cat /bind/marker",
+                mount_probe,
             )
             ctx.assert_equal("nested mount content", marker, "volume-ok\nbind-ok")
             docker(
@@ -272,10 +301,7 @@ def _run_nested_docker(  # noqa: C901, PLR0912 - shared lifecycle retains one cl
                 nested,
                 "sh",
                 "-euc",
-                "cat > /tmp/serve-http <<'EOF'\n"
-                "#!/bin/sh\n"
-                "printf 'HTTP/1.0 200 OK\\r\\nContent-Length: 17\\r\\n\\r\\ndocker-native-ok\\n'\n"
-                "EOF\n"
+                f"cat > /tmp/serve-http <<'EOF'\n{_HTTP_RESPONDER}EOF\n"
                 "chmod 0755 /tmp/serve-http; "
                 "if busybox nc --help 2>&1 | grep -q -- '-lk'; then "
                 "exec busybox nc -lk -p 8080 -e /tmp/serve-http; "
@@ -324,16 +350,28 @@ def _run_nested_docker(  # noqa: C901, PLR0912 - shared lifecycle retains one cl
                 "docker rm -f docker-native-web >/dev/null 2>&1 || true; "
                 "docker network rm docker-native-probe >/dev/null 2>&1 || true; "
                 "docker volume rm -f docker-native-probe >/dev/null 2>&1 || true; "
-                "rm -rf /tmp/docker-native-bind",
+                'rm -rf -- "$1"',
+                "--",
+                bind_source,
             )
-            ctx.exec(
-                "verify nested Docker cleanup readback",
-                container,
-                "sh",
-                "-euc",
+            cleanup_readback = (
                 'test -z "$(docker ps -aq --filter name=docker-native-web)"; '
                 "! docker network inspect docker-native-probe >/dev/null 2>&1; "
-                "! docker volume inspect docker-native-probe >/dev/null 2>&1",
+                "! docker volume inspect docker-native-probe >/dev/null 2>&1"
+            )
+            cleanup_source = ()
+            if debian_systemd:
+                # Require successful queries before accepting absence of owned
+                # resources. A disconnected daemon cannot prove cleanup.
+                cleanup_readback = (
+                    "containers=$(docker ps -aq --filter name=docker-native-web); "
+                    "networks=$(docker network ls -q --filter name=docker-native-probe); "
+                    "volumes=$(docker volume ls -q --filter name=docker-native-probe); "
+                    'test -z "$containers$networks$volumes"; test ! -e "$1"'
+                )
+                cleanup_source = ("--", bind_source)
+            ctx.exec(
+                "verify nested Docker cleanup readback", container, "sh", "-euc", cleanup_readback, *cleanup_source
             )
     finally:
         try:
