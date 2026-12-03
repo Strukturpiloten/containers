@@ -259,12 +259,57 @@
     "dockerTest": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["mode", "outerPrivilege"],
+      "required": [
+        "mode",
+        "outerPrivilege"
+      ],
       "properties": {
-        "mode": {"enum": ["rootful", "rootless"]},
-        "outerPrivilege": {"enum": ["privileged", "unprivileged"]},
-        "nestedRuntime": {"type": "boolean"}
-      }
+        "mode": {
+          "enum": [
+            "rootful",
+            "rootless"
+          ]
+        },
+        "launcher": {
+          "enum": [
+            "direct",
+            "systemd"
+          ]
+        },
+        "outerPrivilege": {
+          "enum": [
+            "privileged",
+            "unprivileged"
+          ]
+        },
+        "nestedRuntime": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "launcher": {
+                "const": "systemd"
+              }
+            },
+            "required": [
+              "launcher"
+            ]
+          },
+          "then": {
+            "properties": {
+              "mode": {
+                "const": "rootless"
+              },
+              "outerPrivilege": {
+                "const": "privileged"
+              }
+            }
+          }
+        }
+      ]
     },
     "podmanTest": {
       "type": "object",

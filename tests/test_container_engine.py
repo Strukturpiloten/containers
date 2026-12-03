@@ -265,8 +265,10 @@ class PlanningTests(unittest.TestCase):
             options = engine.PlanOptions(event, "main", "main", "b" * 40, "c" * 40, None)
             with self.subTest(event=event), patch.object(engine, "_changed_files", return_value=None):
                 plan = engine._build_plan(images, options)
-                self.assertTrue(held_names.isdisjoint(image["name"] for image in plan["images"]))
-                self.assertIn("nextcloud-notifypush", {image["name"] for image in plan["images"]})
+                selected = {image["name"] for image in plan["images"]}
+                self.assertTrue(held_names.isdisjoint(selected))
+                self.assertIn("nextcloud-notifypush", selected)
+                self.assertIn("docker-debian-11-conformance-rootless", selected)
                 # Hardware candidates already opt out of nightly selection;
                 # every other event selects them before applying the hold.
                 expected_excluded = {"strukturbo-nautobot"} if event == "schedule" else held_names

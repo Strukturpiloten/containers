@@ -1,0 +1,15 @@
+[Unit]
+Description=DockerLens upstream rootless conformance daemon
+After=dbus.socket
+Requires=dbus.socket
+[Service]
+Environment=HOME=/home/docker
+Environment=DOCKERD_ROOTLESS_ROOTLESSKIT_NET=slirp4netns
+ExecStart=/usr/local/bin/start-dockerd --host=unix:///dockerlens-native/docker.sock --exec-opt native.cgroupdriver=systemd
+Delegate=yes
+TasksMax=infinity
+Type=simple
+KillMode=mixed
+TimeoutStopSec=20
+[Install]
+WantedBy=default.target

@@ -11,6 +11,7 @@ from typing import Any
 from scripts import container_engine
 from scripts.admission import image_policy
 from scripts.oci_artifacts import archive_identity
+from scripts.runtime_docker_conformance import SINGLE_PID1_CHECK, SINGLE_PID1_DEFERRAL, SINGLE_PID1_DEFERRED_IMAGES
 
 
 class EvidenceError(ValueError):
@@ -43,7 +44,14 @@ def _runtime_skips(record: dict[str, Any], *, nested_disabled: bool, profile: st
         intentional_nested = nested_disabled and check.get("reason") == "disabled in metadata"
         documented_scope = profile == "notifyPush" and check.get("name") == "integration scope"
         fixture_compatibility = profile == "nautobot" and _known_nautobot_fixture_skip(record, check)
-        if not intentional_nested and not documented_scope and not fixture_compatibility:
+        single_pid1_deferral = (
+            profile == "docker"
+            and not nested_disabled
+            and record.get("image") in SINGLE_PID1_DEFERRED_IMAGES
+            and check.get("name") == SINGLE_PID1_CHECK
+            and check.get("reason") == SINGLE_PID1_DEFERRAL
+        )
+        if not any((intentional_nested, documented_scope, fixture_compatibility, single_pid1_deferral)):
             msg = f"Runtime check {check.get('name')} was skipped without a declared exemption."
             raise EvidenceError(msg)
 
