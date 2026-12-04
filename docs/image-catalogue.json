@@ -1704,6 +1704,38 @@
     },
     {
       "architectures": [
+        "amd64"
+      ],
+      "build": {
+        "reason": "No successful build result supplied.",
+        "status": "unknown"
+      },
+      "image": "ghcr.io/strukturpiloten/nvidia-networking",
+      "lifecycle": {
+        "admission": "isolated-test",
+        "requiredRuntimeProfiles": [
+          "hardware"
+        ],
+        "reviewAfter": "2027-02-28",
+        "state": "experimental",
+        "supportBoundary": "x86-64 offline image inspection and synthetic request qualification only. No bundled vendor software or physical write qualification."
+      },
+      "name": "nvidia-networking",
+      "registry": {
+        "status": "unknown"
+      },
+      "runtimeCoverage": {
+        "amd64": {
+          "hardware": {
+            "checks": [],
+            "status": "unknown"
+          }
+        }
+      },
+      "version": "v0.1.0"
+    },
+    {
+      "architectures": [
         "amd64",
         "arm64"
       ],

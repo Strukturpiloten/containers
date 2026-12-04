@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../container.schema.json
+schemaVersion: 1
+name: nvidia-networking
+version: v0.1.0
+image: ghcr.io/strukturpiloten/nvidia-networking
+title: NVIDIA Networking firmware provider
+description: Device-scoped NVIDIA NIC firmware assessment with a locally supplied pinned vendor tool and image
+build:
+  githubActions: false
+  context: .
+  containerfile: images/hardware/nvidia-networking/Containerfile
+  architectures:
+  - amd64
+  scheduled: false
+  runtimeBaseArg: PYTHON_IMAGE
+  args:
+    PYTHON_IMAGE:
+      value: docker.io/library/python:3.14-slim-trixie@sha256:ac25e5afbfdb4a94ff99cc24b0345719210133144481480bcba6085efa36a341
+      type: external-image
+dependencies:
+  internal: []
+  external:
+  - name: python
+    image: docker.io/library/python
+    arg: PYTHON_IMAGE
+inputs:
+- images/hardware/nvidia-networking/**
+- shared/oci-labels.env
+tests:
+  hardware:
+    role: nvidia-provider
+lifecycle:
+  state: experimental
+  admission: isolated-test
+  reviewAfter: '2027-02-28'
+  supportBoundary: x86-64 offline image inspection and synthetic request qualification only. No bundled vendor software or physical write qualification.
+  requiredRuntimeProfiles:
+  - hardware
