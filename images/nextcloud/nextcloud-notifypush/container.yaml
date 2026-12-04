@@ -29,7 +29,7 @@ build:
       value: docker.io/rust:1.100.1-alpine3.23@sha256:b9b9d6f45c5f82e9e4fa064028381e9fda9092f38dd880f90d5471355b4711ee
       type: external-image
     RUNTIME_IMAGE:
-      value: docker.io/alpine:3.25.0@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1
+      value: docker.io/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
       type: external-image
     NOTIFYPUSH_REPOSITORY:
       value: https://github.com/nextcloud/notify_push.git
