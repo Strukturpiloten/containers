@@ -5,6 +5,8 @@ FROM ${DISTRO_IMAGE} AS probe
 COPY images/docker/conformance/resource-probe.c /resource-probe.c
 COPY images/docker/conformance/build-probe.sh /build-probe.sh
 RUN sh /build-probe.sh debian-13
+COPY images/docker/docker-29-8-1-conformance-rootless/pids-probe.c /pids-probe.c
+RUN cc -std=c99 -O2 -Wall -Wextra -Werror /pids-probe.c -o /probe/docker-pids-probe
 
 FROM ${DISTRO_IMAGE}
 
@@ -15,6 +17,7 @@ COPY --from=probe /probe/ /usr/share/strukturpiloten/docker/
 COPY images/docker/conformance/start-systemd.sh /usr/local/bin/start-conformance-systemd
 COPY images/docker/upstream/start-rootless.sh /usr/local/bin/start-dockerd
 COPY images/docker/docker-29-8-1-conformance-rootless/docker.service /etc/systemd/user/docker.service
+COPY --chown=0:0 --chmod=0644 images/docker/docker-29-8-1-conformance-rootless/90-dockerlens-pids-leaf.conf /etc/systemd/user.conf.d/90-dockerlens-pids-leaf.conf
 RUN set -eux; \
     export DEBIAN_FRONTEND=noninteractive; \
     apt-get update; \
@@ -41,6 +44,7 @@ RUN set -eux; \
     ln -s /etc/machine-id /var/lib/dbus/machine-id; \
     provenance=/usr/share/strukturpiloten/docker; \
     mv "$provenance/docker-resource-probe" /usr/local/bin/; \
+    mv "$provenance/docker-pids-probe" /usr/local/bin/; \
     chmod 0755 /usr/local/bin/start-conformance-systemd; \
     printf 'rootless\n' > "$provenance/conformance-mode"; \
     /usr/bin/curl --disable --version > "$provenance/curl-version"; \

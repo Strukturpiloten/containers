@@ -208,6 +208,10 @@ def _verify_memory(ctx: RuntimeContext, container: str, image: str, case: str, l
 
 def verify_enforcement(ctx: RuntimeContext, container: str, image: str) -> None:
     """Verify local memory effects, Docker reporting, bounded PID refusal and cleanup."""
+    if ctx.name == "docker-29-8-1-conformance-rootless":
+        from scripts.runtime_docker_pids import verify_pids  # noqa: PLC0415
+
+        verify_pids(ctx, container, image)
     for case, limits in (
         ("omitted", ()),
         ("zero", ("--memory", "0")),
