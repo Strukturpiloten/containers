@@ -196,8 +196,13 @@ class ConformanceEnforcementTests(unittest.TestCase):
                 self.subTest(image=name),
                 patch("scripts.runtime_docker_conformance._verify_memory") as memory,
                 patch("scripts.runtime_docker_conformance._user", return_value="bounded-pid-refusal") as guest,
+                patch("scripts.runtime_docker_pids.verify_pids") as pids,
             ):
                 verify_enforcement(ctx, "outer", "fixture")
+                if name == "docker-29-8-1-conformance-rootless":
+                    pids.assert_called_once_with(ctx, "outer", "fixture")
+                else:
+                    pids.assert_not_called()
                 expected = [
                     call(ctx, "outer", "fixture", "omitted", ()),
                     call(ctx, "outer", "fixture", "zero", ("--memory", "0")),

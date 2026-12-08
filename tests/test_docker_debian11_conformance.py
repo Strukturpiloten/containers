@@ -49,8 +49,13 @@ class Debian11ConformanceMetadataTests(unittest.TestCase):
         historical = yaml.safe_load(
             (ROOT / "images/docker/docker-29-8-1-conformance-rootless/container.yaml").read_text()
         )
+        upstream_only = {"scripts/runtime_docker_pids.py"}
+        self.assertTrue(upstream_only <= set(historical["inputs"]))
+        self.assertTrue(upstream_only.isdisjoint(inputs))
         for value in historical["inputs"]:
-            if value.startswith(("scripts/", ".github/")) or value == "shared/oci-labels.env":
+            if value not in upstream_only and (
+                value.startswith(("scripts/", ".github/")) or value == "shared/oci-labels.env"
+            ):
                 self.assertIn(value, inputs)
         self.assertFalse(any("upstream" in value or "payload.yaml" in value for value in inputs))
 
