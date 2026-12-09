@@ -1,7 +1,7 @@
 # Canonical workflow/tool configuration. Regenerate with container_engine generate-workflow.
 AMD64_RUNNER: ubuntu-26.04
 ARM64_RUNNER: ubuntu-26.04-arm
-PYTHON_VERSION: "3.14.10"
+PYTHON_VERSION: "3.14.11"
 UV_VERSION: 0.13.13
 SYFT_VERSION: v1.57.2
 ACTIONLINT_VERSION: 1.7.12
