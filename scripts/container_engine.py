@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING, Any, NoReturn, cast
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from scripts import build_payloads, ci_scope
+from scripts import build_payloads, ci_scope, docker_conformance_scope
 from scripts.metadata_schema import MetadataSchemaError, validate_metadata_schema
 from scripts.policy import (
     canonical_build_tag,
@@ -65,6 +65,7 @@ GLOBAL_IMAGE_INPUTS = (
     "security/**",
     "scripts/container_engine.py",
     "scripts/ci_scope.py",
+    "scripts/docker_conformance_scope.py",
     "scripts/image_inputs.py",
     "scripts/runtime_tests.py",
     "scripts/oci_artifacts.py",
@@ -798,8 +799,9 @@ def _changed_files(before: str | None, sha: str, event_name: str) -> list[str] |
         _write_stderr("warning: git is unavailable; falling back to a full image rebuild.")
         return None
 
+    # Keep both path endpoints so an input moved away still selects its original consumers.
     result = subprocess.run(  # noqa: S603
-        [git, "-C", str(_repo_root()), "diff", "--name-only", before, sha],
+        [git, "-c", "diff.renames=false", "-C", str(_repo_root()), "diff", "--name-only", before, sha],
         capture_output=True,
         check=False,
         text=True,
@@ -810,7 +812,7 @@ def _changed_files(before: str | None, sha: str, event_name: str) -> list[str] |
         )
         return None
 
-    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    return result.stdout.splitlines()
 
 
 def _input_matches(pattern: str, file_path: str) -> bool:
@@ -858,7 +860,9 @@ def _manual_image_names(images: list[JsonMap], options: PlanOptions) -> tuple[se
     _fail(f"Unsupported manual build scope: {scope}.")
 
 
-def _selected_images(images: list[JsonMap], options: PlanOptions) -> tuple[set[str], list[str] | None, str]:
+def _selected_images(  # noqa: PLR0911 - each independent event/transition has its own selection result
+    images: list[JsonMap], options: PlanOptions
+) -> tuple[set[str], list[str] | None, str]:
     if options.event_name == "schedule":
         return (
             {image["name"] for image in images if image.get("build", {}).get("scheduled", True) is not False},
@@ -873,6 +877,15 @@ def _selected_images(images: list[JsonMap], options: PlanOptions) -> tuple[set[s
     files = _changed_files(before=options.before, sha=options.sha, event_name=options.event_name)
     if files is None:
         return {image["name"] for image in images}, None, "changed-file diff unavailable; safe full rebuild"
+
+    if (
+        options.event_name == "push"
+        and options.ref_name == options.default_branch
+        and options.before
+        and {image["name"] for image in images} >= docker_conformance_scope.IMAGES
+        and docker_conformance_scope.matches(_repo_root(), options.before, options.sha, files)
+    ):
+        return set(docker_conformance_scope.IMAGES), files, "initial DockerLens rootless fixture publication"
 
     if options.before and ci_scope.is_tool_only_change(_repo_root(), options.before, options.sha, files):
         selected: set[str] = set()

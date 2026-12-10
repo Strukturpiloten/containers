@@ -73,6 +73,8 @@ class DockerCurlTests(unittest.TestCase):
         recipes = []
         for selector, manager, package, expected_install, query in DISTRO_CASES:
             branch = source.split(f"    {selector})\n", 1)[1].split("\n        ;;", 1)[0]
+            # The ordinary three-argument route keeps the selector at the package name.
+            branch = branch.replace('"$engine_selector"', '"$engine_package"')
             install = next(
                 line.strip()
                 for line in branch.splitlines()
@@ -210,6 +212,7 @@ class DockerCurlTests(unittest.TestCase):
     def test_inventory_moved_before_install_is_rejected_from_recipe_source(self) -> None:
         read_text = Path.read_text
         for name, _package, (install, inventory, _probe), _expected in self.recipes():
+            source_install = install
             selector, mode = name.rsplit(":", 1)
             if selector == "upstream":
                 target = ROOT / f"images/docker/upstream/{mode}.Containerfile"
@@ -222,10 +225,12 @@ class DockerCurlTests(unittest.TestCase):
                 start = source.index(f"    {selector})\n")
                 end = source.index("\n        ;;", start)
                 separator = "\n        "
+                if '"$engine_selector"' in source[start:end]:
+                    source_install = install.replace('"$engine_package"', '"$engine_selector"')
             # Move the real inventory command, leaving a shell no-op in its old
             # position. Only in-memory source changes; no provisioning is run.
             region = source[start:end].replace(inventory, ":", 1)
-            region = region.replace(install, inventory + separator + install, 1)
+            region = region.replace(source_install, inventory + separator + source_install, 1)
             changed = source[:start] + region + source[end:]
             with (
                 self.subTest(recipe=name),

@@ -207,5 +207,28 @@ class NautobotFixtureExemptionTests(unittest.TestCase):
                     _runtime_skips(record, nested_disabled=False, profile=change.get("profile", "nautobot"))
 
 
+class DockerLensFixtureDeferralTests(unittest.TestCase):
+    def test_only_the_exact_deferral_is_admitted_for_the_two_docker_fixtures(self) -> None:
+        skipped = {
+            "name": "32 MiB single-PID1 OOM reporting",
+            "status": "skipped",
+            "reason": "Deferred for DockerLens 0.2.0 (https://github.com/Strukturpiloten/docker-lens/issues/312)",
+        }
+        for name in ("docker-29-8-1-conformance-rootless", "docker-debian-11-conformance-rootless"):
+            record = {"image": name, "checks": [*RUNTIME["checks"], skipped]}
+            with self.subTest(image=name):
+                _runtime_skips(record, nested_disabled=False, profile="docker")
+            for profile, overrides in (
+                ("podman", {}),
+                ("docker", {"image": name + "-other"}),
+                ("docker", {"checks": [{**skipped, "name": "bounded nested PID enforcement"}]}),
+                ("docker", {"checks": [{**skipped, "reason": "untracked skip"}]}),
+                ("docker", {"checks": [skipped, {"name": "verify memory probe cleanup", "status": "failed"}]}),
+                ("docker", {"checks": [skipped, {"name": "nested Docker runtime", "status": "skipped"}]}),
+            ):
+                with self.subTest(image=name, profile=profile, overrides=overrides), self.assertRaises(EvidenceError):
+                    _runtime_skips({**record, **overrides}, nested_disabled=False, profile=profile)
+
+
 if __name__ == "__main__":
     unittest.main()
