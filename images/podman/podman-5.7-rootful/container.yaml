@@ -27,7 +27,7 @@ build:
   runtimeBaseArg: FEDORA_IMAGE
   args:
     FEDORA_IMAGE:
-      value: registry.fedoraproject.org/fedora-minimal:44@sha256:2c79fb10623ae6bc5d9afc06f72db8dff23ceb7cd0de5c53eb27b5e6b080bee8
+      value: registry.fedoraproject.org/fedora-minimal:44@sha256:1dc71a24540b046af7cae42414981e08d6cb820a68186efeec3bb6d0dabe93c3
       type: external-image
     HOME_DIR: {value: /root, type: static}
     RUN_AS_USER: {value: root, type: static}
