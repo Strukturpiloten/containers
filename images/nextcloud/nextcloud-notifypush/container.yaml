@@ -35,10 +35,10 @@ build:
       value: https://github.com/nextcloud/notify_push.git
       type: static
     NOTIFYPUSH_VERSION:
-      value: v1.4.2
+      value: v1.5.1
       type: static
     NOTIFYPUSH_COMMIT:
-      value: e393d172087e872fa88dc87baa39e6eb1bbde496
+      value: 9224ac46d686a3cfff6a6ee2f002fa796b044427
       type: static
 
 dependencies:
