@@ -259,6 +259,7 @@ class PlanningTests(unittest.TestCase):
             "strukturbo-hardware-discovery",
             "strukturbo-hardware-admin",
             "strukturbo-provisioning",
+            "nvidia-networking",
             "strukturbo-provisioning-lab-authority",
         }
         for event in ("schedule", "push", "pull_request", "merge_group", "workflow_dispatch"):
