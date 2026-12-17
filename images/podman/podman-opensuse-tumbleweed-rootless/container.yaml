@@ -27,7 +27,7 @@ build:
   runtimeBaseArg: DISTRO_IMAGE
   args:
     DISTRO_IMAGE:
-      value: registry.opensuse.org/opensuse/tumbleweed:latest@sha256:48667a5a1cc2b370e038bd874e04727ce6deedd1865181bb91303669efb199d1
+      value: registry.opensuse.org/opensuse/tumbleweed:latest@sha256:90585cf66fbf00f7c62969af78c7c71efdd601a118bab76c2663940204e06bc5
       type: external-image
     HOME_DIR: {value: /home/podman, type: static}
     RUN_AS_USER: {value: podman, type: static}
