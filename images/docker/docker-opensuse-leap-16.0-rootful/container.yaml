@@ -19,7 +19,7 @@ build:
   runtimeBaseArg: DISTRO_IMAGE
   args:
     DISTRO_IMAGE:
-      value: registry.opensuse.org/opensuse/leap:16.0@sha256:613e8f412410c9e4ea2b11da08ecb27d8e87a05d7fb5d3805ba1366a469075f3
+      value: registry.opensuse.org/opensuse/leap:16.0@sha256:806f9456d038485d28541a415790f383b201b1510eb98f0bb7078f5820a66f86
       type: external-image
     DISTRO_ID:
       value: opensuse-leap-16.0
