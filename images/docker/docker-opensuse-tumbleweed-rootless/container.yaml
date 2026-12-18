@@ -19,7 +19,7 @@ build:
   runtimeBaseArg: DISTRO_IMAGE
   args:
     DISTRO_IMAGE:
-      value: registry.opensuse.org/opensuse/tumbleweed:latest@sha256:90585cf66fbf00f7c62969af78c7c71efdd601a118bab76c2663940204e06bc5
+      value: registry.opensuse.org/opensuse/tumbleweed:latest@sha256:f9341571aa75a2b17c285884b948f098f93308a0c66d36576cd077650325f6ae
       type: external-image
     DISTRO_ID:
       value: opensuse-tumbleweed
