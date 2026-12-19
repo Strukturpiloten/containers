@@ -49,13 +49,13 @@ runs:
         case "$(uname -m)" in
           x86_64)
             machine=amd64
-            release=v0.121.1
-            expected=bc3ea3f9e6fd56ac781c08c6c5e614271b79f438200757f6932085c19b0a4657
+            release=v0.124.0
+            expected=eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe
             ;;
           aarch64)
             machine=arm64
-            release=v0.121.1
-            expected=33670612aad351c48cf3c37f4a85d8b043d1b64b21e6034e675bb00b956d78c1
+            release=v0.124.0
+            expected=aa47fcf12b17facbb55c7d620ce2eb819e2bc4a2fd3f1b5a67c416532cb5f145
             ;;
           *) echo "Unsupported Grype host architecture" >&2; exit 2 ;;
         esac
