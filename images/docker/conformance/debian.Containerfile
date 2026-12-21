@@ -14,7 +14,9 @@ RUN sh /usr/local/bin/install-docker-packages "${DISTRO_ID}" "${ENGINE_PACKAGE}"
 FROM packaged AS probe
 COPY images/docker/conformance/resource-probe.c /resource-probe.c
 COPY images/docker/conformance/build-probe.sh /build-probe.sh
+COPY images/docker/docker-29-8-1-conformance-rootless/pids-probe.c /pids-probe.c
 RUN sh /build-probe.sh "${DISTRO_ID}" \
+    && cc -std=c99 -O2 -Wall -Wextra -Werror /pids-probe.c -o /probe/docker-pids-probe \
     && sh /usr/local/bin/verify-debian-package after-compiler "${ENGINE_PACKAGE_VERSION}" "${ENGINE_VERSION}"
 
 FROM packaged
@@ -31,7 +33,9 @@ RUN chmod 0755 /usr/local/bin/start-conformance-* \
     && sh /usr/local/bin/verify-debian-package after-systemd "${ENGINE_PACKAGE_VERSION}" "${ENGINE_VERSION}"
 COPY images/docker/docker-debian-11-conformance-rootless/daemon.json /etc/strukturpiloten/docker/daemon.json
 COPY images/docker/docker-debian-11-conformance-rootless/docker.conf /etc/systemd/user/docker.service.d/debian11.conf
+COPY --chown=0:0 --chmod=0644 images/docker/docker-debian-11-conformance-rootless/90-dockerlens-pids-leaf.conf /etc/systemd/user.conf.d/90-dockerlens-pids-leaf.conf
 COPY --from=probe /probe/docker-resource-probe /usr/local/bin/docker-resource-probe
+COPY --from=probe /probe/docker-pids-probe /usr/local/bin/docker-pids-probe
 COPY --from=probe /probe/compiler-packages /usr/share/strukturpiloten/docker/compiler-packages
 COPY --from=probe /probe/compiler-source /usr/share/strukturpiloten/docker/compiler-source
 ARG OCI_BASE_DIGEST=""

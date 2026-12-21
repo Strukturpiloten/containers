@@ -10,11 +10,13 @@ import signal
 import subprocess
 import threading
 import time
+from contextvars import ContextVar
 from typing import TYPE_CHECKING, Self
 
 from scripts.runtime_tests import ProbeError
 
 if TYPE_CHECKING:
+    from contextvars import Token
     from types import TracebackType
 
     from scripts.runtime_tests import RuntimeContext
@@ -27,6 +29,16 @@ STORE_POLL_SECONDS = 2.0
 STORE_SAMPLE_TIMEOUT_SECONDS = 5
 STORE_SAMPLE_ATTEMPTS = 4
 STORE_SAMPLE_RETRY_DELAY_SECONDS = 0.05
+SYSTEMD_CONFORMANCE_IMAGES = frozenset({"docker-29-8-1-conformance-rootless", "docker-debian-11-conformance-rootless"})
+_conformance_budget: ContextVar[IsolatedStoreDiskBudget | None] = ContextVar("conformance_disk_budget", default=None)
+
+
+def checkpoint_conformance_store(ctx: RuntimeContext) -> None:
+    """Use the already admitted sampler for this exact fixture invocation."""
+    budget = _conformance_budget.get()
+    if budget is None or budget.ctx is not ctx:
+        raise ProbeError("conformance probe has no disk budget for this invocation")
+    budget.checkpoint()
 
 
 def outer_container_limits() -> tuple[str, ...]:
@@ -105,6 +117,7 @@ class IsolatedStoreDiskBudget:
         self._error: str | None = None
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._poll, name="isolated-docker-disk-budget", daemon=True)
+        self._conformance_token: Token[IsolatedStoreDiskBudget | None] | None = None
 
     def _du_once(self) -> tuple[int, str, str]:
         command = [
@@ -239,19 +252,26 @@ class IsolatedStoreDiskBudget:
             self._record()
             raise failure
         self._thread.start()
+        if getattr(self.ctx, "name", None) in SYSTEMD_CONFORMANCE_IMAGES:
+            self._conformance_token = _conformance_budget.set(self)
         return self
 
     def __exit__(
         self, error_type: type[BaseException] | None, _error: BaseException | None, _traceback: TracebackType | None
     ) -> None:
         """Record the peak and fail if the budget was exceeded or unreadable."""
-        self._stop.set()
-        self._thread.join()
         try:
-            self._measure()
-        except ProbeError as error:
-            self._error = str(error)
-        self._record()
-        failure = self._failure()
-        if failure is not None and error_type is None:
-            raise failure
+            self._stop.set()
+            self._thread.join()
+            try:
+                self._measure()
+            except ProbeError as error:
+                self._error = str(error)
+            self._record()
+            failure = self._failure()
+            if failure is not None and error_type is None:
+                raise failure
+        finally:
+            if self._conformance_token is not None:
+                _conformance_budget.reset(self._conformance_token)
+                self._conformance_token = None

@@ -9,11 +9,13 @@ import re
 import time
 from typing import TYPE_CHECKING
 
+from scripts.runtime_resource_budgets import SYSTEMD_CONFORMANCE_IMAGES, checkpoint_conformance_store
 from scripts.runtime_tests import ProbeError
 
 OOM_EXIT_CODE = 137
 RESOURCE_PROBE = "/usr/local/bin/docker-resource-probe"
-SINGLE_PID1_DEFERRED_IMAGES = frozenset({"docker-29-8-1-conformance-rootless", "docker-debian-11-conformance-rootless"})
+DEBIAN_11_CONFORMANCE = "docker-debian-11-conformance-rootless"
+SINGLE_PID1_DEFERRED_IMAGES = frozenset({"docker-29-8-1-conformance-rootless", DEBIAN_11_CONFORMANCE})
 SINGLE_PID1_CHECK = "32 MiB single-PID1 OOM reporting"
 SINGLE_PID1_DEFERRAL = "Deferred for DockerLens 0.2.0 (https://github.com/Strukturpiloten/docker-lens/issues/312)"
 
@@ -21,7 +23,7 @@ if TYPE_CHECKING:
     from scripts.runtime_tests import RuntimeContext
 
 
-def _user(ctx: RuntimeContext, container: str, name: str, *args: str) -> str:
+def _user(ctx: RuntimeContext, container: str, name: str, *args: str, timeout: int | None = None) -> str:
     return ctx.podman(
         name,
         "exec",
@@ -33,7 +35,17 @@ def _user(ctx: RuntimeContext, container: str, name: str, *args: str) -> str:
         "XDG_RUNTIME_DIR=/run/user/1000",
         "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus",
         *args,
+        timeout=timeout,
     )
+
+
+def _probe_user(ctx: RuntimeContext, container: str, name: str, *args: str) -> str:
+    if getattr(ctx, "name", None) not in SYSTEMD_CONFORMANCE_IMAGES:
+        return _user(ctx, container, name, *args)
+    checkpoint_conformance_store(ctx)
+    output = _user(ctx, container, name, *args)
+    checkpoint_conformance_store(ctx)
+    return output
 
 
 def verify_systemd(ctx: RuntimeContext, container: str) -> None:
@@ -116,6 +128,9 @@ def _verify_memory(ctx: RuntimeContext, container: str, image: str, case: str, l
     memory_name = f"docker-conformance-memory-{case}"
     single_pid1 = case == "single-pid1"
     since = str(time.time_ns() // 1_000_000_000)
+    scoped = getattr(ctx, "name", None) in SYSTEMD_CONFORMANCE_IMAGES
+    if scoped:
+        checkpoint_conformance_store(ctx)
     try:
         identity = _user(
             ctx,
@@ -136,9 +151,11 @@ def _verify_memory(ctx: RuntimeContext, container: str, image: str, case: str, l
         )
         if re.fullmatch(r"[a-f0-9]{64}", identity) is None:
             raise ProbeError("nested memory probe returned no container ID")
-        status = _user(ctx, container, f"wait for memory probe ({case})", "docker", "wait", identity)
+        if scoped:
+            checkpoint_conformance_store(ctx)
+        status = _probe_user(ctx, container, f"wait for memory probe ({case})", "docker", "wait", identity)
         state = json.loads(
-            _user(
+            _probe_user(
                 ctx,
                 container,
                 f"read Docker memory probe state ({case})",
@@ -149,8 +166,8 @@ def _verify_memory(ctx: RuntimeContext, container: str, image: str, case: str, l
                 identity,
             )
         )
-        output = _user(ctx, container, f"read nested memory counters ({case})", "docker", "logs", identity)
-        events = _user(
+        output = _probe_user(ctx, container, f"read nested memory counters ({case})", "docker", "logs", identity)
+        events = _probe_user(
             ctx,
             container,
             f"query matching Docker OOM events ({case})",
@@ -208,7 +225,7 @@ def _verify_memory(ctx: RuntimeContext, container: str, image: str, case: str, l
 
 def verify_enforcement(ctx: RuntimeContext, container: str, image: str) -> None:
     """Verify local memory effects, Docker reporting, bounded PID refusal and cleanup."""
-    if ctx.name == "docker-29-8-1-conformance-rootless":
+    if ctx.name in SYSTEMD_CONFORMANCE_IMAGES:
         from scripts.runtime_docker_pids import verify_pids  # noqa: PLC0415
 
         verify_pids(ctx, container, image)
@@ -218,7 +235,7 @@ def verify_enforcement(ctx: RuntimeContext, container: str, image: str) -> None:
         ("finite", ("--memory", "64m", "--memory-swap", "64m")),
     ):
         _verify_memory(ctx, container, image, case, limits)
-    output = _user(
+    output = _probe_user(
         ctx,
         container,
         "bounded nested PID enforcement",

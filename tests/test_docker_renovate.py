@@ -120,6 +120,23 @@ class DockerRenovateTests(unittest.TestCase):
             groups.update(pair_groups)
         self.assertEqual(len(groups), len(DISTROS))
 
+    def test_debian_conformance_base_has_one_owner_and_its_engine_package_is_static(self) -> None:
+        path = "images/docker/docker-debian-11-conformance-rootless/container.yaml"
+        source = (ROOT / path).read_text(encoding="utf-8")
+        managers = [item for item in self.managers if _matches_path(item["managerFilePatterns"], path)]
+        self.assertEqual(len(managers), 1)
+        extraction = re.compile(managers[0]["matchStrings"][0].replace("(?<", "(?P<"))
+        matches = list(extraction.finditer(source))
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0].group("depName", "currentValue"), ("docker.io/library/debian", "11"))
+        args = yaml.safe_load(source)["build"]["args"]
+        self.assertEqual(args["ENGINE_PACKAGE_VERSION"], {"value": "20.10.5+dfsg1-1+deb11u2", "type": "static"})
+        groups = [rule["groupName"] for rule in self.rules if path in rule.get("matchFileNames", [])]
+        self.assertEqual(groups, ["Docker Debian 11 distro base"])
+        for update in ("major", "minor", "patch"):
+            rules = _matching_rules(self.rules, path, "docker.io/library/debian", "11", update)
+            self.assertTrue(any(rule.get("enabled") is False for rule in rules))
+
     def test_upstream_alpine_pin_and_group_exclude_distro_images(self) -> None:
         pin = next(
             rule

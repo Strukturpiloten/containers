@@ -196,10 +196,11 @@ class ConformanceEnforcementTests(unittest.TestCase):
                 self.subTest(image=name),
                 patch("scripts.runtime_docker_conformance._verify_memory") as memory,
                 patch("scripts.runtime_docker_conformance._user", return_value="bounded-pid-refusal") as guest,
+                patch("scripts.runtime_docker_conformance.checkpoint_conformance_store"),
                 patch("scripts.runtime_docker_pids.verify_pids") as pids,
             ):
                 verify_enforcement(ctx, "outer", "fixture")
-                if name == "docker-29-8-1-conformance-rootless":
+                if deferred:
                     pids.assert_called_once_with(ctx, "outer", "fixture")
                 else:
                     pids.assert_not_called()
@@ -247,6 +248,8 @@ class ConformanceEnforcementTests(unittest.TestCase):
         with (
             patch("scripts.runtime_docker_conformance._verify_memory") as memory,
             patch("scripts.runtime_docker_conformance._user", return_value=""),
+            patch("scripts.runtime_docker_conformance.checkpoint_conformance_store"),
+            patch("scripts.runtime_docker_pids.verify_pids"),
             self.assertRaisesRegex(ProbeError, "PID probe lacks"),
         ):
             verify_enforcement(ctx, "outer", "fixture")

@@ -15,6 +15,25 @@ cgroup v2 namespace, controller delegation and `oom_score_adj=0` for this vintag
 The [runner routes](../conformance/README.md) describe producer and consumer
 execution and qualification.
 
+The fixture packages a root-owned `0644` drop-in in `/etc/systemd/user.conf.d/`
+with `DefaultTasksMax=infinity`. It applies to units in the dedicated guest user
+manager that lack an explicit `TasksMax`. The Docker service keeps its 168-task
+limit and the delegated manager unit keeps `TasksMax=infinity`. Under the
+512-task outer limit, the stock UID slice's 33% policy resolves to 168 tasks.
+
+On each native producer architecture, the shared held PIDs probe joins the
+nested Engine container and worker to the guest's transient systemd scope. It
+requires literal local `pids.max` values of `max` for both an omitted CLI option
+and explicit `--pids-limit -1`, and `16` and `64` for finite CLI requests. The
+Bullseye CLI sends zero for the omitted option. The Engine reports null on
+Inspect for both unlimited controls. The probe checks leaf-local fork refusal
+and events at 16, bounded allocation in the other cases, and reuse and cleanup
+for every case. The worker's cgroup v2 mount must expose `pids.events.local`
+with enforcing-leaf semantics, which requires the absence of `pids_localevents`.
+A `max` leaf still inherits ancestor ceilings. These are isolated image smoke checks.
+DockerLens qualification requires the full CLI and rendered-request suite on
+the published digest.
+
 The packaged stage verifies installed state, package revision, executable paths,
 Engine/CLI versions, UID/GID, home ownership and subordinate IDs. Verification
 runs again after installing guest systemd and in the disposable compiler stage.
