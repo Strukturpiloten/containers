@@ -27,7 +27,7 @@ build:
   runtimeBaseArg: FEDORA_IMAGE
   args:
     FEDORA_IMAGE:
-      value: registry.fedoraproject.org/fedora-minimal:44@sha256:e520eee225f3808edb1bbe1defb47e6172fd4dacc8f0328cb24409c166a0ea4d
+      value: registry.fedoraproject.org/fedora-minimal:44@sha256:414ec0b0e5818a93f53582502070dce487e64cc0493b883ff9c116cebb7091e5
       type: external-image
     HOME_DIR: {value: /home/podman, type: static}
     RUN_AS_USER: {value: podman, type: static}
