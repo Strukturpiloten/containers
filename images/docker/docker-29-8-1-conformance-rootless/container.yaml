@@ -40,6 +40,8 @@ inputs:
 - images/docker/conformance/resource-probe.c
 - scripts/runtime_docker_conformance.py
 - scripts/runtime_docker_pids.py
+- scripts/runtime_resource_budgets.py
+- tests/test_docker_conformance.py
 - tests/test_docker_upstream_conformance.py
 - shared/oci-labels.env
 lifecycle:

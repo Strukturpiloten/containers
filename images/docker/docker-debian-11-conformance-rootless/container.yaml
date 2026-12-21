@@ -52,6 +52,7 @@ dependencies:
       arg: DISTRO_IMAGE
 inputs:
   - images/docker/docker-debian-11-conformance-rootless/**
+  - images/docker/docker-29-8-1-conformance-rootless/pids-probe.c
   - images/docker/conformance/*.sh
   - images/docker/conformance/*.conf
   - images/docker/conformance/*.service
@@ -60,6 +61,11 @@ inputs:
   - images/docker/conformance/debian.Containerfile
   - images/docker/platforms/install-packages.sh
   - scripts/runtime_docker_conformance.py
+  - scripts/runtime_docker_pids.py
+  - scripts/runtime_resource_budgets.py
+  - tests/test_docker_conformance.py
+  - tests/test_docker_debian11_conformance.py
+  - tests/test_docker_upstream_conformance.py
   - shared/oci-labels.env
 lifecycle:
   state: legacy

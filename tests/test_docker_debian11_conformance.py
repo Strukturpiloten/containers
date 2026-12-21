@@ -16,13 +16,15 @@ from scripts.metadata_schema import validate_metadata_schema
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFORMANCE = ROOT / "images/docker/conformance"
+IMAGE = ROOT / "images/docker/docker-debian-11-conformance-rootless"
+PROBE_SOURCE = "images/docker/docker-29-8-1-conformance-rootless/pids-probe.c"
 PACKAGE = "20.10.5+dfsg1-1+deb11u2"
 ENGINE = "20.10.5+dfsg1"
 
 
 class Debian11ConformanceMetadataTests(unittest.TestCase):
     def test_metadata_preserves_exact_vendor_base_and_two_architectures(self) -> None:
-        path = ROOT / "images/docker/docker-debian-11-conformance-rootless/container.yaml"
+        path = IMAGE / "container.yaml"
         source = path.read_text()
         self.assertTrue(source.startswith("---\n"))
         metadata = yaml.safe_load(source)
@@ -49,15 +51,14 @@ class Debian11ConformanceMetadataTests(unittest.TestCase):
         historical = yaml.safe_load(
             (ROOT / "images/docker/docker-29-8-1-conformance-rootless/container.yaml").read_text()
         )
-        upstream_only = {"scripts/runtime_docker_pids.py"}
-        self.assertTrue(upstream_only <= set(historical["inputs"]))
-        self.assertTrue(upstream_only.isdisjoint(inputs))
+        self.assertIn(PROBE_SOURCE, inputs)
+        self.assertIn("tests/test_docker_debian11_conformance.py", inputs)
         for value in historical["inputs"]:
-            if value not in upstream_only and (
-                value.startswith(("scripts/", ".github/")) or value == "shared/oci-labels.env"
-            ):
+            if value.startswith(("scripts/", "tests/", ".github/")) or value == "shared/oci-labels.env":
                 self.assertIn(value, inputs)
-        self.assertFalse(any("upstream" in value or "payload.yaml" in value for value in inputs))
+        self.assertFalse(
+            any(value.startswith("images/docker/upstream/") or value.endswith("/payload.yaml") for value in inputs)
+        )
 
     def test_recipe_uses_vendor_stage_and_keeps_compiler_out_of_final_stage(self) -> None:
         source = (CONFORMANCE / "debian.Containerfile").read_text()
@@ -67,13 +68,17 @@ class Debian11ConformanceMetadataTests(unittest.TestCase):
         self.assertIn('verify-debian-package before-systemd "${ENGINE_PACKAGE_VERSION}" "${ENGINE_VERSION}"', packaged)
         self.assertTrue(compiler.startswith("packaged AS probe\n"))
         self.assertIn('sh /build-probe.sh "${DISTRO_ID}"', compiler)
+        self.assertIn(f"COPY {PROBE_SOURCE} /pids-probe.c\n", compiler)
+        self.assertIn("cc -std=c99 -O2 -Wall -Wextra -Werror /pids-probe.c -o /probe/docker-pids-probe", compiler)
         self.assertIn("verify-debian-package after-compiler", compiler)
         self.assertTrue(final.startswith("packaged\n"))
         self.assertLess(final.index("install-systemd.sh"), final.index("verify-debian-package after-systemd"))
         self.assertIn("COPY --from=probe /probe/docker-resource-probe", final)
+        self.assertIn("COPY --from=probe /probe/docker-pids-probe /usr/local/bin/docker-pids-probe\n", final)
         self.assertIn("USER 0\nSTOPSIGNAL SIGRTMIN+3", final)
         self.assertNotIn("build-probe.sh", final)
         self.assertNotIn("gcc", final)
+        self.assertNotIn("pids-probe.c", final)
         self.assertNotIn("payload", source)
         self.assertNotIn("fetch", source)
 
@@ -103,7 +108,7 @@ class Debian11ConformanceMetadataTests(unittest.TestCase):
                 self.assertEqual(result.returncode == 0, success)
 
     def test_debian_service_and_vfs_are_installed_into_the_guest(self) -> None:
-        image_dir = ROOT / "images/docker/docker-debian-11-conformance-rootless"
+        image_dir = IMAGE
         daemon = json.loads((image_dir / "daemon.json").read_text())
         common = json.loads((CONFORMANCE / "rootless.json").read_text())
         self.assertEqual(daemon, common | {"storage-driver": "vfs"})
@@ -119,6 +124,18 @@ class Debian11ConformanceMetadataTests(unittest.TestCase):
             ("daemon.json", "/etc/strukturpiloten/docker/daemon.json"),
         ):
             self.assertIn(f"COPY {image_dir.relative_to(ROOT)}/{source} {dest}\n", recipe)
+
+    def test_manager_dropin_is_applied_in_the_dedicated_guest_user_manager(self) -> None:
+        dropin = IMAGE / "90-dockerlens-pids-leaf.conf"
+        self.assertEqual(dropin.read_bytes(), b"[Manager]\nDefaultTasksMax=infinity\n")
+        recipe = (CONFORMANCE / "debian.Containerfile").read_text()
+        self.assertIn(
+            f"COPY --chown=0:0 --chmod=0644 {dropin.relative_to(ROOT)} /etc/systemd/user.conf.d/{dropin.name}\n",
+            recipe.split("FROM packaged\n", 1)[1],
+        )
+        self.assertEqual(recipe.count(dropin.name), 2)
+        self.assertNotIn("system.conf.d", recipe)
+        self.assertNotIn("user-1000.slice.d", recipe)
 
     def test_guest_setup_keeps_vendor_isolation_and_narrow_packaged_path(self) -> None:
         source = (CONFORMANCE / "install-systemd.sh").read_text()
