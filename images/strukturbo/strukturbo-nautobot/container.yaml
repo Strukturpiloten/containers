@@ -25,7 +25,7 @@ build:
   runtimeBaseArg: BASE_IMAGE
   args:
     BASE_IMAGE:
-      value: docker.io/networktocode/nautobot:3.3.1@sha256:b224b7ebc039a3f7be14ffbcc2c698476b58db1eb82165773489f681a7c98d0a
+      value: docker.io/networktocode/nautobot:3.3.2@sha256:11d0394cb355cb887bfdb793d1945155c051bee4681e3e25b0b8504501436afb
       type: external-image
     DATABASE_IMAGE:
       value: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie@sha256:9bcb0686d78d4e9cd31e704c30356364d705233284e88c30f219460edf2257bf
