@@ -1,0 +1,26 @@
+# Local build using an authorized, committed-source wheel and a prepared wheelhouse.
+FROM docker.io/networktocode/nautobot:3.3.1-py3.14@sha256:b8e04862cf6d69c79d659dcddeda7fe4c6ca377c7b55a6e1389efb57b388c640
+
+USER 0
+ARG WHEEL_SHA256
+ARG BOOTSTRAP_REVISION
+LABEL org.opencontainers.image.source="https://github.com/Strukturpiloten/containers" \
+      io.strukturbo.app.revision="${BOOTSTRAP_REVISION}"
+COPY --chmod=0644 provenance.json /usr/share/strukturpiloten/strukturbo-nautobot.json
+RUN --mount=type=bind,source=.,target=/inputs,ro \
+    mkdir /tmp/registry-wheels \
+    && cp /inputs/nautobot_strukturbo-0.11.0-py3-none-any.whl /tmp/registry-wheels/ \
+    && printf '%s  %s\n' "${WHEEL_SHA256}" /tmp/registry-wheels/nautobot_strukturbo-0.11.0-py3-none-any.whl | sha256sum -c - \
+    && python -c 'import json, re, sys; from pathlib import Path; record = json.loads(Path("/usr/share/strukturpiloten/strukturbo-nautobot.json").read_text()); assert re.fullmatch(r"[a-f0-9]{40}", sys.argv[1]) and record["sourceCommit"] == sys.argv[1] and record["wheel_sha256"] == sys.argv[2]; assert record["versions"]["nautobot"] == "3.3.1" and record["versions"]["nautobot-strukturbo"] == "0.11.0"' "${BOOTSTRAP_REVISION}" "${WHEEL_SHA256}" \
+    && python -m pip install --no-cache-dir --no-compile --no-index --no-deps --only-binary=:all: \
+       --require-hashes --find-links=/inputs/wheels -r /inputs/requirements.txt -r /inputs/requirements-s3.txt \
+    && python -m pip install --no-cache-dir --no-compile --no-index --no-deps \
+       /tmp/registry-wheels/nautobot_strukturbo-0.11.0-py3-none-any.whl \
+    && python -m pip check \
+    && python /inputs/verify-image.py \
+    && rm -r /tmp/registry-wheels
+USER 999:999
+RUN test -r /usr/share/strukturpiloten/strukturbo-nautobot.json \
+    && python -c "from storages.backends.s3 import S3Storage"
+ENTRYPOINT []
+CMD ["nautobot-server", "start", "--ini", "/opt/nautobot/uwsgi.ini"]

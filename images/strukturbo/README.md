@@ -72,6 +72,51 @@ registry descriptor remains the historical 0.1 contract; live 0.3 use needs revi
 selection/rollout support and independent recovery acceptance before inventory/ID
 imports. All commits for this local qualification use `[skip ci]`.
 
+## Local Nautobot 3.3.1 image
+
+[Containerfile.nautobot-3.3.1](strukturbo-nautobot/Containerfile.nautobot-3.3.1)
+packages Nautobot 3.3.1 and Strukturbo 0.11.0 for Linux AMD64. Obtain the
+wheel and its build provenance through the authorized private source workflow.
+Use the reviewed source commit and wheel SHA-256 from that workflow. The
+provenance JSON records the source commit, wheel checksum, expected installed
+versions and installed application file hashes used by
+[verify-image.py](strukturbo-nautobot/verify-image.py).
+
+Run from the public Containers checkout. Set `authorized_wheel`,
+`authorized_provenance`, `reviewed_source_sha` and `reviewed_wheel_sha`
+from the authorized build. Stage the inputs in a protected temporary directory
+outside the checkout.
+
+```sh
+recipe="$PWD/images/strukturbo/strukturbo-nautobot"
+umask 077
+build="$(mktemp -d)"
+mkdir "$build/wheels"
+cp "$recipe/requirements.txt" "$recipe/requirements-s3.txt" "$recipe/verify-image.py" "$build/"
+
+base="$(awk '/^FROM / { print $2; exit }' "$recipe/Containerfile.nautobot-3.3.1")"
+podman pull --platform linux/amd64 "$base"
+podman run --rm --platform linux/amd64 --user 0:0 --entrypoint python \
+  -v "$build:/inputs:Z" "$base" -m pip --isolated download \
+  --index-url https://pypi.org/simple --no-deps --require-hashes --only-binary=:all: \
+  --dest /inputs/wheels -r /inputs/requirements.txt -r /inputs/requirements-s3.txt
+cp "$authorized_wheel" "$build/nautobot_strukturbo-0.11.0-py3-none-any.whl"
+cp "$authorized_provenance" "$build/provenance.json"
+podman build --pull=never --network=none --platform linux/amd64 --format oci \
+  --build-arg "BOOTSTRAP_REVISION=$reviewed_source_sha" \
+  --build-arg "WHEEL_SHA256=$reviewed_wheel_sha" \
+  -f "$recipe/Containerfile.nautobot-3.3.1" \
+  -t localhost/strukturbo-nautobot:3.3.1-local-0.11.0 "$build"
+```
+
+The networked step downloads public dependencies listed in the hash locks. The
+build verifies the private inputs and installed packages offline. Remove the
+temporary input directory after verification. Retain the output in protected
+storage and record its actual OCI manifest digest. Any approved distribution
+uses the corresponding private image channel. A local rebuild needs its own
+qualification and digest before deployment. The existing catalogue continues
+to select its own recipe and holds the image family out of GitHub Actions.
+
 ## Disposable inventory-acceptance candidate 0.4.0
 
 [Containerfile.inventory-acceptance](strukturbo-nautobot/Containerfile.inventory-acceptance)
