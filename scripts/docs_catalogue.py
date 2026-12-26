@@ -34,6 +34,8 @@ GUIDES = {
 
 
 def _family(name: str) -> str:
+    if name == "nvidia-networking":
+        return "strukturbo"
     family = name.split("-", 1)[0]
     if family not in FAMILIES:
         msg = f"Unknown image family for {name}."

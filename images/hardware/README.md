@@ -10,7 +10,7 @@ These generic Fedora 44 tool images support the separately maintained Strukturbo
 | [strukturbo-hardware-discovery](strukturbo-hardware-discovery/container.yaml) | CPU, PCI, SMBIOS, NIC, storage and RDMA discovery tools | linux/amd64 |
 | [strukturbo-hardware-admin](strukturbo-hardware-admin/container.yaml) | Shell, DNS, routing, SSH client and packet diagnostics | linux/amd64 |
 
-All three are experimental, admitted only for isolated tests, and excluded from scheduled builds. Local qualification does not establish GHCR publication, firmware compatibility, HTTP boot, disk safety on physical hardware or production admission. No firmware updater or target OS installer is supplied by these images.
+The three general-purpose images are experimental, admitted only for isolated tests, and excluded from scheduled builds. Local qualification does not establish GHCR publication, firmware compatibility, HTTP boot, disk safety on physical hardware or production admission. The general-purpose images include no target OS installer. A separate [NVIDIA Networking provider](nvidia-networking/README.md) uses locally supplied vendor tools and images.
 
 ## Source and updates
 
