@@ -258,6 +258,7 @@ class PlanningTests(unittest.TestCase):
             "strukturbo-hardware-builder",
             "strukturbo-hardware-discovery",
             "strukturbo-hardware-admin",
+            "strukturbo-firmware-fwupd",
             "strukturbo-provisioning",
             "strukturbo-provisioning-lab-authority",
         }
