@@ -26,7 +26,7 @@ build:
   runtimeBaseArg: DISTRO_IMAGE
   args:
     DISTRO_IMAGE:
-      value: registry.opensuse.org/opensuse/tumbleweed:latest@sha256:f1478da346b1dfd65f4edc40e37920bc25816393669111fe88a8542ce8e6c98f
+      value: registry.opensuse.org/opensuse/tumbleweed:latest@sha256:1d851cb2c9d17227e4d3cdbae3fd0ed04889cdb52dc62502fded256377ef4475
       type: external-image
     HOME_DIR: {value: /root, type: static}
     RUN_AS_USER: {value: root, type: static}
