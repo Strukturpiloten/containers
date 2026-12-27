@@ -47,19 +47,20 @@ RUN set -eux; \
     supercronic \
     tzdata; \
     install-php-extensions \
-    "@composer-${COMPOSER_VERSION}" \
-    "apcu-${PHP_APCU_VERSION}" \
+    --install-composer \
+    "--composer-version=${COMPOSER_VERSION}" \
+    "apcu:${PHP_APCU_VERSION}" \
     exif \
     gd \
     gmp \
-    "imagick-${PHP_IMAGICK_VERSION}" \
+    "imagick:${PHP_IMAGICK_VERSION}" \
     intl \
     pcntl \
     pdo_mysql \
     pdo_pgsql \
     pgsql \
     phar \
-    "redis-${PHP_REDIS_VERSION}" \
+    "redis:${PHP_REDIS_VERSION}" \
     sodium \
     sysvsem \
     zip; \
