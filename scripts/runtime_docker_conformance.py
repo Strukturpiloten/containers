@@ -54,12 +54,7 @@ def verify_systemd(ctx: RuntimeContext, container: str) -> None:
     ctx.exec("active guest user manager", container, "systemctl", "is-active", "user@1000.service")
     _user(ctx, container, "active Docker user service", "systemctl", "--user", "is-active", "docker.service")
     # Check the system manager's delegation boundary for the whole user manager.
-    ctx.exec(
-        "delegated Docker user controllers",
-        container,
-        "sh",
-        "-euc",
-        r"""
+    predicate = r"""
 unavailable() {
     echo 'service-cgroup=unavailable' >&2
     exit 1
@@ -84,8 +79,105 @@ if [ "$memory:$pids" != present:present ]; then
     printf 'service-cgroup=available memory=%s pids=%s\n' "$memory" "$pids" >&2
     exit 1
 fi
-""",
-    )
+"""
+    args = ()
+    if ctx.name == "docker-29-8-1-conformance-rootless" and ctx.architecture == "amd64":
+        # Use the predicate's existing guest exec and artifact record. The
+        # snapshot has its own short deadline, so failure falls through.
+        snapshot = r"""
+export LC_ALL=C
+as_docker_user() {
+    setpriv --reuid=1000 --regid=1000 --clear-groups env HOME=/home/docker \
+        XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus "$@"
+}
+
+read_unit() {
+    local unit=$1 fields=$2 properties property value
+    shift 2
+    properties=$("$@" show --all "--property=$fields" "$unit" 2>/dev/null) || properties=
+    control_group=
+    for property in ${fields//,/ }; do
+        if [[ $properties =~ (^|$'\n')$property=([^$'\n']*) ]] && (( ${#BASH_REMATCH[2]} <= 128 )); then
+            value=${BASH_REMATCH[2]}
+            printf '%s %s=<%s>\n' "$unit" "$property" "$value"
+            if [[ $property == ControlGroup ]]; then
+                case "$value/" in
+                    *//*|*/./*|*/../*|*[![:graph:]]*) ;;
+                    /"$unit"/|/*/"$unit"/) control_group=$value ;;
+                esac
+            fi
+        else
+            printf '%s %s=unavailable\n' "$unit" "$property"
+        fi
+    done
+}
+
+read_group() {
+    local label=$1 path=$2 file raw
+    printf '%s path=%s\n' "$label" "${path:-unavailable}"
+    for file in cgroup.controllers cgroup.subtree_control; do
+        if [[ -z $path ]]; then
+            printf '%s=unavailable\n' "$file"
+        elif raw=$(head -c 97 -- "/sys/fs/cgroup${path%/}/$file" 2>&1 && printf .); then
+            # A sentinel preserves trailing newlines through shell substitution.
+            raw=${raw%.}
+            if (( ${#raw} > 96 )); then
+                printf '%s=unavailable (oversize)\n' "$file"
+            else
+                printf '%s=read bytes=%s <%s>\n' "$file" "${#raw}" "$raw"
+            fi
+        elif [[ $raw == *': No such file or directory' ]]; then
+            printf '%s=missing\n' "$file"
+        else
+            printf '%s=unreadable\n' "$file"
+        fi
+    done
+}
+
+read_group guest-root /
+for slice in user.slice user-1000.slice; do
+    read_unit "$slice" ControlGroup systemctl
+    read_group "$slice" "$control_group"
+done
+read_unit user@1000.service ControlGroup,Delegate,DelegateControllers systemctl
+manager=$control_group
+read_group user@1000.service "$manager"
+read_unit docker.service ControlGroup,Delegate,DelegateControllers as_docker_user systemctl --user
+docker_unit=$control_group
+if [[ -n $manager && $docker_unit == "$manager/"* ]]; then
+    # Keep the optional ancestor rows within the existing evidence log limit.
+    set --
+    parent=${docker_unit%/*}
+    while [[ $parent != "$manager" && $# -lt 2 ]]; do
+        set -- "$parent" "$@"
+        parent=${parent%/*}
+    done
+    if [[ $parent != "$manager" ]]; then
+        printf 'Docker ancestors=unavailable (depth limit)\n'
+    fi
+    for parent; do
+        read_group Docker-ancestor "$parent"
+    done
+else
+    printf 'Docker ancestors=unavailable\n'
+fi
+read_group docker.service "$docker_unit"
+
+format='CgroupDriver={{.CgroupDriver}} CgroupVersion={{.CgroupVersion}} ServerVersion={{.ServerVersion}}'
+format+=' MemoryLimit={{.MemoryLimit}} PidsLimit={{.PidsLimit}}'
+if info=$(as_docker_user docker --host=unix:///run/user/1000/docker.sock info --format "$format" 2>/dev/null) \
+    && [[ $info == CgroupDriver=[![:space:]]* ]] && (( ${#info} <= 128 )); then
+    printf 'Docker daemon %s\n' "$info"
+else
+    printf 'Docker daemon CgroupDriver=unavailable\n'
+fi
+"""
+        predicate = (
+            'timeout --kill-after=1s 5s bash -uc "$1" 2>/dev/null || '
+            'printf "delegation snapshot=unavailable exit=%s\\n" "$?"\n'
+        ) + predicate
+        args = ("--", snapshot)
+    ctx.exec("delegated Docker user controllers", container, "sh", "-euc", predicate, *args)
     resources = _user(
         ctx,
         container,

@@ -1,6 +1,7 @@
 """Fail-closed producer fixture enforcement checks."""
 
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -15,6 +16,172 @@ CONTAINER_ID = "c" * 64
 MATCHING_EVENT = json.dumps({"Action": "oom", "Actor": {"ID": CONTAINER_ID}})
 COUNTERS = "before 67108864 0 0\nafter 67108864 1 1\nchild-sigkill"
 FINITE = ("--memory", "64m", "--memory-swap", "64m")
+ENGINE_FIXTURE = "docker-29-8-1-conformance-rootless"
+
+
+class DockerDelegationSnapshotTests(unittest.TestCase):
+    def test_only_the_engine_amd64_fixture_captures_the_snapshot(self) -> None:
+        for name, architecture, expected in (
+            (ENGINE_FIXTURE, "amd64", True),
+            (ENGINE_FIXTURE, "arm64", False),
+            ("docker-debian-11-conformance-rootless", "amd64", False),
+            ("docker-debian-11-conformance-rootless", "arm64", False),
+        ):
+            with self.subTest(name=name, architecture=architecture):
+                ctx = Mock(spec=RuntimeContext)
+                ctx.name = name
+                ctx.architecture = architecture
+                verify_systemd(ctx, "outer")
+                predicate = ctx.exec.call_args_list[2].args
+                self.assertEqual(predicate[:4], ("delegated Docker user controllers", "outer", "sh", "-euc"))
+                self.assertEqual(len(predicate), 7 if expected else 5)
+                self.assertEqual("delegation snapshot" in predicate[4], expected)
+                self.assertIn("service-cgroup=available memory=%s pids=%s", predicate[4])
+
+    def snapshot_context(self, directory: Path, *, driver_available: bool) -> tuple[Mock, Path]:
+        ctx = Mock(spec=RuntimeContext)
+        ctx.name = ENGINE_FIXTURE
+        ctx.architecture = "amd64"
+        ctx.checks = []
+        ctx.timeout = 45
+        ctx.directory = directory
+        ctx.image_ref = "fixture"
+        ctx.start.return_value = "outer"
+        cgroups = directory / "cgroups"
+        user_manager = cgroups / "user.slice/user-1000.slice/user@1000.service"
+        docker_unit = user_manager / "app.slice/docker.service"
+        docker_unit.mkdir(parents=True)
+        for group in (docker_unit, *docker_unit.parents):
+            if not group.is_relative_to(cgroups):
+                break
+            (group / "cgroup.controllers").write_text("cpu memory pids\n")
+            (group / "cgroup.subtree_control").write_text("memory pids\n")
+
+        commands = {
+            "systemctl": r"""
+case "$*" in
+    'show --all --property=ControlGroup user.slice') echo ControlGroup=/user.slice ;;
+    'show --all --property=ControlGroup user-1000.slice') echo ControlGroup=/user.slice/user-1000.slice ;;
+    'show --all --property=ControlGroup,Delegate,DelegateControllers user@1000.service')
+        printf '%s\n' 'Delegate=yes' 'DelegateControllers=memory pids' \
+            'ControlGroup=/user.slice/user-1000.slice/user@1000.service' ;;
+    '--user show --all --property=ControlGroup,Delegate,DelegateControllers docker.service')
+        test "$DBUS_SESSION_BUS_ADDRESS" = unix:path=/run/user/1000/bus
+        printf 'Delegate=yes\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/docker.service\n' ;;
+    'show user@1000.service --property=ControlGroup --value') echo /user.slice/user-1000.slice/user@1000.service ;;
+    *) exit 99 ;;
+esac
+""",
+            "setpriv": """
+test "$1 $2 $3" = '--reuid=1000 --regid=1000 --clear-groups'
+shift 3
+exec "$@"
+""",
+            "docker": """
+test "$HOME:$XDG_RUNTIME_DIR" = /home/docker:/run/user/1000
+test "$1 $2 $3" = '--host=unix:///run/user/1000/docker.sock info --format'
+printf 'CgroupDriver=systemd CgroupVersion=2 ServerVersion=29.8.1 MemoryLimit=true PidsLimit=true\n'
+"""
+            if driver_available
+            else "exit 1\n",
+        }
+        for command, script in commands.items():
+            path = directory / command
+            path.write_text("#!/bin/sh\nset -eu\n" + script)
+            path.chmod(0o700)
+
+        def exec_guest(check: str, container: str, *args: str) -> str:
+            self.assertEqual(container, "outer")
+            if check == "delegated Docker user controllers":
+                argv = [arg.replace("/sys/fs/cgroup", str(cgroups)) for arg in args]
+                with patch.dict(os.environ, {"PATH": f"{directory}:{os.environ['PATH']}"}):
+                    return RuntimeContext.command(ctx, check, argv)
+            return "systemd" if check == "read guest PID1" else ""
+
+        ctx.exec.side_effect = exec_guest
+        return ctx, user_manager
+
+    def test_snapshot_records_effective_paths_delegation_and_raw_values(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            ctx, user_manager = self.snapshot_context(Path(directory), driver_available=True)
+            (user_manager / "app.slice/cgroup.subtree_control").write_bytes(b"")
+            (user_manager / "app.slice/docker.service/cgroup.subtree_control").write_bytes(b"\n")
+            ctx.podman.side_effect = ["active", "systemd 2 true true", "29.8.1"]
+            verify_systemd(ctx, "outer")
+
+        (check,) = ctx.checks
+        self.assertEqual(check["exitCode"], 0)
+        snapshot = check["stdout"]
+        self.assertIn("guest-root path=/\ncgroup.controllers=read bytes=16 <cpu memory pids\n>", snapshot)
+        self.assertIn("user.slice path=/user.slice\ncgroup.controllers=read", snapshot)
+        self.assertIn("user-1000.slice path=/user.slice/user-1000.slice\ncgroup.controllers=read", snapshot)
+        self.assertIn("user@1000.service Delegate=<yes>\nuser@1000.service DelegateControllers=<memory pids>", snapshot)
+        self.assertIn(
+            "user@1000.service path=/user.slice/user-1000.slice/user@1000.service\ncgroup.controllers=", snapshot
+        )
+        self.assertIn("docker.service Delegate=<yes>\ndocker.service DelegateControllers=unavailable", snapshot)
+        self.assertIn("Docker-ancestor path=/user.slice/user-1000.slice/user@1000.service/app.slice", snapshot)
+        self.assertIn(
+            "docker.service path=/user.slice/user-1000.slice/user@1000.service/app.slice/docker.service", snapshot
+        )
+        self.assertIn("cgroup.subtree_control=read bytes=0 <>", snapshot)
+        self.assertIn("cgroup.subtree_control=read bytes=1 <\n>", snapshot)
+        self.assertIn("Docker daemon CgroupDriver=systemd CgroupVersion=2 ServerVersion=29.8.1", snapshot)
+        ctx.assert_equal.assert_any_call(
+            "Docker systemd, cgroup v2, memory and PIDs", "systemd 2 true true", "systemd 2 true true"
+        )
+
+    def test_snapshot_timeout_falls_through_to_the_original_predicate(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            ctx, _ = self.snapshot_context(Path(directory), driver_available=True)
+            timeout = Path(directory) / "timeout"
+            timeout.write_text("#!/bin/sh\ntest \"$1 $2\" = '--kill-after=1s 5s' || exit 99\nexit 124\n")
+            timeout.chmod(0o700)
+            ctx.podman.side_effect = ["active", "systemd 2 true true", "29.8.1"]
+            verify_systemd(ctx, "outer")
+
+        (check,) = ctx.checks
+        self.assertEqual(check["exitCode"], 0)
+        self.assertEqual(check["stdout"], "delegation snapshot=unavailable exit=124")
+
+    def test_snapshot_read_errors_preserve_predicate_failure_and_owned_cleanup(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            ctx, user_manager = self.snapshot_context(Path(directory), driver_available=False)
+            (user_manager / "cgroup.controllers").write_text("cpu\n")
+            (user_manager / "cgroup.subtree_control").unlink()
+            docker_controllers = user_manager / "app.slice/docker.service/cgroup.controllers"
+            docker_controllers.unlink()
+            docker_controllers.mkdir()
+            with (
+                patch("scripts.runtime_docker.verify_outer_container_limits"),
+                patch("scripts.runtime_docker.conformance_user_exec"),
+                patch("scripts.runtime_docker.verify_enforcement") as enforcement,
+                self.assertRaisesRegex(
+                    ProbeError,
+                    "delegated Docker user controllers: exit 1: service-cgroup=available memory=absent pids=absent",
+                ),
+            ):
+                _run_nested_docker(
+                    ctx, {"mode": "rootless", "launcher": "systemd", "outerPrivilege": "privileged"}, "1000", Mock()
+                )
+            enforcement.assert_not_called()
+
+        (check,) = ctx.checks
+        self.assertEqual(check["status"], "failed")
+        self.assertEqual(check["stderr"], "service-cgroup=available memory=absent pids=absent")
+        self.assertIn("cgroup.controllers=read bytes=4 <cpu\n>\ncgroup.subtree_control=missing", check["stdout"])
+        self.assertIn("cgroup.controllers=unreadable", check["stdout"])
+        self.assertIn("Docker daemon CgroupDriver=unavailable", check["stdout"])
+        ctx.logs.assert_called_once_with("outer")
+        self.assertEqual(
+            ctx.podman.call_args_list[-2:],
+            [
+                call(
+                    "signal owned Docker daemon PID 1", "exec", "outer", "sh", "-c", "systemctl poweroff", check=False
+                ),
+                call("wait for owned Docker daemon exit", "wait", "outer", timeout=30),
+            ],
+        )
 
 
 class DockerMountTests(unittest.TestCase):
@@ -230,6 +397,7 @@ class ConformanceEnforcementTests(unittest.TestCase):
 
     def test_docker_controller_readback_is_still_required(self) -> None:
         ctx = Mock(spec=RuntimeContext)
+        ctx.name = "docker-debian-11-conformance-rootless"
         ctx.checks = []
         ctx.exec.side_effect = ["systemd", "", ""]
         ctx.assert_equal.side_effect = lambda check, actual, expected: RuntimeContext.assert_equal(
