@@ -42,7 +42,7 @@ build:
       value: 6.3.0
       type: static
     PHP_EXTENSION_INSTALLER_IMAGE:
-      value: ghcr.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de
+      value: ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462
       type: external-image
     PODMAN_TYPO3_DATA_DIR_CONTAINER:
       value: /var/www/typo3
@@ -55,7 +55,7 @@ dependencies:
       image: docker.io/php
       arg: BASE_IMAGE
     - name: php-extension-installer
-      image: ghcr.io/mlocati/php-extension-installer
+      image: ghcr.io/mlocati/install-php-extensions
       arg: PHP_EXTENSION_INSTALLER_IMAGE
 
 inputs:
