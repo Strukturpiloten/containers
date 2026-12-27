@@ -139,14 +139,6 @@ Use exact names and paths, small runnable examples, and tables for repeated fact
 
 ## Local workflow
 
-Run all validation from the repository root:
+Before opening or updating an ordinary pull request, run the applicable [changed-file checks](operations.md#test-a-change). Local tests and full local CI are optional.
 
-```sh
-uv run --frozen --python 3.14 ruff format --check .
-uv run --frozen --python 3.14 ruff check .
-uv run --frozen --python 3.14 python -m unittest discover -s tests
-uv run --frozen --python 3.14 python -m scripts.container_engine validate
-uv run --frozen --python 3.14 python -m scripts.container_engine generate-workflow --check
-```
-
-Run `generate-workflow` without `--check` after changing dependency depth. Pull-request CI repeats these checks, smoke-builds every affected architecture, and reports the stable `Required CI` result used by the repository ruleset.
+Run `generate-workflow` without `--check` after changing dependency depth. Hosted CI validates the repository, smoke-builds every affected architecture, and reports the stable `Required CI` result used by the repository ruleset.
