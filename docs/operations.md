@@ -1,6 +1,8 @@
 # Build and release operations
 
-Run these commands from the repository root. `container.yaml` is the image catalogue; the generated GitHub workflows are the execution path. Use `uv run --frozen --python 3.14` for Python commands so local planning uses the same locked dependencies as CI. The commands below that call `gh workflow run`, `gh run rerun`, `promote-image`, or `rollback-image` change GitHub or GHCR state; inspect their targets first.
+Run these commands from the repository root. `container.yaml` is the image catalogue; the generated GitHub workflows are the execution path. Use `uv run --frozen --python 3.14` for Python commands so local planning uses the same locked dependencies as CI.
+
+The commands below that call `gh workflow run`, `gh run rerun`, `promote-image`, or `rollback-image` change GitHub or GHCR state. In coordinated agent work, the designated writer checks the live target, state, and authority immediately before each write. Deliberate image releases and manual deployments require explicit owner approval.
 
 ## Plan and build
 
@@ -18,7 +20,7 @@ uv run --frozen --python 3.14 python -m scripts.container_engine plan-summary \
 
 Change `--scope` to `all` (omit `--target`) or `family` with a family name such as `podman` to preview those selections. The plan expands internal reverse dependencies, allocates architecture builds to native runners, and deduplicates private payloads by manifest and architecture. The preview writes a local JSON file; it does not build or publish.
 
-To request a real build from the default branch, run:
+Use the following commands for an authorized build request from the default branch:
 
 ```sh
 gh workflow run publish-images.yml --ref main -f scope=image -f target=podman-5.4-rootless
