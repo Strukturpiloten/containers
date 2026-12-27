@@ -45,11 +45,22 @@ evidence. The other runtime and scan gates apply on AMD64 and ARM64.
 
 ## Test a change
 
-Run the non-publishing repository checks before a pull request:
+Before opening or updating an ordinary pull request, run the formatting, lint, and whitespace checks that apply to the changed files in the complete candidate diff. Repeat the applicable checks after edits. Documentation-only changes can be checked with file-format tools and Git alone.
+
+From the repository root, run `git diff --check BASE_COMMIT`, using the merge base with the current default branch for `BASE_COMMIT`. Include new files in applicable format and lint checks and repeat the whitespace check once those files appear in the Git diff. For Python changes, pass the changed Python paths to the locked Ruff commands.
+
+```sh
+uv run --frozen --python 3.14 ruff format --check path/to/changed.py
+uv run --frozen --python 3.14 ruff check --no-fix path/to/changed.py
+```
+
+Local tests and full local CI are optional for ordinary pull requests. Follow explicit task-specific qualification and release requirements. Hosted `Required CI` and the merge queue still apply.
+
+These repository-wide checks are available for additional local feedback.
 
 ```sh
 uv run --frozen --python 3.14 ruff format --check .
-uv run --frozen --python 3.14 ruff check .
+uv run --frozen --python 3.14 ruff check --no-fix .
 uv run --frozen --python 3.14 python -m unittest discover -s tests
 uv run --frozen --python 3.14 python -m scripts.container_engine validate
 uv run --frozen --python 3.14 python -m scripts.container_engine generate-workflow --check

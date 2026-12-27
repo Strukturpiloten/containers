@@ -6,15 +6,7 @@ Before editing an image, read its `images/<family>/<image>/container.yaml`, fami
 
 For a package or upstream version update, record what changed and how the installed version is verified. Distro-package images may select newer package revisions at build time; an image contract version is not an installed software version. Preserve the documented support boundary and avoid presenting compatibility fixtures as production hosts. For a new or changed nested-runtime profile, state the outer privilege, devices, namespaces, and any intentionally excluded checks in metadata and documentation. The [Docker](images/docker/README.md) and [Podman](images/podman/README.md) guides describe the tested boundaries.
 
-Run the local checks from the repository root:
-
-```sh
-uv run --frozen --python 3.14 ruff format --check .
-uv run --frozen --python 3.14 ruff check .
-uv run --frozen --python 3.14 python -m unittest discover -s tests
-uv run --frozen --python 3.14 python -m scripts.container_engine validate
-uv run --frozen --python 3.14 python -m scripts.container_engine generate-workflow --check
-```
+Before opening or updating an ordinary pull request, run the applicable [changed-file checks](docs/operations.md#test-a-change). Local tests and full local CI are optional. Follow any explicit task-specific qualification and release requirements.
 
 If a change alters the internal dependency graph, regenerate the checked-in workflow with `uv run --frozen --python 3.14 python -m scripts.container_engine generate-workflow`. Relevant runtime checks need a suitable Linux host; read the [operations guide](docs/operations.md#test-a-change) and record which profiles and architectures were actually exercised. A skipped nested check is not evidence that nested workloads work.
 

@@ -42,17 +42,9 @@ Pull requests run validation, selected builds, runtime probes, and vulnerability
 
 ## Local validation
 
-Run the repository checks before opening a pull request:
+Before opening or updating an ordinary pull request, run the applicable [changed-file checks](docs/operations.md#test-a-change). Documentation-only changes can be checked with file-format tools and Git alone.
 
-```sh
-uv run --frozen --python 3.14 ruff format --check .
-uv run --frozen --python 3.14 ruff check .
-uv run --frozen --python 3.14 python -m unittest discover -s tests
-uv run --frozen --python 3.14 python -m scripts.container_engine validate
-uv run --frozen --python 3.14 python -m scripts.container_engine generate-workflow --check
-```
-
-For a single Podman compatibility profile on a Linux host with Podman and `/dev/fuse`:
+For optional local feedback on a Podman compatibility profile, run this command on a Linux host with Podman and `/dev/fuse`.
 
 ```sh
 uv run --frozen --python 3.14 python -m scripts.container_engine test-podman-image \
