@@ -19,9 +19,13 @@ class PullRequestSourceIdentityTests(unittest.TestCase):
         workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
         # PyYAML's YAML 1.1 loader treats the unquoted workflow key 'on' as True.
         self.assertEqual(workflow[True]["merge_group"]["types"], ["checks_requested"])
-        for job in ("validate", "plan"):
-            with self.subTest(job=job):
-                step = next(step for step in workflow["jobs"][job]["steps"] if "BEFORE" in step.get("env", {}))
+        for job, step_name in (
+            ("validate", "Select validation and run focused ignore checks"),
+            ("validate", "Validate repository"),
+            ("plan", "Create build plan"),
+        ):
+            with self.subTest(job=job, step_name=step_name):
+                step = next(step for step in workflow["jobs"][job]["steps"] if step.get("name") == step_name)
                 self.assertEqual(
                     step["env"]["BEFORE"],
                     "${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha || '' }}",

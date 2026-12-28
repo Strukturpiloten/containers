@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+    outputs:
+      profile: ${{ steps.validation-profile.outputs.profile }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,16 +34,53 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           submodules: true
+      - name: Select validation and run focused ignore checks
+        id: validation-profile
+        shell: bash
+        env:
+          BASE_REF: ${{ github.event.merge_group.base_ref || github.event.pull_request.base.ref }}
+          BEFORE: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha || '' }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+
+          profile=full
+          protected_ref=""
+          case "${GITHUB_EVENT_NAME}" in
+            pull_request) protected_ref="${DEFAULT_BRANCH}" ;;
+            merge_group) protected_ref="refs/heads/${DEFAULT_BRANCH}" ;;
+          esac
+          # Only the protected base can supply the planner. First adoption uses full validation.
+          if [[ -n "${DEFAULT_BRANCH}" && -n "${protected_ref}" && "${BASE_REF}" == "${protected_ref}" &&
+                "${BEFORE}" =~ ^[0-9a-f]{40}$ ]] &&
+             git --no-replace-objects cat-file -e "${BEFORE}:scripts/ci_validation.py" 2>/dev/null; then
+            planner="$(mktemp "${RUNNER_TEMP}/ci-validation.XXXXXX.py")"
+            trap 'rm -f -- "${planner}"' EXIT
+            git --no-replace-objects show "${BEFORE}:scripts/ci_validation.py" > "${planner}"
+            profile="$(python3 -I "${planner}" "${GITHUB_EVENT_NAME}" "${BEFORE}" "${GITHUB_SHA}")"
+          fi
+          case "${profile}" in
+            full|root-ignore) ;;
+            *) echo "Unknown validation profile: ${profile}." >&2; exit 1 ;;
+          esac
+          printf 'profile=%s\n' "${profile}" >> "${GITHUB_OUTPUT}"
+          printf 'Validation profile: %s\n' "${profile}"
+          if [[ "${profile}" == root-ignore ]]; then
+            printf 'Root ignore and whitespace checks passed for %s against %s.\n' "${GITHUB_SHA}" "${BEFORE}"
+          fi
       - name: Install uv
+        if: steps.validation-profile.outputs.profile == 'full'
         uses: ./.github/actions/setup-uv
         with:
           version: ${{ env.UV_VERSION }}
       - name: Validate GitHub workflow syntax
+        if: steps.validation-profile.outputs.profile == 'full'
         uses: ./.github/actions/validate-workflows
         with:
           version: ${{ env.ACTIONLINT_VERSION }}
 
       - name: Validate repository
+        if: steps.validation-profile.outputs.profile == 'full'
         shell: bash
         env:
           BEFORE: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha || '' }}
@@ -64,6 +103,7 @@ jobs:
   plan:
     name: Plan pull-request builds
     needs: validate
+    if: needs.validate.outputs.profile == 'full'
     runs-on: <<( config.AMD64_RUNNER )>>
     timeout-minutes: 15
     permissions:
@@ -195,7 +235,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Require validation, planning, and selected builds
+      - name: Require the selected validation and builds
         shell: bash
         env:
           HAS_BUILDS: ${{ needs.plan.outputs.has_builds }}
@@ -203,24 +243,36 @@ jobs:
           PAYLOAD_RESULT: ${{ needs.payloads.result }}
           PLAN_RESULT: ${{ needs.plan.result }}
           SMOKE_RESULT: ${{ needs.smoke-build.result }}
+          VALIDATION_PROFILE: ${{ needs.validate.outputs.profile }}
           VALIDATE_RESULT: ${{ needs.validate.result }}
         run: |
           set -euo pipefail
 
-          if [ "${VALIDATE_RESULT}" != "success" ] || [ "${PLAN_RESULT}" != "success" ]; then
-            echo "Validation or build planning did not succeed." >&2
+          if [[ "${VALIDATE_RESULT}" != success ]]; then
+            echo "Selected validation did not succeed." >&2
             exit 1
           fi
-          if [ "${HAS_BUILDS}" = "true" ] && [ "${SMOKE_RESULT}" != "success" ]; then
-            echo "One or more affected container builds did not succeed." >&2
-            exit 1
-          fi
-          if [ "${HAS_BUILDS}" != "true" ] && [ "${SMOKE_RESULT}" != "skipped" ]; then
-            echo "Unexpected smoke-build result: ${SMOKE_RESULT}." >&2
-            exit 1
-          fi
-          if [ "${HAS_PAYLOADS}" = "true" ] && [ "${PAYLOAD_RESULT}" != "success" ]; then
-            echo "A required shared payload did not build successfully." >&2
-            exit 1
-          fi
+          case "${VALIDATION_PROFILE}" in
+            root-ignore)
+              if [[ "${PLAN_RESULT}" != skipped || "${SMOKE_RESULT}" != skipped || "${PAYLOAD_RESULT}" != skipped ]]; then
+                echo "Unexpected planning or build result for root ignore validation." >&2
+                exit 1
+              fi
+              ;;
+            full)
+              if [[ "${PLAN_RESULT}" != success ]]; then
+                echo "Build planning did not succeed." >&2
+                exit 1
+              fi
+              case "${HAS_BUILDS}:${SMOKE_RESULT}" in
+                true:success|false:skipped) ;;
+                *) echo "Unexpected smoke-build result: ${HAS_BUILDS}:${SMOKE_RESULT}." >&2; exit 1 ;;
+              esac
+              case "${HAS_PAYLOADS}:${PAYLOAD_RESULT}" in
+                true:success|false:skipped) ;;
+                *) echo "Unexpected payload result: ${HAS_PAYLOADS}:${PAYLOAD_RESULT}." >&2; exit 1 ;;
+              esac
+              ;;
+            *) echo "Missing or unknown validation profile: ${VALIDATION_PROFILE}." >&2; exit 1 ;;
+          esac
           echo "Required repository checks passed."
