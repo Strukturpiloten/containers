@@ -86,6 +86,52 @@ uv run --frozen --python 3.14 python -m scripts.maintenance \
 
 Without supplied build and runtime evidence, the catalogue reports those observations as unknown rather than claiming a successful test. The CI runtime harness uses `scripts.runtime_tests` against the exact OCI archive from the architecture build. It records image name, architecture, profile, archive identity, individual checks, and overall status in a seven-day workflow artifact. Trusted repository runs can use privileged nested probes; fork pull requests cannot. Application and Docker profiles have their own metadata-driven probes. Local runtime checks launch disposable containers, so run them only on a host where that is intended.
 
+## Review saved publication evidence offline
+
+Run the per-image report from the repository root with the locked dependencies already cached.
+The bundled example covers selected December 2026 records from [#1005](https://github.com/Strukturpiloten/containers/issues/1005)
+and [#1006](https://github.com/Strukturpiloten/containers/issues/1006).
+
+```sh
+uv --offline run --frozen --python 3.14 python -m scripts.publication_report \
+  tests/fixtures/publication-report.json > /tmp/containers-publication-report.json
+```
+
+Use the example as the schema for a saved snapshot. Record the repository, ref and observation cutoff, then bind each
+attempt to its exact source and planner evidence. Under `selected`, list the relevant plan entries and any held
+entries with their scope and reason. Under `observations`, retain the independently checked finalizer, archive identity
+and release-result fields for each selected image. Preserve unknown timestamps and partial registry observations as such.
+Under `planEvidence`, export one independently verified binding per run attempt with the tested source tree, plan
+reference and relevant image entries. Use the retained planner job and its selected images, or the authenticated push
+and signed source replay for a cancelled run with no planner job. Preserve the observed failure time for any mixed-run
+comparison. Missing, ambiguous or conflicting bindings leave the affected plan claim open.
+Under `completionEvidence`, keep one separate job-and-archive binding for each independently authenticated completion.
+Key it by repository, exact source, run, attempt and image. Record the successful finalizer job ID, link and completion
+time, and the uploaded release-result artifact ID, link, archive digest and receipt digest from the retained evidence.
+Keep the verified capture fields with the binding. An observation needs a unique matching binding to establish
+completion or elapsed time.
+Store the archive SHA-256 in `artifact.digest` and the SHA-256 of the UTF-8 receipt JSON with sorted keys, ASCII escaping
+and no separator whitespace in `artifact.receiptDigest`.
+Record `dependsOn` both on the selected image and in its independent plan binding. Derive the names from the selected
+parents in the authenticated plan or exact signed replay. Use an explicit empty list when the plan proves that there
+are no same-attempt parents. In each observation, supply `dependencies` keyed by consumed parent name, with the parent
+repository and repository ID, plan, source, run, attempt, image and index digest. Use an empty object when the verified
+plan establishes that no selected parent could be consumed. Leave unknown membership unproved. Each parent must have
+verified ancestry and finish finalization by the child's publication or observed failure time. Authenticate the inputs
+before exporting and keep the original receipts.
+
+Read `exactCompletion` for the row's own source and attempt. `later-matching-input` matches only the tracked input, and
+`superseded-input` records a newer tracked pin. Inspect `comparison` for the original source, whose cancelled row can remain
+`open/uncertain`. Elapsed time ends at finalizer completion. `publishedAt` is the timestamp from the release-result receipt.
+Run conclusions, push delivery IDs, and captured alias readbacks describe the bounded observations. Missing push IDs leave
+delivery coverage open. The example retains the separate #991 failure and #999 diagnostic.
+[#991](https://github.com/Strukturpiloten/containers/pull/991) · [#999](https://github.com/Strukturpiloten/containers/pull/999)
+
+An immutable tag can be occupied while finalization is open. Preserve the subject and receipt gap for reconciliation. Keep
+holds, incomplete dependent scope, ambiguous copy or retry outcomes, and deterministic failures blocked. The mixed schedule
+records zero helper reruns and a separate in-job read retry. Later publications have different subjects, so same-subject
+recovery time remains unknown. Treat the output as a point-in-time operator view of the saved records.
+
 ## Diagnose and retry
 
 For vulnerability policy failures, follow the [scanner triage guide](vulnerability-scanning.md#reproduce-a-scan-locally) before retrying. Read the failed job and the plan artifact before retrying; first check whether the automatic retry has already started. A failed payload or architecture build needs its source or runner issue fixed, followed by a new build request. Missing or mismatched same-run payload evidence fails closed; a registry tag is never used as a substitute. A failed internal dependency cannot silently switch to a mutable tag.
