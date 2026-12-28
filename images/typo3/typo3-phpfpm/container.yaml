@@ -39,7 +39,7 @@ build:
       value: 3.8.1
       type: static
     PHP_REDIS_VERSION:
-      value: 6.3.0
+      value: 6.4.0
       type: static
     PHP_EXTENSION_INSTALLER_IMAGE:
       value: ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462
