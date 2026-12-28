@@ -5,12 +5,15 @@
 
 from __future__ import annotations
 
+import codecs
 import os
+import re
 import signal
 import subprocess
 import threading
 import time
 from contextvars import ContextVar
+from pathlib import Path
 from typing import TYPE_CHECKING, Self
 
 from scripts.runtime_tests import ProbeError
@@ -29,7 +32,12 @@ STORE_POLL_SECONDS = 2.0
 STORE_SAMPLE_TIMEOUT_SECONDS = 5
 STORE_SAMPLE_ATTEMPTS = 4
 STORE_SAMPLE_RETRY_DELAY_SECONDS = 0.05
-SYSTEMD_CONFORMANCE_IMAGES = frozenset({"docker-29-8-1-conformance-rootless", "docker-debian-11-conformance-rootless"})
+DEBIAN_11_VFS_IMAGE = "docker-debian-11-conformance-rootless"
+DEBIAN_11_VFS_RETRY_DELAYS = (0.1, 0.25, 0.5)
+SYSTEMD_CONFORMANCE_IMAGES = frozenset({"docker-29-8-1-conformance-rootless", DEBIAN_11_VFS_IMAGE})
+_DU_VANISHED_PATH = re.compile(r"du: cannot (?:access|read directory) ([ -~]+): No such file or directory")
+_DU_DOUBLE_QUOTED = re.compile(r'"([^"\\$`]+)"')
+_DU_QUOTED_PART = re.compile(r"'([^']*)'|(\\')|\$'((?:\\(?:[abfnrtv]|0[0-3][0-7]|177|[23][0-7]{2}))+)'")
 _conformance_budget: ContextVar[IsolatedStoreDiskBudget | None] = ContextVar("conformance_disk_budget", default=None)
 
 
@@ -97,6 +105,39 @@ def verify_outer_container_limits(ctx: RuntimeContext, container: str) -> None:
     )
 
 
+def _unquote_du_path(quoted: str) -> str:
+    # GNU du uses shell-escape quoting in the C locale. Parse only literal segments and its byte escapes.
+    double_quoted = _DU_DOUBLE_QUOTED.fullmatch(quoted)
+    if double_quoted is not None:
+        return double_quoted[1]
+    path = bytearray()
+    position = 0
+    while position < len(quoted):
+        part = _DU_QUOTED_PART.match(quoted, position)
+        if part is None:
+            return ""
+        literal, apostrophe, escapes = part.groups()
+        if literal is not None:
+            path.extend(literal.encode("ascii"))
+        elif apostrophe is not None:
+            path.extend(b"'")
+        else:
+            path.extend(codecs.escape_decode(escapes.encode("ascii"))[0])
+        position = part.end()
+    return os.fsdecode(bytes(path)) if b"\x00" not in path else ""
+
+
+def _is_vanished_store_descendant(diagnostic: str, root: Path) -> bool:
+    match = _DU_VANISHED_PATH.fullmatch(diagnostic)
+    if match is None:
+        return False
+    decoded = _unquote_du_path(match[1])
+    if not decoded:
+        return False
+    path = Path(decoded)
+    return path != root and ".." not in path.parts and path.is_relative_to(root)
+
+
 class IsolatedStoreDiskBudget:
     """Observe a task-owned Podman store; this is admission, not a hard quota."""
 
@@ -114,6 +155,7 @@ class IsolatedStoreDiskBudget:
         self.peak_bytes = 0
         self.samples = 0
         self.transient_retries = 0
+        self._debian_11_vfs = getattr(ctx, "name", None) == DEBIAN_11_VFS_IMAGE
         self._error: str | None = None
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._poll, name="isolated-docker-disk-budget", daemon=True)
@@ -137,7 +179,7 @@ class IsolatedStoreDiskBudget:
                 command,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
-                text=True,
+                text=not self._debian_11_vfs,
                 start_new_session=True,
                 env={**os.environ, "LC_ALL": "C"},
             )
@@ -169,26 +211,58 @@ class IsolatedStoreDiskBudget:
                     process.communicate(timeout=3)
                 except subprocess.TimeoutExpired as error:
                     raise ProbeError("could not reap isolated disk sampler process group") from error
+        if isinstance(stdout, bytes) and isinstance(stderr, bytes):
+            # Keep raw line endings for framing checks. GNU du escapes non-ASCII diagnostic bytes.
+            try:
+                return process.returncode, stdout.decode("utf-8"), stderr.decode("ascii")
+            except UnicodeDecodeError as error:
+                raise ProbeError("isolated Docker store disk measurement returned invalid encoding") from error
         return process.returncode, stdout, stderr
+
+    def _debian_11_vfs_count_text(self, stdout: str, stderr: str) -> str:
+        if stderr:
+            raise ProbeError(f"isolated Docker store disk measurement produced diagnostics: {stderr.strip()}")
+        root = self.ctx.directory
+        if not root.is_dir(follow_symlinks=False):
+            raise ProbeError(f"isolated Docker store root is missing or not a directory: {root}")
+        line, newline, trailing = stdout.partition("\n")
+        count, _, reported_root = line.partition("\t")
+        if not newline or trailing or not count.isascii() or not count.isdecimal() or reported_root != str(root):
+            raise ValueError("expected one byte count for the isolated store root")
+        return count
+
+    def _retryable_debian_11_vfs_diagnostics(self, stderr: str) -> bool:
+        root = self.ctx.directory
+        return (
+            stderr.endswith("\n")
+            and root.is_dir(follow_symlinks=False)
+            and all(_is_vanished_store_descendant(line, root) for line in stderr[:-1].split("\n"))
+        )
 
     def _measure(self) -> None:
         for attempt in range(STORE_SAMPLE_ATTEMPTS):
             status, stdout, stderr = self._du_once()
             if status == 0:
                 break
-            diagnostics = [line for line in stderr.splitlines() if line.strip()]
-            if (
-                status == 1
-                and attempt < STORE_SAMPLE_ATTEMPTS - 1
-                and diagnostics
-                and all("No such file or directory" in line for line in diagnostics)
-            ):
-                self.transient_retries += 1
-                time.sleep(STORE_SAMPLE_RETRY_DELAY_SECONDS * 2**attempt)
-                continue
+            if status == 1 and attempt < STORE_SAMPLE_ATTEMPTS - 1:
+                if self._debian_11_vfs:
+                    retry = self._retryable_debian_11_vfs_diagnostics(stderr)
+                    delay = DEBIAN_11_VFS_RETRY_DELAYS[attempt]
+                else:
+                    diagnostics = [line for line in stderr.splitlines() if line.strip()]
+                    retry = bool(diagnostics) and all("No such file or directory" in line for line in diagnostics)
+                    delay = STORE_SAMPLE_RETRY_DELAY_SECONDS * 2**attempt
+                if retry:
+                    self.transient_retries += 1
+                    time.sleep(delay)
+                    continue
             raise ProbeError(f"isolated Docker store disk measurement failed (exit {status}): {stderr.strip()}")
         try:
-            size = int(stdout.split(maxsplit=1)[0])
+            if self._debian_11_vfs:
+                count = self._debian_11_vfs_count_text(stdout, stderr)
+            else:
+                count = stdout.split(maxsplit=1)[0]
+            size = int(count)
         except (IndexError, ValueError) as error:
             raise ProbeError("isolated Docker store disk measurement returned no byte count") from error
         self.samples += 1
@@ -216,7 +290,9 @@ class IsolatedStoreDiskBudget:
                 "pollIntervalSeconds": self.poll_seconds,
                 "sampleTimeoutSeconds": STORE_SAMPLE_TIMEOUT_SECONDS,
                 "sampleMaxAttempts": STORE_SAMPLE_ATTEMPTS,
-                "sampleInitialRetryDelaySeconds": STORE_SAMPLE_RETRY_DELAY_SECONDS,
+                "sampleInitialRetryDelaySeconds": (
+                    DEBIAN_11_VFS_RETRY_DELAYS[0] if self._debian_11_vfs else STORE_SAMPLE_RETRY_DELAY_SECONDS
+                ),
                 "samples": self.samples,
                 "transientRetries": self.transient_retries,
                 "error": self._error,
