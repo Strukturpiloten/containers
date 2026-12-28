@@ -74,14 +74,36 @@ class ApplicationProvenanceTests(unittest.TestCase):
 
     def test_php_version_managers_match_both_images_and_inherit_automerge(self) -> None:
         config = json.loads(Path(".github/renovate.json").read_text(encoding="utf-8"))
-        for name in ("PHP_APCU_VERSION", "PHP_IMAGICK_VERSION", "PHP_REDIS_VERSION", "COMPOSER_VERSION"):
+        future_version = "98.76.54"
+        dependencies = (
+            ("PHP_APCU_VERSION", "krakjoe/apcu", "github-tags", f"v{future_version}"),
+            ("PHP_IMAGICK_VERSION", "Imagick/imagick", "github-tags", future_version),
+            ("PHP_REDIS_VERSION", "phpredis/phpredis", "github-tags", future_version),
+            ("COMPOSER_VERSION", "composer/composer", "github-releases", future_version),
+        )
+        for name, package, datasource, source_tag in dependencies:
             manager = next(
                 manager for manager in config["customManagers"] if name in " ".join(manager.get("matchStrings", []))
             )
+            with self.subTest(input=name):
+                self.assertEqual(manager["datasourceTemplate"], datasource)
+                self.assertEqual(manager["depNameTemplate"], package)
+                self.assertEqual(manager["packageNameTemplate"], package)
+                self.assertEqual(manager["versioningTemplate"], "semver")
+                if source_tag == future_version:
+                    self.assertNotIn("extractVersionTemplate", manager)
+                else:
+                    version_pattern = manager["extractVersionTemplate"].replace("(?<", "(?P<")
+                    version_match = re.search(version_pattern, source_tag)
+                    self.assertIsNotNone(version_match)
+                    self.assertEqual(version_match.group("version"), future_version)
+
             for path in PHP_PATHS:
                 with self.subTest(input=name, image=path):
                     source = path.read_text(encoding="utf-8")
-                    version = yaml.safe_load(source)["build"]["args"][name]["value"]
+                    metadata = yaml.safe_load(source)
+                    pin = metadata["build"]["args"][name]
+                    version = pin["value"]
                     self.assertRegex(version, r"^\d+\.\d+\.\d+$")
                     pattern = manager["matchStrings"][0].replace("(?<", "(?P<")
                     match = re.search(pattern, source)
@@ -89,11 +111,10 @@ class ApplicationProvenanceTests(unittest.TestCase):
                     self.assertEqual(match.group("currentValue"), version)
                     self.assertTrue(re.search(manager["managerFilePatterns"][0][1:-1], path.as_posix()))
                     # A future Renovate pin must pass without editing this test.
-                    metadata = yaml.safe_load(source)
-                    metadata["build"]["args"][name]["value"] = "98.76.54"
+                    pin["value"] = future_version
                     updated = re.search(pattern, yaml.safe_dump(metadata, sort_keys=False))
                     self.assertIsNotNone(updated)
-                    self.assertEqual(updated.group("currentValue"), "98.76.54")
+                    self.assertEqual(updated.group("currentValue"), future_version)
         self.assertTrue(config["automerge"])
         self.assertFalse(any(rule.get("automerge") is False for rule in config["packageRules"]))
 
