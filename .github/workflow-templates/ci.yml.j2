@@ -27,6 +27,7 @@ jobs:
       contents: read
     outputs:
       profile: ${{ steps.validation-profile.outputs.profile }}
+      cosign-diagnostic: ${{ steps.cosign-diagnostic.outcome == 'success' && steps.cosign-diagnostic.outputs.ticket || '' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -99,6 +100,125 @@ jobs:
             --json-output docs/image-catalogue.json --markdown-output docs/image-catalogue.md
           uv run --frozen --group docs --python "${PYTHON_VERSION}" python -m scripts.documentation \
             --output "${RUNNER_TEMP}/docs-preview"
+
+      - name: Bind the reviewed Cosign diagnostic draft
+        id: cosign-diagnostic
+        if: >-
+          github.event_name == 'pull_request' && github.event.action == 'opened' &&
+          github.event.pull_request.draft && github.run_attempt == 1 &&
+          steps.validation-profile.outputs.profile == 'full'
+        continue-on-error: true
+        run: python3 -I scripts/ci_cosign_diagnostic.py
+
+  cosign-diagnostic:
+    name: Qualify Cosign release without publishing
+    needs: validate
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'opened' &&
+      github.event.pull_request.draft && github.run_attempt == 1 &&
+      needs.validate.outputs.cosign-diagnostic != ''
+    runs-on: <<( config.AMD64_RUNNER )>>
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Check the run binding and prepare disposable Cosign home
+        id: fixture
+        shell: bash
+        env:
+          TICKET: ${{ needs.validate.outputs.cosign-diagnostic }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "${RUNNER_OS}" == Linux && "${RUNNER_ARCH}" == X64 && "${RUNNER_ENVIRONMENT}" == github-hosted ]]
+          python3 -I - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          env = os.environ
+          run, attempt, number, base, topic, tested, tree, digest = env["TICKET"].split(":")
+          event = json.loads(Path(env["GITHUB_EVENT_PATH"]).read_bytes())
+          pr = event["pull_request"]
+          if not (
+              env["GITHUB_EVENT_NAME"] == "pull_request" and event["action"] == "opened" and pr["draft"] is True
+              and env["GITHUB_REPOSITORY_ID"] == "1275248129" and event["repository"]["id"] == 1275248129
+              and event["sender"]["id"] == 1497405 and env["GITHUB_ACTOR_ID"] == "1497405"
+              and run == env["GITHUB_RUN_ID"] and re.fullmatch(r"[1-9][0-9]*", run)
+              and attempt == env["GITHUB_RUN_ATTEMPT"] == "1"
+              and number == str(event["number"]) and env["GITHUB_REF"] == f"refs/pull/{number}/merge"
+              and base == pr["base"]["sha"] and topic == pr["head"]["sha"] and tested == env["GITHUB_SHA"]
+              and all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (base, topic, tested, tree))
+              and pr["body"].splitlines()[0] == f"containers-cosign-diagnostic-v1 {topic} {tree}"
+              and digest == hashlib.sha256(json.dumps(event, sort_keys=True).encode()).hexdigest()
+          ):
+              sys.exit("Cosign diagnostic ticket does not match this run.")
+          print(f"Cosign diagnostic binding {env['TICKET']}")
+          PY
+          fixture="$(mktemp -d "${RUNNER_TEMP}/containers-cosign.XXXXXXXXXX")"
+          trap 'rm -rf -- "${fixture}"' EXIT
+          mkdir "${fixture}/bin" "${fixture}/tmp"
+          printf 'path=%s\n' "${fixture}" >> "${GITHUB_OUTPUT}"
+          trap - EXIT
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        env:
+          HOME: ${{ steps.fixture.outputs.path }}
+          TMPDIR: ${{ steps.fixture.outputs.path }}/tmp
+        with:
+          cosign-release: 'v3.1.7'
+          install-dir: ${{ steps.fixture.outputs.path }}/bin
+          use-sudo: 'false'
+          curl-retries: '0'
+      - name: Check binary identity, version and local blob verification
+        shell: bash
+        env:
+          FIXTURE: ${{ steps.fixture.outputs.path }}
+        run: |
+          set -euo pipefail
+          export PATH=/usr/bin:/bin
+          umask 077
+          [[ "${FIXTURE%/*}" == "${RUNNER_TEMP}" && "${FIXTURE##*/}" =~ ^containers-cosign\.[[:alnum:]]{10}$ ]]
+          [[ -d "${FIXTURE}" && ! -L "${FIXTURE}" ]]
+          cd "${FIXTURE}"
+          [[ -d bin && ! -L bin && -f bin/cosign && -x bin/cosign && ! -L bin/cosign ]]
+          digest=51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe
+          printf '%s  bin/cosign\n' "${digest}" | sha256sum --check
+          cosign() { env -i HOME="${FIXTURE}" TMPDIR="${FIXTURE}/tmp" PATH=/usr/bin:/bin COSIGN_PASSWORD='' "${FIXTURE}/bin/cosign" "$@"; }
+          version="$(cosign version)"
+          installed="$(awk '$1 == "GitVersion:" { if (NF != 2) exit 1; print $2 }' <<< "${version}")"
+          [[ "${installed}" == v3.1.7 ]]
+          printf 'Verified cosign-linux-amd64 %s, release 486746755, asset 896918533\n' "${installed}"
+
+          printf 'Cosign CI fixture\n' > blob
+          cosign generate-key-pair
+          cosign sign-blob --key cosign.key --bundle fixture.sigstore.json --use-signing-config=false --tlog-upload=false blob
+          verify() { cosign verify-blob --key cosign.pub --bundle fixture.sigstore.json --insecure-ignore-tlog=true blob; }
+          verify
+          printf 'Altered fixture\n' > blob
+          tampered=0
+          failure="$(verify 2>&1)" || tampered="$?"
+          if [[ "${tampered}" != 1 || "${failure}" != *'failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature'* ]]; then
+            echo 'Altered bytes did not produce the expected signature mismatch.' >&2
+            exit 1
+          fi
+          printf 'Altered fixture rejected with a signature mismatch.\n'
+          printf 'Cosign CI fixture\n' > blob
+          verify
+      - name: Remove and audit disposable Cosign state
+        if: always() && steps.fixture.outputs.path != ''
+        shell: bash
+        env:
+          FIXTURE: ${{ steps.fixture.outputs.path }}
+        run: |
+          set -euo pipefail
+          export PATH=/usr/bin:/bin
+          [[ "${FIXTURE%/*}" == "${RUNNER_TEMP}" && "${FIXTURE##*/}" =~ ^containers-cosign\.[[:alnum:]]{10}$ ]]
+          rm -rf -- "${FIXTURE}"
+          [[ ! -e "${FIXTURE}" && ! -L "${FIXTURE}" ]]
+          echo 'Disposable Cosign state removed.'
 
   plan:
     name: Plan pull-request builds
