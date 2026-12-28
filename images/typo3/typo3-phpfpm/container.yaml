@@ -33,7 +33,7 @@ build:
       value: 2.11.4
       type: static
     PHP_APCU_VERSION:
-      value: 5.1.28
+      value: 5.2.0
       type: static
     PHP_IMAGICK_VERSION:
       value: 3.8.1
