@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import fnmatch
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -25,6 +28,15 @@ WEBSITE_PATHS = (
     "tests/test_docs_site.py",
     "tests/test_documentation_workflow.py",
 )
+
+
+def _matches_push_paths(path: str, patterns: list[str]) -> bool:
+    # GitHub evaluates positive and negative path filters in their listed order.
+    matches = False
+    for pattern in patterns:
+        if fnmatch.fnmatchcase(path, pattern.removeprefix("!")):
+            matches = not pattern.startswith("!")
+    return matches
 
 
 class DocumentationWorkflowTests(unittest.TestCase):
@@ -80,6 +92,63 @@ class DocumentationWorkflowTests(unittest.TestCase):
         self.assertIn("!scripts/docs_site.py", paths)
         self.assertIn("!.github/workflow-templates/documentation.yml.j2", paths)
 
+    def test_push_triggers_and_pages_deferral(self) -> None:
+        publish = yaml.safe_load(Path(".github/workflows/publish-images.yml").read_text(encoding="utf-8"))
+        publish_paths = publish[True]["push"]["paths"]
+        site_paths = self.workflow[True]["push"]["paths"]
+        scope = self.workflow["jobs"]["gate"]["steps"][1]["run"]
+        # Exercise the generated shell gate with a successful comparison and controlled paths.
+        git = """git() {
+          case "$1" in
+            cat-file) return 0 ;;
+            diff) printf '%s\\n' "$CHANGED_FILES" ;;
+            *) return 2 ;;
+          esac
+        }
+        """
+        bash = shutil.which("bash")
+        self.assertIsNotNone(bash)
+        docs = "docs/documentation-site.md"
+        image = "images/nextcloud/nextcloud-notifypush/Containerfile"
+        nested_ignore = "images/nextcloud/nextcloud-notifypush/.gitignore"
+        exceptions = "security/vulnerability-exceptions.json"
+        cases = (
+            (("README.md", ".gitignore"), False, "refresh=true"),
+            ((".gitignore", "README.md"), False, "refresh=true"),
+            (("README.md",), False, "refresh=true"),
+            ((".gitignore",), False, None),
+            ((docs,), False, "refresh=true"),
+            ((docs, ".gitignore"), False, "refresh=false"),
+            (("README.md", docs, ".gitignore"), False, "refresh=false"),
+            (("README.md", nested_ignore), True, "refresh=false"),
+            ((image,), True, None),
+            (("README.md", image), True, "refresh=false"),
+            (("README.md", ".gitignore", image), True, "refresh=false"),
+            ((exceptions,), False, None),
+            (("README.md", exceptions), False, "refresh=false"),
+        )
+        for paths, publishes, refresh in cases:
+            with self.subTest(paths=paths):
+                self.assertEqual(any(_matches_push_paths(path, publish_paths) for path in paths), publishes)
+                self.assertEqual(any(_matches_push_paths(path, site_paths) for path in paths), refresh is not None)
+                if refresh is not None:
+                    with tempfile.TemporaryDirectory() as temp_dir:
+                        output = Path(temp_dir, "outputs")
+                        subprocess.run(  # noqa: S603 - bash runs the checked-in gate with fixed fixture paths.
+                            [bash, "-c", git + scope],
+                            check=True,
+                            env={
+                                "GITHUB_EVENT_NAME": "push",
+                                "BEFORE": "1" * 40,
+                                "GITHUB_SHA": "2" * 40,
+                                "GITHUB_OUTPUT": str(output),
+                                "GITHUB_STEP_SUMMARY": str(Path(temp_dir, "summary")),
+                                "RUNNER_TEMP": temp_dir,
+                                "CHANGED_FILES": "\n".join(paths),
+                            },
+                        )
+                        self.assertEqual(output.read_text(encoding="utf-8"), f"{refresh}\n")
+
     def test_pull_request_validates_site_without_registry_observation(self) -> None:
         ci = yaml.safe_load(Path(".github/workflows/ci.yml").read_text(encoding="utf-8"))
         self.assertIn("pull_request", ci[True])
@@ -98,13 +167,10 @@ class DocumentationWorkflowTests(unittest.TestCase):
         site_paths = self.workflow[True]["push"]["paths"]
         for path in WEBSITE_PATHS:
             with self.subTest(path=path):
-                # GitHub evaluates positive/negative path filters in their listed order.
-                publish_matches = False
-                for pattern in publish_paths:
-                    if fnmatch.fnmatchcase(path, pattern.removeprefix("!")):
-                        publish_matches = not pattern.startswith("!")
-                self.assertFalse(publish_matches, f"Website path would enter image publication: {path}")
-                self.assertTrue(any(fnmatch.fnmatchcase(path, pattern) for pattern in site_paths))
+                self.assertFalse(
+                    _matches_push_paths(path, publish_paths), f"Website path would enter image publication: {path}"
+                )
+                self.assertTrue(_matches_push_paths(path, site_paths))
 
     def test_legal_website_plans_have_no_images_or_payloads(self) -> None:
         images = engine._load_images()
