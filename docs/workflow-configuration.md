@@ -125,6 +125,26 @@ Declared image compatibility lines and allowed version ranges still constrain
 which releases Renovate proposes. New Docker/Podman compatibility images are
 tracked by the upstream release monitor; auto-merge does not create new images.
 
+For PHP-FPM extension updates, record the manifest and version of the artifact
+the pinned installer selects, along with its source revision or archive digest.
+Check that the selected artifact declares support for the recipe's PHP version.
+Installer 0.14.1 can accept exact numeric pins with an absent or mismatched
+manifest and can bypass release and manifest PHP constraints. Extension-level
+PHP gates still apply.
+Offline resolver fixtures show selection and rejection with projected inputs.
+A public Composer archive comparison verifies the referenced ZIP's identity and
+contents. To verify what a native job consumed, record the SHA-256 of the
+distribution bytes delivered to the installer for the exact build lane and
+compare it with the inspected archive's digest. Retain the provider and reference
+in a receipt tied to the native attempt and output image archive. A logged
+filename, URL, or source reference paired with a separate public digest leaves
+the consumed bytes unknown.
+Verify installed versions and exercise PHP-FPM on the target architectures to
+establish runtime coverage beyond the source metadata check. Renovate owns its
+datasource behavior. This repository owns the manager configuration, recipe
+version pins, and installer OCI digest pin. The mlocati project owns the
+installer's release and resolver behavior.
+
 Python keeps receiving stable patches on its existing line. A new release line
 becomes eligible only at patch level 4 or later: 3.15.0 through 3.15.3 are excluded,
 whereas 3.15.4 and later stable patches qualify. The same rule applies to future
