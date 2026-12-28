@@ -1,0 +1,844 @@
+{
+  "completionEvidence": [
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161153598122", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161153598122", "conclusion": "success", "completedAt": "2026-12-27T13:42:42Z"}, "artifact": {"id": "17979431193", "digest": "sha256:7126d92d6491a2c15e5a3266137e17147e9fc8adb1cff0c8a2dc30c9557d72fa", "receiptDigest": "sha256:a827d292061dda0ca986b15abfb5944b9f9594f99869e52f5fd0278f6fe6d68b", "createdAt": "2026-12-27T13:42:40Z", "expiresAt": "2027-01-26T13:42:40Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/artifacts/17979431193"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161153931579", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161153931579", "conclusion": "success", "completedAt": "2026-12-27T13:43:36Z"}, "artifact": {"id": "17979735449", "digest": "sha256:d3ca790c18e9aa7edf73f89472d1a83ac2d75455788fcdcdfa40467bf86dc3f0", "receiptDigest": "sha256:55be8d1562335dfd4d42518049efd144207fab5d45a23d7808c79d883a22af9d", "createdAt": "2026-12-27T13:43:34Z", "expiresAt": "2027-01-26T13:43:34Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/artifacts/17979735449"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161153362344", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161153362344", "conclusion": "success", "completedAt": "2026-12-27T13:42:05Z"}, "artifact": {"id": "17979386253", "digest": "sha256:cd93d28591ad7534957f277dae954ceb9c4ab027b2b2ee008a4ce8eb1a8a3fea", "receiptDigest": "sha256:b311adddcebf931a0f688eff74661010ca297e003e16d30efb475a41e08a2570", "createdAt": "2026-12-27T13:42:03Z", "expiresAt": "2027-01-26T13:42:02Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/artifacts/17979386253"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161153326710", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161153326710", "conclusion": "success", "completedAt": "2026-12-27T13:42:22Z"}, "artifact": {"id": "17978234405", "digest": "sha256:f2f996e674cd96bc708a101990e06fc073837ec672e946b23d8c981ea1d1a167", "receiptDigest": "sha256:9ca27541f537371e05aa6b77b7eb8fe13bde23419eb2e21f457895ec5e7c78f9", "createdAt": "2026-12-27T13:42:18Z", "expiresAt": "2027-01-26T13:42:17Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/artifacts/17978234405"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161111405711", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161111405711", "conclusion": "success", "completedAt": "2026-12-27T11:50:23Z"}, "artifact": {"id": "17973971486", "digest": "sha256:0c58bdd9d414692c1206a548d9eaacce34beded89c87e4a4b9384bffdf2678b5", "receiptDigest": "sha256:e70f2bdc26e4014cb25c5142a77077f8e6b5be6c1ed83b2923e6cc2ac61f4655", "createdAt": "2026-12-27T11:50:20Z", "expiresAt": "2027-01-26T11:50:19Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17973971486"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161111654024", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161111654024", "conclusion": "success", "completedAt": "2026-12-27T11:51:02Z"}, "artifact": {"id": "17972929741", "digest": "sha256:e6081c55d63a0e4e68f3c1dd8e2bca133bd6106f96ba1be02bc40e55d55faace", "receiptDigest": "sha256:a0c71dabeb87cc49a05a4b5ff75b71f1b7da13dda08f6f464c4866c39fe6c749", "createdAt": "2026-12-27T11:50:59Z", "expiresAt": "2027-01-26T11:50:58Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17972929741"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161120375389", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161120375389", "conclusion": "success", "completedAt": "2026-12-27T12:14:30Z"}, "artifact": {"id": "17974313902", "digest": "sha256:df5c53f57d6df3742294106237aeae1ae70a1ef9af9c14977a1e59ac7578d8df", "receiptDigest": "sha256:f7510b46e35045b7a785dda19148a35533054d60897c58d5d15ed95349b92255", "createdAt": "2026-12-27T12:14:28Z", "expiresAt": "2027-01-26T12:14:27Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17974313902"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161137795828", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161137795828", "conclusion": "success", "completedAt": "2026-12-27T13:01:28Z"}, "artifact": {"id": "17977022315", "digest": "sha256:75604c8cf5024da891ae7013564d79a99f31b3e30a7ed78244c3949bbae88ba6", "receiptDigest": "sha256:98a8672a94cb866c445bbe3c923523337e0abba249b9a930509fd81b5b92ab94", "createdAt": "2026-12-27T13:01:25Z", "expiresAt": "2027-01-26T13:01:24Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17977022315"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161139077394", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161139077394", "conclusion": "success", "completedAt": "2026-12-27T13:04:41Z"}, "artifact": {"id": "17977262051", "digest": "sha256:427e10c8bb9451c158a96e44ef152825a22104f538e38e850cab502455251aa1", "receiptDigest": "sha256:70bda59109e83ddbe6122725db09c34c58f848a422d313c7df4b0dbf376d3c8f", "createdAt": "2026-12-27T13:04:38Z", "expiresAt": "2027-01-26T13:04:38Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17977262051"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161150831433", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161150831433", "conclusion": "success", "completedAt": "2026-12-27T13:35:34Z"}, "artifact": {"id": "17977819707", "digest": "sha256:5f9cacb88527d431e5e02b23eee75f970b410d991f6882547e8c2c7d775d7abb", "receiptDigest": "sha256:e6a2454b8b86b15692091a2b6c5719c9aec58481c97c895d2e1ad5c0ab875084", "createdAt": "2026-12-27T13:35:30Z", "expiresAt": "2027-01-26T13:35:29Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17977819707"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-24-rootful", "image": "ghcr.io/strukturpiloten/docker-24-rootful", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161210364017", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161210364017", "conclusion": "success", "completedAt": "2026-12-27T16:07:52Z"}, "artifact": {"id": "17984859907", "digest": "sha256:882dc18cf2f7ad47d2ed0b68d66b4f6e2e379a788052f239619a381324572e6d", "receiptDigest": "sha256:4537af9de25578b72142a85bdf1c76f4581005ce98df12d7703f9f48c7d583c7", "createdAt": "2026-12-27T16:07:49Z", "expiresAt": "2027-01-26T16:07:48Z", "savedAt": "2026-12-28T17:48:37Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17984859907"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161225431170", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161225431170", "conclusion": "success", "completedAt": "2026-12-27T16:45:15Z"}, "artifact": {"id": "17988053110", "digest": "sha256:010ded51453df59b44ddc54c2709e284f888726a168f1a43efebc4a49f5f3fe1", "receiptDigest": "sha256:7e6c666499305ffe33d883e508c36c55748e5a33a74f7b1c88a8d8ee0248c644", "createdAt": "2026-12-27T16:45:13Z", "expiresAt": "2027-01-26T16:45:12Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17988053110"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161225531215", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161225531215", "conclusion": "success", "completedAt": "2026-12-27T16:45:42Z"}, "artifact": {"id": "17988127908", "digest": "sha256:4e421982d1bfc8a46cd64cba3258c5154e8fd57b1cc09fdb3dcfcdbfea1904d1", "receiptDigest": "sha256:af0535cf7f471b665c2e66bbcc57a746f18d434f8218efcf14eda6644927c772", "createdAt": "2026-12-27T16:45:38Z", "expiresAt": "2027-01-26T16:45:37Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17988127908"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161234615164", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161234615164", "conclusion": "success", "completedAt": "2026-12-27T17:08:35Z"}, "artifact": {"id": "17989561684", "digest": "sha256:6441451d341ae4903517608c253e219c14f858671c1c8541f994cfac1a23b403", "receiptDigest": "sha256:82c4d588d5c27db13343a874b7949ae2ee1c70b78caed5559e0dba9a973d6f26", "createdAt": "2026-12-27T17:08:32Z", "expiresAt": "2027-01-26T17:08:30Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17989561684"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161253290275", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161253290275", "conclusion": "success", "completedAt": "2026-12-27T17:56:19Z"}, "artifact": {"id": "17991900311", "digest": "sha256:7b40e9487320990ac62b573a8bfa100c9cf8c3f6f8f54f998028afed96721ad0", "receiptDigest": "sha256:86cfe788bd2d3ece3a60ba961adedba6911f24f09d8a7a8fe83443c68b5b8599", "createdAt": "2026-12-27T17:56:17Z", "expiresAt": "2027-01-26T17:56:16Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17991900311"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161253214855", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161253214855", "conclusion": "success", "completedAt": "2026-12-27T17:55:59Z"}, "artifact": {"id": "17990873215", "digest": "sha256:368a2e432553936e725cd33d72c9bdb3bfb7c395fabe53f42cb957967b6640d9", "receiptDigest": "sha256:571e1d5cc2087968cb9b7bf76806b6fb357c97225155db438f031b1c80bdfa25", "createdAt": "2026-12-27T17:55:56Z", "expiresAt": "2027-01-26T17:55:55Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17990873215"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootful", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161262763244", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161262763244", "conclusion": "success", "completedAt": "2026-12-27T18:20:25Z"}, "artifact": {"id": "17993030828", "digest": "sha256:d22c78ae3035f87a9976d7fbe5bcba7499cc6df2a2250fcc65366fb44e7a409d", "receiptDigest": "sha256:76e33cc77ad15177a73829caa66ad349c4531ec7f7dbfd2733180b35832c90ca", "createdAt": "2026-12-27T18:20:22Z", "expiresAt": "2027-01-26T18:20:20Z", "savedAt": "2026-12-28T17:48:36Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17993030828"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootless", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161262964034", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161262964034", "conclusion": "success", "completedAt": "2026-12-27T18:20:40Z"}, "artifact": {"id": "17992653300", "digest": "sha256:866f10c811501c5ed69f868a52c5ec4f0d47a4bd187716c3608ec8d49166e38c", "receiptDigest": "sha256:2791acfa6a3e2dfb53af73ede0eaebd6d228cd216cf542fa8b327cdedc2a1e76", "createdAt": "2026-12-27T18:20:36Z", "expiresAt": "2027-01-26T18:20:35Z", "savedAt": "2026-12-28T17:48:37Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17992653300"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "observedAt": "2026-12-28T17:49:38Z", "finalizer": {"jobId": "161264187724", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161264187724", "conclusion": "success", "completedAt": "2026-12-27T18:23:34Z"}, "artifact": {"id": "17992621989", "digest": "sha256:f06b8bca5bed46b5167c005f1742da1125c95b543d323d1377838405b83b8577", "receiptDigest": "sha256:47c388d415c0d062f60cb129c935bb4669f971d5e7d967a96fb4b8f6f1c72622", "createdAt": "2026-12-27T18:23:32Z", "expiresAt": "2027-01-26T18:23:31Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17992621989"}},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161764988787", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161764988787", "conclusion": "success", "completedAt": "2026-12-28T13:36:53Z"}, "artifact": {"id": "18054247224", "digest": "sha256:6c7acbcc0ccb7b9b002d0226ec1362e83edd45e4c1bfa443ac71f41741ce3f98", "receiptDigest": "sha256:4d74a9114cc6a9533091fa60041253282e128f8f44cfba6089a3b9d10514ed77", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:21Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18054247224"}, "matchedAliasReadbacks": 6},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161766020536", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161766020536", "conclusion": "success", "completedAt": "2026-12-28T13:38:25Z"}, "artifact": {"id": "18055680503", "digest": "sha256:68c3b23f9bc454eb671bdbfbacdfc284071350f31fcb340b9541bff692642a54", "receiptDigest": "sha256:cd542a8b065dff79ab9575312235db533dd142a9921c17b7b9611c3924f590b6", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:15Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18055680503"}, "matchedAliasReadbacks": 6},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161769309227", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161769309227", "conclusion": "success", "completedAt": "2026-12-28T13:44:08Z"}, "artifact": {"id": "18053139612", "digest": "sha256:1a090c1eefd0a2a56b794dfb34d049181b4b2414fca63ed86ee8d4eb6703d0de", "receiptDigest": "sha256:76d492586c443e7132ea28174a0108d524ccbe30c1cdc32ace74937e96a45532", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:25Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18053139612"}, "matchedAliasReadbacks": 6},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161770361822", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161770361822", "conclusion": "success", "completedAt": "2026-12-28T13:46:11Z"}, "artifact": {"id": "18053469375", "digest": "sha256:a13e2651154cb0d9f805a9d78c0a1fe9f348648c851e989aeb67f9739aa1498a", "receiptDigest": "sha256:9e6e7ee537813c073a74513d9b07da893b062aad67b6e01ea0d2bc7199528791", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:24Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18053469375"}, "matchedAliasReadbacks": 6},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161778329034", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161778329034", "conclusion": "success", "completedAt": "2026-12-28T14:00:21Z"}, "artifact": {"id": "18056048060", "digest": "sha256:235db3f745934ceb05e7fcad564552ae12165b46445a73526b32c5766f28dcf2", "receiptDigest": "sha256:f9816ad802daedceeae7498709daa58834634cb9b60432b47e9235efcc69f20f", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:14Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18056048060"}, "matchedAliasReadbacks": 6},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161808410059", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161808410059", "conclusion": "success", "completedAt": "2026-12-28T14:49:51Z"}, "artifact": {"id": "18059223622", "digest": "sha256:8c8d1ef1698c10eaf30a754321644e226bb2ee39a35917f762ad3530b0ba3734", "receiptDigest": "sha256:60e5cdb4fbd67ca24c1751ac888b6b6bed6df423cd218b7b72920c4b26aa5010", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:00Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18059223622"}, "matchedAliasReadbacks": 6},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161809088011", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161809088011", "conclusion": "success", "completedAt": "2026-12-28T14:51:17Z"}, "artifact": {"id": "18059643674", "digest": "sha256:dbf4a244cf5a04a70e79ce507610d9cc6f33ed529b73d866efbbb0a0fa0fd0f7", "receiptDigest": "sha256:366adc809986c86407106d209f216fc9b41aba3c77896b1915c4c3721e9d1167", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:58:58Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18059643674"}, "matchedAliasReadbacks": 6},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161811785976", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161811785976", "conclusion": "success", "completedAt": "2026-12-28T14:55:34Z"}, "artifact": {"id": "18059403348", "digest": "sha256:bbf836001c73522cb3a4431c25dd5ce32d91880033555bc471d919164f3a5e44", "receiptDigest": "sha256:34732c6a7a23fc5a2272f1b651276270f19384b87f0eece50bc5c6081831df10", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:58:59Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18059403348"}, "matchedAliasReadbacks": 6},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161812754787", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161812754787", "conclusion": "success", "completedAt": "2026-12-28T14:57:02Z"}, "artifact": {"id": "18061300872", "digest": "sha256:2b60832e0666bc6b619014fcf2cb324add6ab73ae31ff8919499e01ecbdaacb3", "receiptDigest": "sha256:a915e3de24b273b1d475fdb9a456ad1fa75770e99ac05a00625fdc45a090a9a9", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:58:52Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18061300872"}, "matchedAliasReadbacks": 6},
+    {"repository": "Strukturpiloten/containers", "repositoryId": "1275248129", "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "observedAt": "2026-12-28T16:00:53Z", "finalizer": {"jobId": "161830031268", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161830031268", "conclusion": "success", "completedAt": "2026-12-28T15:24:39Z"}, "artifact": {"id": "18062198512", "digest": "sha256:b69c4efdb732ea22abb9c6303d0fc3eaf451091c37c1202bdc5ee399ba072d00", "receiptDigest": "sha256:e3369d079cd4c800087541162421595c1ba65a6f5729a45df9f75b9c38069598", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:58:50Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18062198512"}, "matchedAliasReadbacks": 6}
+  ],
+  "planEvidence": [
+    {
+      "runId": "52101451322",
+      "runAttempt": "1",
+      "sourceRevision": "d718905f7c00d910b2d8bdc983f67a4c7dbd2633",
+      "sourceTree": "c163ff987712089de5fb900d39f55169676f1bc2",
+      "createdAt": "2026-12-27T11:26:15Z",
+      "basis": "signed-push-replay",
+      "plan": "https://github.com/Strukturpiloten/containers/compare/99e30b9ece33654532c15f3b7f59ed71ad578935...d718905f7c00d910b2d8bdc983f67a4c7dbd2633",
+      "before": "99e30b9ece33654532c15f3b7f59ed71ad578935",
+      "pushId": "56941403222",
+      "pushEventId": "31583369125",
+      "images": {
+        "docker-fedora-44-rootful": {
+          "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"
+          },
+          "dependsOn": []
+        },
+        "docker-fedora-44-rootless": {
+          "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"
+          },
+          "dependsOn": []
+        },
+        "podman-fedora-44-rootful": {
+          "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"
+          },
+          "dependsOn": []
+        },
+        "podman-fedora-44-rootless": {
+          "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"
+          },
+          "dependsOn": []
+        }
+      }
+    },
+    {
+      "runId": "52107638518",
+      "runAttempt": "1",
+      "sourceRevision": "3a97cc3c9d192c41d90d00d9ff74465cc9259e1e",
+      "sourceTree": "6484ff2eb66e7726cb2c2308e1433e23ef7d1fb7",
+      "createdAt": "2026-12-27T12:20:37Z",
+      "basis": "signed-push-replay",
+      "plan": "https://github.com/Strukturpiloten/containers/compare/d718905f7c00d910b2d8bdc983f67a4c7dbd2633...3a97cc3c9d192c41d90d00d9ff74465cc9259e1e",
+      "before": "d718905f7c00d910b2d8bdc983f67a4c7dbd2633",
+      "pushId": "56948015957",
+      "pushEventId": "31482945899",
+      "images": {
+        "nextcloud-phpfpm": {
+          "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"
+          },
+          "dependsOn": []
+        },
+        "typo3-phpfpm": {
+          "image": "ghcr.io/strukturpiloten/typo3-phpfpm",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"
+          },
+          "dependsOn": []
+        }
+      }
+    },
+    {
+      "runId": "52108241701",
+      "runAttempt": "1",
+      "sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93",
+      "sourceTree": "34bb6f896b90a6037718371aaee521a3e0b3afe5",
+      "createdAt": "2026-12-27T12:25:49Z",
+      "basis": "observed-planner",
+      "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161151214754",
+      "plannerJob": "161151214754",
+      "before": "3a97cc3c9d192c41d90d00d9ff74465cc9259e1e",
+      "pushId": null,
+      "pushEventId": null,
+      "images": {
+        "docker-opensuse-tumbleweed-rootful": {
+          "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"
+          },
+          "dependsOn": []
+        },
+        "docker-opensuse-tumbleweed-rootless": {
+          "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"
+          },
+          "dependsOn": []
+        },
+        "podman-opensuse-tumbleweed-rootful": {
+          "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"
+          },
+          "dependsOn": []
+        },
+        "podman-opensuse-tumbleweed-rootless": {
+          "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"
+          },
+          "dependsOn": []
+        }
+      }
+    },
+    {
+      "runId": "52096707693",
+      "runAttempt": "1",
+      "sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8",
+      "sourceTree": "ac4a69b584bf8b1e347819e438f9ffd4b7a8159f",
+      "createdAt": "2026-12-27T10:43:55Z",
+      "basis": "observed-planner",
+      "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698",
+      "plannerJob": "161087929698",
+      "before": null,
+      "pushId": null,
+      "pushEventId": null,
+      "images": {
+        "docker-fedora-44-rootful": {
+          "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"
+          },
+          "dependsOn": []
+        },
+        "docker-fedora-44-rootless": {
+          "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"
+          },
+          "dependsOn": []
+        },
+        "nextcloud-phpfpm": {
+          "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de"
+          },
+          "dependsOn": []
+        },
+        "podman-fedora-44-rootful": {
+          "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"
+          },
+          "dependsOn": []
+        },
+        "podman-fedora-44-rootless": {
+          "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"
+          },
+          "dependsOn": []
+        },
+        "typo3-phpfpm": {
+          "image": "ghcr.io/strukturpiloten/typo3-phpfpm",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de"
+          },
+          "dependsOn": []
+        },
+        "docker-24-rootful": {
+          "image": "ghcr.io/strukturpiloten/docker-24-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "ALPINE_IMAGE": "docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+          },
+          "failedAt": "2026-12-27T11:04:38Z",
+          "failedJob": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161095012948",
+          "dependsOn": []
+        },
+        "podman-ubuntu-26.04-rootful": {
+          "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+          },
+          "failedAt": "2026-12-27T13:28:22Z",
+          "failedJob": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161147649288",
+          "dependsOn": []
+        },
+        "podman-ubuntu-26.04-rootless": {
+          "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+          },
+          "failedAt": "2026-12-27T13:31:29Z",
+          "failedJob": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161148115628",
+          "dependsOn": []
+        }
+      }
+    },
+    {
+      "runId": "52132064361",
+      "runAttempt": "1",
+      "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc",
+      "sourceTree": "8e041cd79376a7f54e52b5bf38dc87897bd7b09a",
+      "createdAt": "2026-12-27T15:42:58Z",
+      "basis": "observed-planner",
+      "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560",
+      "plannerJob": "161201023560",
+      "before": "4f00b018e0fb5805f71eeb30bcafdd18cb9da213",
+      "pushId": null,
+      "pushEventId": null,
+      "images": {
+        "docker-24-rootful": {
+          "image": "ghcr.io/strukturpiloten/docker-24-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "ALPINE_IMAGE": "docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+          },
+          "dependsOn": []
+        },
+        "docker-fedora-44-rootful": {
+          "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"
+          },
+          "dependsOn": []
+        },
+        "docker-fedora-44-rootless": {
+          "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"
+          },
+          "dependsOn": []
+        },
+        "nextcloud-phpfpm": {
+          "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"
+          },
+          "dependsOn": []
+        },
+        "podman-fedora-44-rootful": {
+          "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"
+          },
+          "dependsOn": []
+        },
+        "podman-fedora-44-rootless": {
+          "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"
+          },
+          "dependsOn": []
+        },
+        "podman-ubuntu-26.04-rootful": {
+          "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+          },
+          "dependsOn": []
+        },
+        "podman-ubuntu-26.04-rootless": {
+          "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+          },
+          "dependsOn": []
+        },
+        "typo3-phpfpm": {
+          "image": "ghcr.io/strukturpiloten/typo3-phpfpm",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"
+          },
+          "dependsOn": []
+        }
+      }
+    },
+    {
+      "runId": "52295370990",
+      "runAttempt": "1",
+      "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526",
+      "sourceTree": "014848f050ea8422fefb594d370c56346b930cb9",
+      "createdAt": "2026-12-28T12:30:36Z",
+      "basis": "observed-planner",
+      "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031",
+      "plannerJob": "161728763031",
+      "before": null,
+      "pushId": null,
+      "pushEventId": null,
+      "images": {
+        "docker-fedora-44-rootful": {
+          "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"
+          },
+          "dependsOn": []
+        },
+        "docker-fedora-44-rootless": {
+          "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"
+          },
+          "dependsOn": []
+        },
+        "docker-opensuse-tumbleweed-rootful": {
+          "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"
+          },
+          "dependsOn": []
+        },
+        "docker-opensuse-tumbleweed-rootless": {
+          "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"
+          },
+          "dependsOn": []
+        },
+        "nextcloud-phpfpm": {
+          "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"
+          },
+          "dependsOn": []
+        },
+        "podman-fedora-44-rootful": {
+          "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"
+          },
+          "dependsOn": []
+        },
+        "podman-fedora-44-rootless": {
+          "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"
+          },
+          "dependsOn": []
+        },
+        "podman-opensuse-tumbleweed-rootful": {
+          "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"
+          },
+          "dependsOn": []
+        },
+        "podman-opensuse-tumbleweed-rootless": {
+          "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"
+          },
+          "dependsOn": []
+        },
+        "typo3-phpfpm": {
+          "image": "ghcr.io/strukturpiloten/typo3-phpfpm",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"
+          },
+          "dependsOn": []
+        },
+        "docker-28-rootless": {
+          "image": "ghcr.io/strukturpiloten/docker-28-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "ALPINE_IMAGE": "docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+          },
+          "dependsOn": []
+        },
+        "docker-debian-11-conformance-rootless": {
+          "image": "ghcr.io/strukturpiloten/docker-debian-11-conformance-rootless",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "inputs": {
+            "DISTRO_IMAGE": "docker.io/library/debian:11@sha256:6f519a81440354a85eb592c5f32109ab80605f6b892455983a6f618bf87fabe9"
+          },
+          "dependsOn": []
+        },
+        "strukturbo-nautobot": {
+          "image": "ghcr.io/strukturpiloten/strukturbo-nautobot",
+          "architectures": [
+            "amd64"
+          ],
+          "inputs": {
+            "BASE_IMAGE": "docker.io/networktocode/nautobot:3.3.2@sha256:11d0394cb355cb887bfdb793d1945155c051bee4681e3e25b0b8504501436afb"
+          },
+          "held": true,
+          "dependsOn": []
+        }
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "repository": "Strukturpiloten/containers",
+  "repositoryId": "1275248129",
+  "protectedRef": "refs/heads/main",
+  "asOf": "2026-12-28T17:49:38Z",
+  "scope": "Selected historical records from e1942 and e1889. The records cover neither every delivery nor the present registry",
+  "diagnostics": {
+    "999": "https://github.com/Strukturpiloten/containers/pull/999",
+    "991": "https://github.com/Strukturpiloten/containers/pull/991",
+    "1005": "https://github.com/Strukturpiloten/containers/issues/1005",
+    "1006": "https://github.com/Strukturpiloten/containers/issues/1006"
+  },
+  "attempts": [
+    {
+      "runId": "52101451322",
+      "runAttempt": "1",
+      "event": "push",
+      "sourceRevision": "d718905f7c00d910b2d8bdc983f67a4c7dbd2633",
+      "before": "99e30b9ece33654532c15f3b7f59ed71ad578935",
+      "pushId": "56941403222",
+      "pushEventId": "31583369125",
+      "pushEventCreatedAt": "2026-12-27T11:26:13Z",
+      "conclusion": "cancelled",
+      "createdAt": "2026-12-27T11:26:15Z",
+      "endedAt": "2026-12-27T12:20:38Z",
+      "observedAt": "2026-12-28T17:49:38Z",
+      "observationClock": "retained verification file timestamp",
+      "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52101451322/attempts/1",
+      "plan": "https://github.com/Strukturpiloten/containers/compare/99e30b9ece33654532c15f3b7f59ed71ad578935...d718905f7c00d910b2d8bdc983f67a4c7dbd2633",
+      "issue": 989,
+      "planBasis": "signed adjacent source replay",
+      "changedPaths": [
+        "images/docker/docker-fedora-44-rootful/container.yaml",
+        "images/docker/docker-fedora-44-rootless/container.yaml",
+        "images/podman/podman-fedora-44-rootful/container.yaml",
+        "images/podman/podman-fedora-44-rootless/container.yaml"
+      ],
+      "selected": [
+        {"imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}, "architectures": ["amd64", "arm64"], "dependsOn": []}
+      ],
+      "observations": [],
+      "jobsCount": 0,
+      "artifactsCount": 0,
+      "reason": "observed cancellation with zero jobs and artifacts. No same-source completion was proved"
+    },
+    {
+      "runId": "52107638518",
+      "runAttempt": "1",
+      "event": "push",
+      "sourceRevision": "3a97cc3c9d192c41d90d00d9ff74465cc9259e1e",
+      "before": "d718905f7c00d910b2d8bdc983f67a4c7dbd2633",
+      "pushId": "56948015957",
+      "pushEventId": "31482945899",
+      "pushEventCreatedAt": "2026-12-27T12:20:35Z",
+      "conclusion": "cancelled",
+      "createdAt": "2026-12-27T12:20:37Z",
+      "endedAt": "2026-12-27T12:25:50Z",
+      "observedAt": "2026-12-28T17:49:38Z",
+      "observationClock": "retained verification file timestamp",
+      "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52107638518/attempts/1",
+      "plan": "https://github.com/Strukturpiloten/containers/compare/d718905f7c00d910b2d8bdc983f67a4c7dbd2633...3a97cc3c9d192c41d90d00d9ff74465cc9259e1e",
+      "issue": 992,
+      "planBasis": "signed adjacent source replay",
+      "changedPaths": [
+        "images/nextcloud/nextcloud-phpfpm/Containerfile",
+        "images/nextcloud/nextcloud-phpfpm/container.yaml",
+        "images/typo3/typo3-phpfpm/Containerfile",
+        "images/typo3/typo3-phpfpm/container.yaml"
+      ],
+      "selected": [
+        {"imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "inputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "inputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}, "architectures": ["amd64", "arm64"], "dependsOn": []}
+      ],
+      "observations": [],
+      "jobsCount": 0,
+      "artifactsCount": 0,
+      "reason": "observed cancellation with zero jobs and artifacts. No same-source completion was proved"
+    },
+    {
+      "runId": "52108241701",
+      "runAttempt": "1",
+      "event": "push",
+      "sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93",
+      "before": "3a97cc3c9d192c41d90d00d9ff74465cc9259e1e",
+      "pushId": null,
+      "pushEventId": null,
+      "pushEventCreatedAt": null,
+      "conclusion": "success",
+      "createdAt": "2026-12-27T12:25:49Z",
+      "endedAt": "2026-12-27T13:43:37Z",
+      "observedAt": "2026-12-28T17:49:38Z",
+      "observationClock": "retained verification file timestamp",
+      "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/attempts/1",
+      "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161151214754",
+      "issue": 993,
+      "planBasis": "observed planner and signed replay",
+      "changedPaths": [
+        "images/docker/docker-opensuse-tumbleweed-rootful/container.yaml",
+        "images/docker/docker-opensuse-tumbleweed-rootless/container.yaml",
+        "images/podman/podman-opensuse-tumbleweed-rootful/container.yaml",
+        "images/podman/podman-opensuse-tumbleweed-rootless/container.yaml"
+      ],
+      "selected": [
+        {"imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "inputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "inputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "inputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "inputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}, "architectures": ["amd64", "arm64"], "dependsOn": []}
+      ],
+      "observations": [
+        {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161151214754", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161153598122", "finalizer": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "jobId": "161153598122", "conclusion": "success", "completedAt": "2026-12-27T13:42:42Z"}, "receipt": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "indexDigest": "sha256:cc95ccc699dae0b2717c31bbfbe3a2667a102c076aa75c5e77547061e63399de", "architectureDigests": {"amd64": "sha256:c00526c446887f91f3a71cbb21278deca67640d12a4473350a90ca5b49314574", "arm64": "sha256:8cc5b61679f3e45e2b77e13d77989cd8faba6d651ffbea336c493f0ea749d11e"}, "publishedAt": "2026-12-27T13:41:51.407752+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}}, "artifact": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "id": "17979431193", "digest": "sha256:7126d92d6491a2c15e5a3266137e17147e9fc8adb1cff0c8a2dc30c9557d72fa", "receiptDigest": "sha256:a827d292061dda0ca986b15abfb5944b9f9594f99869e52f5fd0278f6fe6d68b", "createdAt": "2026-12-27T13:42:40Z", "expiresAt": "2027-01-26T13:42:40Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/artifacts/17979431193"}, "dependencies": {}},
+        {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161151214754", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161153931579", "finalizer": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "jobId": "161153931579", "conclusion": "success", "completedAt": "2026-12-27T13:43:36Z"}, "receipt": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "indexDigest": "sha256:872499b20011e38d2d4f85c9afde40931f7eb36c3191b196096e350c2f54e365", "architectureDigests": {"amd64": "sha256:04b0470a1570084d353ddd3058f2d48e8d8b1eb2bc72d19d3184ea114088268c", "arm64": "sha256:7e079ea1a204405bcaa1abe51a8067f8139496901f159697ac4c258348d8cf97"}, "publishedAt": "2026-12-27T13:42:42.352238+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}}, "artifact": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "id": "17979735449", "digest": "sha256:d3ca790c18e9aa7edf73f89472d1a83ac2d75455788fcdcdfa40467bf86dc3f0", "receiptDigest": "sha256:55be8d1562335dfd4d42518049efd144207fab5d45a23d7808c79d883a22af9d", "createdAt": "2026-12-27T13:43:34Z", "expiresAt": "2027-01-26T13:43:34Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/artifacts/17979735449"}, "dependencies": {}},
+        {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161151214754", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161153362344", "finalizer": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "jobId": "161153362344", "conclusion": "success", "completedAt": "2026-12-27T13:42:05Z"}, "receipt": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "indexDigest": "sha256:60945c1a0a719926b02d6e7194e7533b4a0aa47b54f1457818014c6d0ac0d692", "architectureDigests": {"amd64": "sha256:5712cedff390e88e9514ddadf4ffb902d50b89399ab64435afa589e2bd667708", "arm64": "sha256:8a10d7dff997847a212238c7342fc342021be62654bfd1f69b4dfc5d0ee5b9ff"}, "publishedAt": "2026-12-27T13:41:13.851230+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}}, "artifact": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "id": "17979386253", "digest": "sha256:cd93d28591ad7534957f277dae954ceb9c4ab027b2b2ee008a4ce8eb1a8a3fea", "receiptDigest": "sha256:b311adddcebf931a0f688eff74661010ca297e003e16d30efb475a41e08a2570", "createdAt": "2026-12-27T13:42:03Z", "expiresAt": "2027-01-26T13:42:02Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/artifacts/17979386253"}, "dependencies": {}},
+        {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161151214754", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/job/161153326710", "finalizer": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "jobId": "161153326710", "conclusion": "success", "completedAt": "2026-12-27T13:42:22Z"}, "receipt": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "indexDigest": "sha256:f36572611c6b52236286170ef346f7d06a533dea233996d0530b71abc53ade61", "architectureDigests": {"amd64": "sha256:928d208239d081675960d28f35c1c17a7c99c0232404ff47f91e8aa0a3285481", "arm64": "sha256:48538e6e3edda1c21e6469ec977402faaa6f1dfa4e1953dfa7db54951bb412d0"}, "publishedAt": "2026-12-27T13:41:07.264584+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}}, "artifact": {"sourceRevision": "057a5f1ded454c808c6ad68900213f23245f4c93", "runId": "52108241701", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "id": "17978234405", "digest": "sha256:f2f996e674cd96bc708a101990e06fc073837ec672e946b23d8c981ea1d1a167", "receiptDigest": "sha256:9ca27541f537371e05aa6b77b7eb8fe13bde23419eb2e21f457895ec5e7c78f9", "createdAt": "2026-12-27T13:42:18Z", "expiresAt": "2027-01-26T13:42:17Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52108241701/artifacts/17978234405"}, "dependencies": {}}
+      ]
+    },
+    {
+      "runId": "52096707693",
+      "runAttempt": "1",
+      "event": "schedule",
+      "sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8",
+      "before": null,
+      "pushId": null,
+      "pushEventId": null,
+      "pushEventCreatedAt": null,
+      "conclusion": "failure",
+      "createdAt": "2026-12-27T10:43:55Z",
+      "endedAt": "2026-12-27T13:35:35Z",
+      "observedAt": "2026-12-28T17:49:38Z",
+      "observationClock": "retained verification file timestamp",
+      "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/attempts/1",
+      "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698",
+      "planBasis": "observed planner and job inventory",
+      "selected": [
+        {"imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "inputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52107638518/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "inputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52107638518/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "docker-24-rootful", "image": "ghcr.io/strukturpiloten/docker-24-rootful", "inputs": {"ALPINE_IMAGE": "docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "podman-ubuntu-26.04-rootful", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful", "inputs": {"DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "podman-ubuntu-26.04-rootless", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless", "inputs": {"DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"}, "architectures": ["amd64", "arm64"], "dependsOn": []}
+      ],
+      "observations": [
+        {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161111405711", "finalizer": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "jobId": "161111405711", "conclusion": "success", "completedAt": "2026-12-27T11:50:23Z"}, "receipt": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "indexDigest": "sha256:5c5f0ca5e0514b2b30d2bf657c3de2a023d246bf75be972ff188c997c324b457", "architectureDigests": {"amd64": "sha256:e0cae3c5cee150ffcedfe4101c513567b57ac6b28d5939eafb6d3f2f1b9a0861", "arm64": "sha256:3f66bc86bb5f52fb4ca2c52684cc3f04772ed04e338927b296ae2fbb54b3d1e5"}, "publishedAt": "2026-12-27T11:49:12.474591+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"}}, "artifact": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "id": "17973971486", "digest": "sha256:0c58bdd9d414692c1206a548d9eaacce34beded89c87e4a4b9384bffdf2678b5", "receiptDigest": "sha256:e70f2bdc26e4014cb25c5142a77077f8e6b5be6c1ed83b2923e6cc2ac61f4655", "createdAt": "2026-12-27T11:50:20Z", "expiresAt": "2027-01-26T11:50:19Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17973971486"}, "dependencies": {}},
+        {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161111654024", "finalizer": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "jobId": "161111654024", "conclusion": "success", "completedAt": "2026-12-27T11:51:02Z"}, "receipt": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "indexDigest": "sha256:2cd088b6fc878f2308181df338bdf8736c46bb669f0b6df8665617381f38ff04", "architectureDigests": {"amd64": "sha256:1746d60a58c71291ec0eba022524f64d9451e44867c30981fe79451cfe7bac55", "arm64": "sha256:8e4358e4d715308501d2453c172048a19a28bda9b3f803dd8ff5ed49a5579280"}, "publishedAt": "2026-12-27T11:49:53.231135+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"}}, "artifact": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "id": "17972929741", "digest": "sha256:e6081c55d63a0e4e68f3c1dd8e2bca133bd6106f96ba1be02bc40e55d55faace", "receiptDigest": "sha256:a0c71dabeb87cc49a05a4b5ff75b71f1b7da13dda08f6f464c4866c39fe6c749", "createdAt": "2026-12-27T11:50:59Z", "expiresAt": "2027-01-26T11:50:58Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17972929741"}, "dependencies": {}},
+        {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161120375389", "finalizer": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "jobId": "161120375389", "conclusion": "success", "completedAt": "2026-12-27T12:14:30Z"}, "receipt": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "indexDigest": "sha256:0f50ab0c771b885e60775631762b5dbbcd1a09a118b955238b297ae925795edf", "architectureDigests": {"amd64": "sha256:2ac6688217f77e172c830d21bf682815b6f3f29b76004ffe0f3e2940802566df", "arm64": "sha256:03fc5ad62ee6e671815bc247faee203b6a955825f8462a508119369324baf104"}, "publishedAt": "2026-12-27T12:13:32.836757+00:00", "componentInputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de"}}, "artifact": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "id": "17974313902", "digest": "sha256:df5c53f57d6df3742294106237aeae1ae70a1ef9af9c14977a1e59ac7578d8df", "receiptDigest": "sha256:f7510b46e35045b7a785dda19148a35533054d60897c58d5d15ed95349b92255", "createdAt": "2026-12-27T12:14:28Z", "expiresAt": "2027-01-26T12:14:27Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17974313902"}, "dependencies": {}},
+        {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161137795828", "finalizer": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "jobId": "161137795828", "conclusion": "success", "completedAt": "2026-12-27T13:01:28Z"}, "receipt": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "indexDigest": "sha256:d5b4b62563d898b96dfaa88d4e167d386bed611bec8ff703b1153d488b990274", "architectureDigests": {"amd64": "sha256:3fcbeccc0e6051fbf88eaf7e5b4d115368bbb28253cdac6d2860e2d17e7191ee", "arm64": "sha256:91e593d912a8d2a1330777924fcd5d9cef0db8741c9a09e09420f0b29419ef35"}, "publishedAt": "2026-12-27T13:00:23.984950+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"}}, "artifact": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "id": "17977022315", "digest": "sha256:75604c8cf5024da891ae7013564d79a99f31b3e30a7ed78244c3949bbae88ba6", "receiptDigest": "sha256:98a8672a94cb866c445bbe3c923523337e0abba249b9a930509fd81b5b92ab94", "createdAt": "2026-12-27T13:01:25Z", "expiresAt": "2027-01-26T13:01:24Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17977022315"}, "dependencies": {}},
+        {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161139077394", "finalizer": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "jobId": "161139077394", "conclusion": "success", "completedAt": "2026-12-27T13:04:41Z"}, "receipt": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "indexDigest": "sha256:960ea780130f48ea34a59ec483eba2212747b3e5dc4ae4133cbf9fb02e5c34f3", "architectureDigests": {"amd64": "sha256:77eb47ad84cbd992a2dfa6368a92a57194d23c91da087a163ca2648fd76fd4f0", "arm64": "sha256:0cea58e1fb91473987a4a07091a03c1b69d409bf9ed774490ff64d64cceac87c"}, "publishedAt": "2026-12-27T13:03:40.598120+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324"}}, "artifact": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "id": "17977262051", "digest": "sha256:427e10c8bb9451c158a96e44ef152825a22104f538e38e850cab502455251aa1", "receiptDigest": "sha256:70bda59109e83ddbe6122725db09c34c58f848a422d313c7df4b0dbf376d3c8f", "createdAt": "2026-12-27T13:04:38Z", "expiresAt": "2027-01-26T13:04:38Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17977262051"}, "dependencies": {}},
+        {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161150831433", "finalizer": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "jobId": "161150831433", "conclusion": "success", "completedAt": "2026-12-27T13:35:34Z"}, "receipt": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "indexDigest": "sha256:6880a65db2eb3349da9bd070e7bf1894a8cfb8dcbaec0825added069bb042f5a", "architectureDigests": {"amd64": "sha256:b507c6aef4ce1d3cdea7a796d48562f2f28faff960616c59c1a4bb5eb4b33439", "arm64": "sha256:fd4bee8180fc59800e0ccee262b9af558568228beb38581fbaea5b407df27509"}, "publishedAt": "2026-12-27T13:34:33.242476+00:00", "componentInputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de"}}, "artifact": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "id": "17977819707", "digest": "sha256:5f9cacb88527d431e5e02b23eee75f970b410d991f6882547e8c2c7d775d7abb", "receiptDigest": "sha256:e6a2454b8b86b15692091a2b6c5719c9aec58481c97c895d2e1ad5c0ab875084", "createdAt": "2026-12-27T13:35:30Z", "expiresAt": "2027-01-26T13:35:29Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/artifacts/17977819707"}, "dependencies": {}},
+        {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-24-rootful", "image": "ghcr.io/strukturpiloten/docker-24-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161096022561", "finalizer": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "docker-24-rootful", "image": "ghcr.io/strukturpiloten/docker-24-rootful", "jobId": "161096022561", "conclusion": "skipped", "completedAt": "2026-12-27T11:06:55Z"}, "reason": "Native ARM64 artifact-list ECONNRESET on runner 1000214827. AMD64 passed. Publisher and finalizer skipped", "partial": {"failedArchitecture": "arm64", "nativeRunnerId": "1000214827", "successfulArchitecture": "amd64", "skippedPublishJob": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161096022040", "arm64RuntimeOrScanReceipt": null, "failedJob": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161095012948", "expectedIndexDigest": null}, "dependencies": {}},
+        {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootful", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161148453867", "finalizer": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootful", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful", "jobId": "161148453867", "conclusion": "skipped", "completedAt": "2026-12-27T13:28:23Z"}, "reason": "Native pair passed. Maintained main readback failed and finalizer skipped", "partial": {"maintainedTag": "main", "observedAliasDigest": null, "cause": null, "inJobReadRetryObserved": false, "failedJob": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161147649288", "expectedIndexDigest": "sha256:e99a58ef7ef05d6a349d4a9f8a7e3994299d64980146741d995ab24e2ed3825a"}, "dependencies": {}},
+        {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootless", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161087929698", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161149632396", "finalizer": {"sourceRevision": "5f1ca5e9f2a4a37cf0db4addc6d1ee47e66c96d8", "runId": "52096707693", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootless", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless", "jobId": "161149632396", "conclusion": "skipped", "completedAt": "2026-12-27T13:31:30Z"}, "reason": "Native pair passed. A canonical run-tag manifest unknown triggered an in-job read retry. Maintained latest readback then failed and finalizer skipped", "partial": {"maintainedTag": "latest", "observedAliasDigest": null, "cause": null, "inJobReadRetryObserved": true, "failedJob": "https://github.com/Strukturpiloten/containers/actions/runs/52096707693/job/161148115628", "expectedIndexDigest": "sha256:796742d9ec78905140385af8a4a6540c1be3c686df24de787c553947c5085589"}, "dependencies": {}}
+      ],
+      "jobConclusions": {
+        "success": 394,
+        "failure": 3,
+        "skipped": 4
+      },
+      "retryHelper": {
+        "runId": "52116505589",
+        "runAttempt": "1",
+        "waits": 0,
+        "reruns": 0,
+        "latestAttempt": "1",
+        "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52116505589/job/161151231463",
+        "reason": "ARM64 build failure outside publication/finalization blocked the whole failed set"
+      }
+    },
+    {
+      "runId": "52132064361",
+      "runAttempt": "1",
+      "event": "push",
+      "sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc",
+      "before": "4f00b018e0fb5805f71eeb30bcafdd18cb9da213",
+      "pushId": null,
+      "pushEventId": null,
+      "pushEventCreatedAt": null,
+      "conclusion": "failure",
+      "createdAt": "2026-12-27T15:42:58Z",
+      "endedAt": "2026-12-27T18:23:35Z",
+      "observedAt": "2026-12-28T17:49:38Z",
+      "observationClock": "retained verification file timestamp",
+      "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/attempts/1",
+      "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560",
+      "issue": 991,
+      "planBasis": "observed planner and signed adjacent source replay",
+      "earliestMatchingScope": "Earliest later matching tracked input for the six cancelled targets in the bounded publication window",
+      "separateFailure": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161213468692",
+      "separateFailureReason": "Docker 29.8.1 conformance AMD64 build failed on missing delegated memory and PIDs controllers",
+      "selected": [
+        {"imageName": "docker-24-rootful", "image": "ghcr.io/strukturpiloten/docker-24-rootful", "inputs": {"ALPINE_IMAGE": "docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52096707693/1", "kind": "later-publication", "failedAt": "2026-12-27T11:04:38Z"}, "dependsOn": []},
+        {"imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "inputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52107638518/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "podman-ubuntu-26.04-rootful", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful", "inputs": {"DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52096707693/1", "kind": "later-publication", "failedAt": "2026-12-27T13:28:22Z"}, "dependsOn": []},
+        {"imageName": "podman-ubuntu-26.04-rootless", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless", "inputs": {"DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52096707693/1", "kind": "later-publication", "failedAt": "2026-12-27T13:31:29Z"}, "dependsOn": []},
+        {"imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "inputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52107638518/1", "kind": "tracked-input"}, "dependsOn": []}
+      ],
+      "observations": [
+        {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-24-rootful", "image": "ghcr.io/strukturpiloten/docker-24-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161210364017", "finalizer": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-24-rootful", "image": "ghcr.io/strukturpiloten/docker-24-rootful", "jobId": "161210364017", "conclusion": "success", "completedAt": "2026-12-27T16:07:52Z"}, "receipt": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-24-rootful", "image": "ghcr.io/strukturpiloten/docker-24-rootful", "indexDigest": "sha256:2d83e281efba3f9e17ef8b1ec99d8805c26bb54e936e355fa382db6f8c04e7bb", "architectureDigests": {"amd64": "sha256:cfa00d604ff41e763c7cd865af557985bc06ebb004c58a3d08351212ba98cf09", "arm64": "sha256:39d6b5a2c70ec77b91ef0c15b51162e385eb4810a2cbfad0aab2305bcaeaa1dd"}, "publishedAt": "2026-12-27T16:06:39.296066+00:00", "componentInputs": {"ALPINE_IMAGE": "docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"}}, "artifact": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-24-rootful", "image": "ghcr.io/strukturpiloten/docker-24-rootful", "id": "17984859907", "digest": "sha256:882dc18cf2f7ad47d2ed0b68d66b4f6e2e379a788052f239619a381324572e6d", "receiptDigest": "sha256:4537af9de25578b72142a85bdf1c76f4581005ce98df12d7703f9f48c7d583c7", "createdAt": "2026-12-27T16:07:49Z", "expiresAt": "2027-01-26T16:07:48Z", "savedAt": "2026-12-28T17:48:37Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17984859907"}, "dependencies": {}},
+        {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161225431170", "finalizer": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "jobId": "161225431170", "conclusion": "success", "completedAt": "2026-12-27T16:45:15Z"}, "receipt": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "indexDigest": "sha256:1727f0c466c2fac476a405a931c390f9fb2e17ccea7ccc956c05fa20d3787dc6", "architectureDigests": {"amd64": "sha256:adf80ddc2ce3050158d32fb5513ef9adfc7a9760d0d5542a2069e9e06180b79e", "arm64": "sha256:82ad8b4f9c585a6d4587642deccfb6fd520ad52e88530f85847e51ff7e2ddab3"}, "publishedAt": "2026-12-27T16:44:20.106876+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}}, "artifact": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "id": "17988053110", "digest": "sha256:010ded51453df59b44ddc54c2709e284f888726a168f1a43efebc4a49f5f3fe1", "receiptDigest": "sha256:7e6c666499305ffe33d883e508c36c55748e5a33a74f7b1c88a8d8ee0248c644", "createdAt": "2026-12-27T16:45:13Z", "expiresAt": "2027-01-26T16:45:12Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17988053110"}, "dependencies": {}},
+        {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161225531215", "finalizer": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "jobId": "161225531215", "conclusion": "success", "completedAt": "2026-12-27T16:45:42Z"}, "receipt": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "indexDigest": "sha256:d2b782f3adb15675976ff8cd7cc2e9b8ce2460c5bc02621f7c0db465aef294ad", "architectureDigests": {"amd64": "sha256:b72e7d687883b4e6a9ce617baa1ae1d0cf02c9b429a6413eb7379dd95e9c6946", "arm64": "sha256:cfd390c1e3cbcc02da6e2ca8cc1953b157461c1b3ae0e00916cb2a6176adf1de"}, "publishedAt": "2026-12-27T16:44:34.778439+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}}, "artifact": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "id": "17988127908", "digest": "sha256:4e421982d1bfc8a46cd64cba3258c5154e8fd57b1cc09fdb3dcfcdbfea1904d1", "receiptDigest": "sha256:af0535cf7f471b665c2e66bbcc57a746f18d434f8218efcf14eda6644927c772", "createdAt": "2026-12-27T16:45:38Z", "expiresAt": "2027-01-26T16:45:37Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17988127908"}, "dependencies": {}},
+        {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161234615164", "finalizer": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "jobId": "161234615164", "conclusion": "success", "completedAt": "2026-12-27T17:08:35Z"}, "receipt": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "indexDigest": "sha256:b80c167cd9ed1c63af182ffe27be00ee7187e0350928d5efdc4c1e85d493950a", "architectureDigests": {"amd64": "sha256:5ef8e3cd5a0a515d0402f65f33b129a6d2748a70b26e63912aa2cf413f2e53ba", "arm64": "sha256:b18bd55e86412fe0a52a311d28754366c4ed52763af7b506eb9ad917511db86a"}, "publishedAt": "2026-12-27T17:07:32.642828+00:00", "componentInputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}}, "artifact": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "id": "17989561684", "digest": "sha256:6441451d341ae4903517608c253e219c14f858671c1c8541f994cfac1a23b403", "receiptDigest": "sha256:82c4d588d5c27db13343a874b7949ae2ee1c70b78caed5559e0dba9a973d6f26", "createdAt": "2026-12-27T17:08:32Z", "expiresAt": "2027-01-26T17:08:30Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17989561684"}, "dependencies": {}},
+        {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161253290275", "finalizer": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "jobId": "161253290275", "conclusion": "success", "completedAt": "2026-12-27T17:56:19Z"}, "receipt": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "indexDigest": "sha256:b554f48bdca4459d41ccaddca4395ba13ee66450ed58efcc993be8bc29eb5897", "architectureDigests": {"amd64": "sha256:21d0a22f41998d9b36b1819e9857fd98d6482a4a724a5fd6fd25ea3c66aaf674", "arm64": "sha256:a4c26f30a54c5bb9b2bc55d655234bcefac4425b7e52152cba1ad714b7eec3ae"}, "publishedAt": "2026-12-27T17:55:09.419456+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}}, "artifact": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "id": "17991900311", "digest": "sha256:7b40e9487320990ac62b573a8bfa100c9cf8c3f6f8f54f998028afed96721ad0", "receiptDigest": "sha256:86cfe788bd2d3ece3a60ba961adedba6911f24f09d8a7a8fe83443c68b5b8599", "createdAt": "2026-12-27T17:56:17Z", "expiresAt": "2027-01-26T17:56:16Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17991900311"}, "dependencies": {}},
+        {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161253214855", "finalizer": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "jobId": "161253214855", "conclusion": "success", "completedAt": "2026-12-27T17:55:59Z"}, "receipt": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "indexDigest": "sha256:0344a1071f9eef505b7001e8b2c533ecc1a244d51f48c2a004d8b8af6b901567", "architectureDigests": {"amd64": "sha256:e16c2c0dd5dcd9c75188ab676c5d4772236e81759f68f7e6e30620e7a11b3f67", "arm64": "sha256:a5f9695ea98a5841a398bc699223c34df93e10fe5c651594f13be706e7b6a651"}, "publishedAt": "2026-12-27T17:54:58.405695+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:edabade172976c6dae229b300a1f88edea804bc94e9836edb7304059eb3aa2a5"}}, "artifact": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "id": "17990873215", "digest": "sha256:368a2e432553936e725cd33d72c9bdb3bfb7c395fabe53f42cb957967b6640d9", "receiptDigest": "sha256:571e1d5cc2087968cb9b7bf76806b6fb357c97225155db438f031b1c80bdfa25", "createdAt": "2026-12-27T17:55:56Z", "expiresAt": "2027-01-26T17:55:55Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17990873215"}, "dependencies": {}},
+        {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootful", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161262763244", "finalizer": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootful", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful", "jobId": "161262763244", "conclusion": "success", "completedAt": "2026-12-27T18:20:25Z"}, "receipt": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootful", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful", "indexDigest": "sha256:00fa88ab01fee493b2c6636dfd17550d5d133beaf39228ae9a9da5fe12375536", "architectureDigests": {"amd64": "sha256:9f3d6f2b5e40996ae9a7eb1f71a9c4458e546c633d374d184c2c31a22573baba", "arm64": "sha256:f044de392d3e3fbd0dfa71e099348e8d222aff18416f20fabf5a2b389450010e"}, "publishedAt": "2026-12-27T18:19:01.300637+00:00", "componentInputs": {"DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"}}, "artifact": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootful", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootful", "id": "17993030828", "digest": "sha256:d22c78ae3035f87a9976d7fbe5bcba7499cc6df2a2250fcc65366fb44e7a409d", "receiptDigest": "sha256:76e33cc77ad15177a73829caa66ad349c4531ec7f7dbfd2733180b35832c90ca", "createdAt": "2026-12-27T18:20:22Z", "expiresAt": "2027-01-26T18:20:20Z", "savedAt": "2026-12-28T17:48:36Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17993030828"}, "dependencies": {}},
+        {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootless", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161262964034", "finalizer": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootless", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless", "jobId": "161262964034", "conclusion": "success", "completedAt": "2026-12-27T18:20:40Z"}, "receipt": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootless", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless", "indexDigest": "sha256:f6c7ce301c8c2c9782f539630f978a3a19278715a8524037c099949bc109228c", "architectureDigests": {"amd64": "sha256:80bfb687959f8971e379874fe07391fb09b7e26b6873e359450b843412a38b7e", "arm64": "sha256:1bd60a56248335050568a9a15dd2473402363d56ad61c693048672f9b32697aa"}, "publishedAt": "2026-12-27T18:19:30.339321+00:00", "componentInputs": {"DISTRO_IMAGE": "docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"}}, "artifact": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "podman-ubuntu-26.04-rootless", "image": "ghcr.io/strukturpiloten/podman-ubuntu-26.04-rootless", "id": "17992653300", "digest": "sha256:866f10c811501c5ed69f868a52c5ec4f0d47a4bd187716c3608ec8d49166e38c", "receiptDigest": "sha256:2791acfa6a3e2dfb53af73ede0eaebd6d228cd216cf542fa8b327cdedc2a1e76", "createdAt": "2026-12-27T18:20:36Z", "expiresAt": "2027-01-26T18:20:35Z", "savedAt": "2026-12-28T17:48:37Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17992653300"}, "dependencies": {}},
+        {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161201023560", "observedAt": "2026-12-28T17:49:38Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/job/161264187724", "finalizer": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "jobId": "161264187724", "conclusion": "success", "completedAt": "2026-12-27T18:23:34Z"}, "receipt": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "indexDigest": "sha256:a68c8e350370d22a5dec29cc02da682694f1c9482aa2d5f4ccb9ff268732776f", "architectureDigests": {"amd64": "sha256:975611ff92425ef479e5da9bbe3c5b9ed5ea303cfd1576937271accdefdad0f4", "arm64": "sha256:b8c0785c749187e111a5c32c76485870de2b56c1c2e6d2fdb4dc4ddb3662a6f6"}, "publishedAt": "2026-12-27T18:22:32.841239+00:00", "componentInputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}}, "artifact": {"sourceRevision": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "runId": "52132064361", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "id": "17992621989", "digest": "sha256:f06b8bca5bed46b5167c005f1742da1125c95b543d323d1377838405b83b8577", "receiptDigest": "sha256:47c388d415c0d062f60cb129c935bb4669f971d5e7d967a96fb4b8f6f1c72622", "createdAt": "2026-12-27T18:23:32Z", "expiresAt": "2027-01-26T18:23:31Z", "savedAt": "2026-12-28T17:48:04Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52132064361/artifacts/17992621989"}, "dependencies": {}}
+      ]
+    },
+    {
+      "runId": "52295370990",
+      "runAttempt": "1",
+      "event": "schedule",
+      "sourceRevision": "9005553b471f522daf1ae5fe400087953255f526",
+      "before": null,
+      "pushId": null,
+      "pushEventId": null,
+      "pushEventCreatedAt": null,
+      "conclusion": "failure",
+      "createdAt": "2026-12-28T12:30:36Z",
+      "endedAt": "2026-12-28T15:24:40Z",
+      "observedAt": "2026-12-28T16:00:53Z",
+      "observationClock": "retained registry readback capture file timestamp",
+      "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/attempts/1",
+      "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031",
+      "planBasis": "retained schedule plan and finalizer inventory",
+      "selected": [
+        {"imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "superseding-input"}, "dependsOn": []},
+        {"imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "superseding-input"}, "dependsOn": []},
+        {"imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "inputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "inputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "inputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52107638518/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "superseding-input"}, "dependsOn": []},
+        {"imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "inputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52101451322/1", "kind": "superseding-input"}, "dependsOn": []},
+        {"imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "inputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "inputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "inputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}, "architectures": ["amd64", "arm64"], "comparison": {"attempt": "52107638518/1", "kind": "tracked-input"}, "dependsOn": []},
+        {"imageName": "docker-28-rootless", "image": "ghcr.io/strukturpiloten/docker-28-rootless", "inputs": {"ALPINE_IMAGE": "docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "docker-debian-11-conformance-rootless", "image": "ghcr.io/strukturpiloten/docker-debian-11-conformance-rootless", "inputs": {"DISTRO_IMAGE": "docker.io/library/debian:11@sha256:6f519a81440354a85eb592c5f32109ab80605f6b892455983a6f618bf87fabe9"}, "architectures": ["amd64", "arm64"], "dependsOn": []},
+        {"imageName": "strukturbo-nautobot", "image": "ghcr.io/strukturpiloten/strukturbo-nautobot", "inputs": {"BASE_IMAGE": "docker.io/networktocode/nautobot:3.3.2@sha256:11d0394cb355cb887bfdb793d1945155c051bee4681e3e25b0b8504501436afb"}, "architectures": ["amd64"], "held": "GitHub Actions hold in the saved schedule plan", "holdEvidence": "https://github.com/Strukturpiloten/containers/issues/1009", "dependsOn": []}
+      ],
+      "observations": [
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161764988787", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "jobId": "161764988787", "conclusion": "success", "completedAt": "2026-12-28T13:36:53Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "indexDigest": "sha256:10274508c4411257299ccbe78ef6c23df68998f70cf86e33e4f6956022710a72", "architectureDigests": {"amd64": "sha256:d414f283a92d2b9de94f4255b963f10940d3f552669e11da0a744488e1014c6a", "arm64": "sha256:06b8eb8ba1e786a8bd6d97f564759b5cbc3f0a4bc62f2232e02fc1303cb4b49a"}, "publishedAt": "2026-12-28T13:35:43.627797+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootful", "id": "18054247224", "digest": "sha256:6c7acbcc0ccb7b9b002d0226ec1362e83edd45e4c1bfa443ac71f41741ce3f98", "receiptDigest": "sha256:4d74a9114cc6a9533091fa60041253282e128f8f44cfba6089a3b9d10514ed77", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:21Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18054247224"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161766020536", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "jobId": "161766020536", "conclusion": "success", "completedAt": "2026-12-28T13:38:25Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "indexDigest": "sha256:4e9b213d7502f12fae558e7bc99bdc42983c9cd49fd2a7956d5d7add301bba3b", "architectureDigests": {"amd64": "sha256:c8bac4ba5fbcf872bb5faa34d5e6430d46cb65406166222049feb6a5129cde02", "arm64": "sha256:91f5d43553c8032408a27a87aa4c596c7b85c289ae4ab376e37a8a59b822b9f0"}, "publishedAt": "2026-12-28T13:37:29.303192+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/docker-fedora-44-rootless", "id": "18055680503", "digest": "sha256:68c3b23f9bc454eb671bdbfbacdfc284071350f31fcb340b9541bff692642a54", "receiptDigest": "sha256:cd542a8b065dff79ab9575312235db533dd142a9921c17b7b9611c3924f590b6", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:15Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18055680503"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161769309227", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "jobId": "161769309227", "conclusion": "success", "completedAt": "2026-12-28T13:44:08Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "indexDigest": "sha256:e1d5d871a26ed178b5fb2b0e05fb6f680dbbf63f5d39a8a9890654859d11835e", "architectureDigests": {"amd64": "sha256:095c88451e137d18efa4c6d7eb2bab4083f978e2e2f9bc1bad7ffcfbe845859c", "arm64": "sha256:dee207f668db30fc57dfe7fd1749c6e7f35cb64ab29869cb4a06372f9161bc8a"}, "publishedAt": "2026-12-28T13:43:18.189315+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootful", "id": "18053139612", "digest": "sha256:1a090c1eefd0a2a56b794dfb34d049181b4b2414fca63ed86ee8d4eb6703d0de", "receiptDigest": "sha256:76d492586c443e7132ea28174a0108d524ccbe30c1cdc32ace74937e96a45532", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:25Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18053139612"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161770361822", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "jobId": "161770361822", "conclusion": "success", "completedAt": "2026-12-28T13:46:11Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "indexDigest": "sha256:c044280877e5a9a3febb85b2a0e5c5823268a03320eb6ba7c94715bf5592ff9a", "architectureDigests": {"amd64": "sha256:2427a923d3ebfe17b43c15bda56cc951534375a7f3746b1cd53ac9f71fa4b927", "arm64": "sha256:c9aa58ca29cbb3a66be1a3317bff80cc764e600cfb20b34140854e17ea22d741"}, "publishedAt": "2026-12-28T13:45:09.343501+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/docker-opensuse-tumbleweed-rootless", "id": "18053469375", "digest": "sha256:a13e2651154cb0d9f805a9d78c0a1fe9f348648c851e989aeb67f9739aa1498a", "receiptDigest": "sha256:9e6e7ee537813c073a74513d9b07da893b062aad67b6e01ea0d2bc7199528791", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:24Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18053469375"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161778329034", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "jobId": "161778329034", "conclusion": "success", "completedAt": "2026-12-28T14:00:21Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "indexDigest": "sha256:c4d8f02f4c63cd933b991741410b932f72ca66c9aba0e0a09462d3ffbea938c0", "architectureDigests": {"amd64": "sha256:772f7581ce6956945e1351f3f1f384a42872fcf2127703484e33738847b6788d", "arm64": "sha256:9a89c0bf0a9ba3b149d7cd2d01186a09d3a11671ef6be7c5b881dc0adb19eac2"}, "publishedAt": "2026-12-28T13:59:11.504102+00:00", "componentInputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "nextcloud-phpfpm", "image": "ghcr.io/strukturpiloten/nextcloud-phpfpm", "id": "18056048060", "digest": "sha256:235db3f745934ceb05e7fcad564552ae12165b46445a73526b32c5766f28dcf2", "receiptDigest": "sha256:f9816ad802daedceeae7498709daa58834634cb9b60432b47e9235efcc69f20f", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:14Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18056048060"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161808410059", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "jobId": "161808410059", "conclusion": "success", "completedAt": "2026-12-28T14:49:51Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "indexDigest": "sha256:b8bee9c76cf997de5c13857a19dc66f1c0477743c1d07a9fea45235e5b5b30e9", "architectureDigests": {"amd64": "sha256:23ffd7552b4481a40db376152d21b2aabcbe64cb4a52a9bf60192fe173412c4e", "arm64": "sha256:8ba20fe4d80a34cd3fe2871e0bd7462b0ec3e311b588fd1f17b3b6474c18a776"}, "publishedAt": "2026-12-28T14:48:43.562293+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootful", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootful", "id": "18059223622", "digest": "sha256:8c8d1ef1698c10eaf30a754321644e226bb2ee39a35917f762ad3530b0ba3734", "receiptDigest": "sha256:60e5cdb4fbd67ca24c1751ac888b6b6bed6df423cd218b7b72920c4b26aa5010", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:59:00Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18059223622"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161809088011", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "jobId": "161809088011", "conclusion": "success", "completedAt": "2026-12-28T14:51:17Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "indexDigest": "sha256:37a72623a5572d30adcd9844bea43365c3cb5c62d81d8e5fe18554d680176c1e", "architectureDigests": {"amd64": "sha256:e59cd0dacca1b5daf70c6e28a3e6a2c2fad342a5ca3aa1b73230dd8477deb3fd", "arm64": "sha256:0690d2a9b4b29272238aa9cc455c8b3651afedf0cfa7e9fb1e77e86808204368"}, "publishedAt": "2026-12-28T14:49:51.686466+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.fedoraproject.org/fedora:44@sha256:1b2d221135b763b7e77e6f0b0ff299eb57009791c1f92c944d55b840234eebd8"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-fedora-44-rootless", "image": "ghcr.io/strukturpiloten/podman-fedora-44-rootless", "id": "18059643674", "digest": "sha256:dbf4a244cf5a04a70e79ce507610d9cc6f33ed529b73d866efbbb0a0fa0fd0f7", "receiptDigest": "sha256:366adc809986c86407106d209f216fc9b41aba3c77896b1915c4c3721e9d1167", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:58:58Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18059643674"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161811785976", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "jobId": "161811785976", "conclusion": "success", "completedAt": "2026-12-28T14:55:34Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "indexDigest": "sha256:1e6ee86e471c9caa74deca1668d76411a511ceb735f8659fa8dbd1b85e69236d", "architectureDigests": {"amd64": "sha256:6662df73d99215f24241c40c23bfa41a69070b8dc3da6dc14100de7ab90dbebc", "arm64": "sha256:477e87954dd3c09bcddcd5cf102b8488e647c033ffdbb7770aff4d5395d5a82e"}, "publishedAt": "2026-12-28T14:54:23.805257+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootful", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootful", "id": "18059403348", "digest": "sha256:bbf836001c73522cb3a4431c25dd5ce32d91880033555bc471d919164f3a5e44", "receiptDigest": "sha256:34732c6a7a23fc5a2272f1b651276270f19384b87f0eece50bc5c6081831df10", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:58:59Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18059403348"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161812754787", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "jobId": "161812754787", "conclusion": "success", "completedAt": "2026-12-28T14:57:02Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "indexDigest": "sha256:6824ee4dcb7a28fd222e5a0f153b1df0b7bb057c128cead530d0cdfb89e02ef4", "architectureDigests": {"amd64": "sha256:5e502239a02dcc5b2a8bc33f321b884dec752a0ef9afcc7cb726b835a49c01b1", "arm64": "sha256:a05bb0e5053c8c4d7795554a0308ab392a422e175f3652b50fd30381dc201a2c"}, "publishedAt": "2026-12-28T14:55:58.537776+00:00", "componentInputs": {"DISTRO_IMAGE": "registry.opensuse.org/opensuse/tumbleweed:latest@sha256:401df256cbafd41e5e9008a8177634f300335e654f0ee672aa9f279b9cf21844"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "podman-opensuse-tumbleweed-rootless", "image": "ghcr.io/strukturpiloten/podman-opensuse-tumbleweed-rootless", "id": "18061300872", "digest": "sha256:2b60832e0666bc6b619014fcf2cb324add6ab73ae31ff8919499e01ecbdaacb3", "receiptDigest": "sha256:a915e3de24b273b1d475fdb9a456ad1fa75770e99ac05a00625fdc45a090a9a9", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:58:52Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18061300872"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161830031268", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "jobId": "161830031268", "conclusion": "success", "completedAt": "2026-12-28T15:24:39Z"}, "receipt": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "indexDigest": "sha256:dec3f09f1fa13f90c5401b494245ebf1d0b65708dd7d3a8d065318e2ea70e17e", "architectureDigests": {"amd64": "sha256:ac7580bf553b74dbb4047e9848f713be5461afc9aafc3d296fa0c3401fd4f967", "arm64": "sha256:cc46de0ebb3d2805880f7651fd46c33db9b022e242019d1a49577ff94999456f"}, "publishedAt": "2026-12-28T15:23:34.579281+00:00", "componentInputs": {"PHP_EXTENSION_INSTALLER_IMAGE": "ghcr.io/mlocati/install-php-extensions:0.14.1@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462"}}, "artifact": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "typo3-phpfpm", "image": "ghcr.io/strukturpiloten/typo3-phpfpm", "id": "18062198512", "digest": "sha256:b69c4efdb732ea22abb9c6303d0fc3eaf451091c37c1202bdc5ee399ba072d00", "receiptDigest": "sha256:e3369d079cd4c800087541162421595c1ba65a6f5729a45df9f75b9c38069598", "createdAt": null, "expiresAt": null, "savedAt": "2026-12-28T15:58:50Z", "nonexpiredAtCapture": true, "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/artifacts/18062198512"}, "matchedAliasReadbacks": 6, "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-28-rootless", "image": "ghcr.io/strukturpiloten/docker-28-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161749746401", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-28-rootless", "image": "ghcr.io/strukturpiloten/docker-28-rootless", "jobId": "161749746401", "conclusion": "skipped", "completedAt": "2026-12-28T13:09:05Z"}, "partial": {"failedJob": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161748284527", "earlierSource": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "earlierMaintenanceAsset": "maintenance-evidence-sha256-5abe0d9b240372141f15d50117de1d65a59077502d96eab5f70a991bf8b71493-52132064361-1.json", "occupiedImmutableTag": "run-52295370990-1-sha-9005553b471f522daf1ae5fe400087953255f526", "observedIndexDigest": "sha256:2617b498041b5b66dfcb0cd86134207e0d1d7a83784ebfc8ceb2dddf5609131b", "observedWrongAliasDigest": null, "cause": null, "observedPlatformDigests": {"amd64": "sha256:97776cbbee6668d99294b4343e81d749569d8442fe1b47c13cf6cdc34a2457ba", "arm64": "sha256:cebb2a5126dd5b066f301a4fad0cb9c541e417b1ab9dee1e056d190c65a0fadd"}}, "reason": "Maintained latest readback failed. Later convergence and immutable tag occupancy leave finalization open", "dependencies": {}},
+        {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-debian-11-conformance-rootless", "image": "ghcr.io/strukturpiloten/docker-debian-11-conformance-rootless", "plan": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161728763031", "observedAt": "2026-12-28T16:00:53Z", "evidence": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161754930886", "finalizer": {"sourceRevision": "9005553b471f522daf1ae5fe400087953255f526", "runId": "52295370990", "runAttempt": "1", "imageName": "docker-debian-11-conformance-rootless", "image": "ghcr.io/strukturpiloten/docker-debian-11-conformance-rootless", "jobId": "161754930886", "conclusion": "skipped", "completedAt": "2026-12-28T13:18:10Z"}, "partial": {"failedJob": "https://github.com/Strukturpiloten/containers/actions/runs/52295370990/job/161753160886", "earlierSource": "ff906c68bacc1fa5e8d7a536f4fde0cf76d1d7cc", "earlierMaintenanceAsset": "maintenance-evidence-sha256-601e2d66d284a8a11a2695801d061836ba5aa18b1e7ed7b914476fecf5e38e29-52132064361-1.json"}, "reason": "AMD64 VFS disk sampler failed before scan/archive admission. Publication and finalization skipped", "dependencies": {}}
+      ]
+    }
+  ]
+}
