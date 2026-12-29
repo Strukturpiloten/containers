@@ -129,7 +129,7 @@ class WorkflowConfigurationTests(unittest.TestCase):
         self.assertRegex(version, r"^\d+\.\d+\.\d+$")
         self.assertGreaterEqual(int(version.split(".")[2]), 4)
 
-    def test_all_dependency_updates_inherit_checked_platform_automerge(self) -> None:
+    def test_dependency_updates_inherit_checked_platform_automerge_except_workflow_linters(self) -> None:
         config = json.loads((engine._repo_root() / ".github/renovate.json").read_text())
         self.assertTrue(config["automerge"])
         self.assertEqual(config["automergeType"], "pr")
@@ -138,7 +138,14 @@ class WorkflowConfigurationTests(unittest.TestCase):
         self.assertTrue(config["ignoreUnstable"])
         for rule in [config, *config["packageRules"]]:
             with self.subTest(rule=rule.get("description", "default")):
-                self.assertTrue(rule.get("automerge", config["automerge"]))
+                packages = rule.get("matchPackageNames")
+                if packages in (["rhysd/actionlint"], ["koalaman/shellcheck"]):
+                    self.assertFalse(rule["automerge"])
+                    self.assertFalse(rule["platformAutomerge"])
+                    self.assertTrue(rule["dependencyDashboardApproval"])
+                    self.assertEqual(rule["minimumGroupSize"], 5 if packages == ["rhysd/actionlint"] else 2)
+                else:
+                    self.assertTrue(rule.get("automerge", config["automerge"]))
                 self.assertFalse(rule.get("ignoreTests", False))
                 self.assertNotEqual(rule.get("requiredStatusChecks"), [])
 

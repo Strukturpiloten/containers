@@ -183,13 +183,42 @@
       "description": "Track workflow validator in canonical config and generated workflows",
       "managerFilePatterns": [
         "/^\\.github/automation\\.yml$/",
-        "/^\\.github/workflows/.+\\.yml$/"
+        "/^\\.github/workflows/(?:ci|publish-images)\\.yml$/"
       ],
       "matchStrings": [
-        "ACTIONLINT_VERSION:\\s*(?<currentValue>v?\\d+\\.\\d+\\.\\d+)"
+        "ACTIONLINT_VERSION:[ \\t]*(?<currentValue>\\d+\\.\\d+\\.\\d+)\\b"
       ],
-      "depNameTemplate": "rhysd/actionlint",
+      "depNameTemplate": "actionlint ({{packageFile}})",
+      "packageNameTemplate": "rhysd/actionlint",
       "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver-coerced"
+    },
+    {
+      "customType": "regex",
+      "description": "Update actionlint release archive bindings and exact Linux checksums",
+      "managerFilePatterns": [
+        "/^\\.github/actions/validate-workflows/tools\\.lock$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)actionlint (?<depType>amd64|arm64) (?<currentValue>v\\d+\\.\\d+\\.\\d+) (?<currentDigest>[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "actionlint {{depType}}",
+      "packageNameTemplate": "rhysd/actionlint",
+      "datasourceTemplate": "github-release-attachments",
+      "versioningTemplate": "semver-coerced"
+    },
+    {
+      "customType": "regex",
+      "description": "Update ShellCheck releases and exact Linux archive checksums",
+      "managerFilePatterns": [
+        "/^\\.github/actions/validate-workflows/tools\\.lock$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)shellcheck (?<depType>amd64|arm64) (?<currentValue>v\\d+\\.\\d+\\.\\d+) (?<currentDigest>[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "ShellCheck {{depType}}",
+      "packageNameTemplate": "koalaman/shellcheck",
+      "datasourceTemplate": "github-release-attachments",
       "versioningTemplate": "semver-coerced"
     },
     {
@@ -317,6 +346,33 @@
     "dependencyDashboardApproval": false
   },
   "packageRules": [
+    {
+      "description": "Require approval for actionlint version and archive updates together",
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["rhysd/actionlint"],
+      "groupName": "Workflow actionlint pins",
+      "minimumGroupSize": 5,
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Require approval for paired ShellCheck archives",
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["koalaman/shellcheck"],
+      "groupName": "Workflow ShellCheck archives",
+      "minimumGroupSize": 2,
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Refresh workflow linter archive checksums with release updates",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["github-release-attachments"],
+      "matchPackageNames": ["rhysd/actionlint", "koalaman/shellcheck"],
+      "pinDigests": true
+    },
     {
       "description": "Update both Grype architecture release assets together",
       "matchManagers": [
