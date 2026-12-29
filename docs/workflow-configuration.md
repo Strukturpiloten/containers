@@ -12,7 +12,8 @@ uv run --frozen --python 3.14 python -m scripts.container_engine generate-workfl
 uv run --frozen --python 3.14 python -m scripts.container_engine generate-workflow --check
 ```
 
-CI checks every generated workflow, Python regression tests, and actionlint.
+CI checks every generated workflow, Python regression tests, and workflow syntax
+with actionlint and ShellCheck.
 `Required CI` remains the branch-protection check. Treat a runner upgrade as an
 infrastructure change: both native architecture builds and runtime contracts must
 pass before merging. Ubuntu 26.04 labels are listed in GitHub's
@@ -20,6 +21,36 @@ pass before merging. Ubuntu 26.04 labels are listed in GitHub's
 The actionlint compatibility allowlist covers only those two labels until the
 linter's built-in inventory catches up; successful scheduling and builds are
 verified by GitHub CI.
+
+## Validate workflow syntax locally
+
+Run the same actionlint and ShellCheck commands used by `ci.yml` and
+`publish-images.yml` on Linux AMD64 or ARM64. Choose a temporary or project-local
+tools directory.
+
+```sh
+tools="$(mktemp -d)"
+uv run --frozen --python 3.14 python -m scripts.validate_workflows install "$tools"
+uv run --frozen --python 3.14 python -m scripts.validate_workflows check "$tools"
+```
+
+`install` verifies the four release archives pinned in
+`.github/actions/validate-workflows/tools.lock` and retains the native binaries
+and their archives. `--archives /path/to/archives` uses retained release files.
+Add `--native-only` with that option to qualify only the native install from
+an incomplete offline set. Both hosted callers verify the full set.
+
+`check` re-verifies the native archives against the lock, compares the installed
+files with fresh extractions, and runs verified private copies. It supplies the
+ShellCheck path explicitly and retains actionlint's Pyflakes discovery for Python
+shell steps. Both actionlint archive entries and the hosted caller version must
+match `.github/automation.yml`. The ShellCheck ARM64 archive must match the
+release set by the ShellCheck AMD64 entry.
+
+Renovate groups the actionlint version in automation settings and both workflows
+with its archive bindings and checksums. ShellCheck's two archive updates form
+their own group. Each group requires dashboard approval and manual merge.
+Approve only complete groups.
 
 Renovate updates canonical tool/runner values and the corresponding literals in
 generated workflow YAML in the same dependency update. Its custom template
@@ -66,12 +97,14 @@ a dependency update can merge.
 
 ## CI-tool changes and image-input preflight
 
-Non-major `UV_VERSION` and `ACTIONLINT_VERSION` updates receive focused PR and
-merge-queue verification. The planner reads the configuration and every generated
-workflow at both Git revisions. Only those version fields may differ; executable
-workflow changes, stale generated values, runner/Python/Syft changes, template or
-source changes, and unavailable history retain ordinary build selection. Merely
-changing a file under `.github/` never grants the smaller matrix.
+Non-major `UV_VERSION` updates can receive focused PR and merge-queue
+verification. The planner reads the configuration and every generated workflow
+at both Git revisions. Its existing tool-only rule accepts isolated uv or
+actionlint version fields. An actionlint upgrade also updates the lock, so it
+takes the ordinary build and publication path. A known lock-only change selects
+validation only. Executable workflow changes,
+stale generated values, runner/Python/Syft changes, template or source changes,
+and unavailable history retain ordinary build selection.
 
 Focused verification still runs all repository tests, metadata checks, strict
 documentation generation, and workflow freshness/lint checks. It builds and tests
@@ -118,9 +151,10 @@ missing Docker/Podman compatibility lines and proposes verified Docker Engine
 updates. Renovate continues maintaining existing Podman patch lines and pinned
 base-image digests.
 
-All eligible Renovate updates use platform auto-merge, including major, minor,
+Eligible Renovate updates use platform auto-merge, including major, minor,
 patch, digest and pin updates. This applies to actions and their templates,
 Python packages, PHP extensions, Composer, scanners and other managed tools.
+The actionlint and ShellCheck groups require manual merge.
 Declared image compatibility lines and allowed version ranges still constrain
 which releases Renovate proposes. New Docker/Podman compatibility images are
 tracked by the upstream release monitor; auto-merge does not create new images.

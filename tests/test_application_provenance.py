@@ -116,7 +116,11 @@ class ApplicationProvenanceTests(unittest.TestCase):
                     self.assertIsNotNone(updated)
                     self.assertEqual(updated.group("currentValue"), future_version)
         self.assertTrue(config["automerge"])
-        self.assertFalse(any(rule.get("automerge") is False for rule in config["packageRules"]))
+        php_packages = {package for _, package, _, _ in dependencies}
+        for rule in config["packageRules"]:
+            if rule.get("automerge") is False:
+                self.assertTrue(rule.get("matchPackageNames"))
+                self.assertTrue(php_packages.isdisjoint(rule["matchPackageNames"]))
 
     def test_existing_digest_and_patch_automerge_policy_is_preserved(self) -> None:
         config = json.loads(Path(".github/renovate.json").read_text(encoding="utf-8"))
