@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLANNER = "scripts/ci_validation.py"
 IGNORE_RULES = (ROOT / ".gitignore").read_bytes()
 EVENT_REFS = {"pull_request": "main", "merge_group": "refs/heads/main"}
+EVENT_BASE_FIELDS = {"pull_request": "github.event.pull_request.base.", "merge_group": "github.event.merge_group.base_"}
 
 
 class ValidationProfileTests(unittest.TestCase):
@@ -67,18 +68,37 @@ class ValidationProfileTests(unittest.TestCase):
         self.write(".gitignore", content)
         return self.commit()
 
-    def workflow_select(self, event: str, sha: str, **overrides: str) -> subprocess.CompletedProcess[str]:
+    def workflow_select(
+        self, event: str, sha: str, *, context: dict[str, str] | None = None, **overrides: str
+    ) -> subprocess.CompletedProcess[str]:
         self.output.unlink(missing_ok=True)
+        fields = {
+            "github.repository_id": "1275248129",
+            "github.event.repository.id": "1275248129",
+            "github.event.repository.default_branch": "main",
+            "github.event.action": "checks_requested" if event == "merge_group" else "opened",
+            "github.event.pull_request.base.repo.id": "1275248129" if event == "pull_request" else "",
+            "github.event.merge_group.head_sha": sha if event == "merge_group" else "",
+        }
+        if event in EVENT_BASE_FIELDS:
+            prefix = EVENT_BASE_FIELDS[event]
+            fields.update({f"{prefix}sha": self.base, f"{prefix}ref": EVENT_REFS[event]})
+        fields.update(context or {})
+        # Resolve the selector's actual YAML contexts. Support the old coalescing for regression replay.
+        mapped = {}
+        for key, expression in self.selector["env"].items():
+            names = expression.removeprefix("${{ ").removesuffix(" }}").split(" || ")
+            mapped[key] = next((fields[name] for name in names if fields.get(name)), "")
         return subprocess.run(  # noqa: S603 - Executes the checked-in workflow step against the fixture.
             ["bash", "-c", self.selector["run"]],  # noqa: S607
             cwd=self.root,
             env={
                 **os.environ,
-                "BASE_REF": EVENT_REFS.get(event, ""),
-                "BEFORE": self.base,
-                "DEFAULT_BRANCH": "main",
+                **mapped,
                 "GITHUB_EVENT_NAME": event,
                 "GITHUB_SHA": sha,
+                "GITHUB_RUN_ID": "123456",
+                "GITHUB_RUN_ATTEMPT": "1",
                 "GITHUB_OUTPUT": str(self.output),
                 "RUNNER_TEMP": str(self.root / ".git"),
                 **overrides,
@@ -113,18 +133,60 @@ class ValidationProfileTests(unittest.TestCase):
     def test_untrusted_or_unavailable_event_inputs_keep_full_validation(self) -> None:
         sha = self.set_ignore()
         for event, overrides in (
-            ("pull_request", {"BASE_REF": "development"}),
-            ("merge_group", {"BASE_REF": ""}),
+            ("pull_request", {"PR_BASE_REF": "development"}),
+            ("merge_group", {"MERGE_GROUP_BASE_REF": ""}),
             ("pull_request", {"DEFAULT_BRANCH": ""}),
-            ("pull_request", {"BEFORE": "1" * 40}),
+            ("pull_request", {"PR_BASE_SHA": "1" * 40}),
             ("merge_group", {"GITHUB_SHA": self.base}),
-            ("push", {"BASE_REF": "main"}),
-            ("workflow_dispatch", {"BASE_REF": "main"}),
+            ("push", {"PR_BASE_REF": "main"}),
+            ("workflow_dispatch", {"PR_BASE_REF": "main"}),
         ):
             with self.subTest(event=event, overrides=overrides):
                 result = self.workflow_select(event, sha, **overrides)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(self.output.read_text(), "profile=full\n")
+
+    def test_cosign_caller_uses_only_own_event_base_sha_and_ref(self) -> None:
+        path = ".github/actions/publish-image/action.yml"
+        original = b"""runs:
+  using: composite
+  steps:
+    - name: Install Cosign
+      uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      with:
+        cosign-release: v3.1.4
+"""
+        self.write(path, original)
+        self.base = self.commit()
+        self.write(path, original.replace(b"v3.1.4", b"v3.1.7"))
+        topic = self.commit()
+        preview = self.git("commit-tree", f"{topic}^{{tree}}", "-p", self.base, "-p", topic, "-m", "PR preview")
+        for event, tested in (("pull_request", preview), ("merge_group", topic)):
+            self.git("checkout", "--quiet", "--detach", tested)
+            own, other = (EVENT_BASE_FIELDS[event], next(v for k, v in EVENT_BASE_FIELDS.items() if k != event))
+            pr = {"github.event.pull_request.head.sha": topic} if event == "pull_request" else {}
+            scenarios = (
+                ("valid", {}, "cosign-release"),
+                ("crossed-sha", {own + "sha": "", other + "sha": self.base}, "full"),
+                ("crossed-ref", {own + "ref": "", other + "ref": EVENT_REFS[event]}, "full"),
+                ("missing", {own + "sha": "", own + "ref": ""}, "full"),
+                ("foreign-sha", {other + "sha": self.base}, "full"),
+                ("foreign-ref", {other + "ref": EVENT_REFS[event]}, "full"),
+                ("contradictory", {other + "sha": topic}, "full"),
+                ("stale", {own + "sha": topic}, "full"),
+            )
+            for label, fields, profile in scenarios:
+                with self.subTest(event=event, label=label):
+                    result = self.workflow_select(event, tested, context=pr | fields)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    lines = self.output.read_text().splitlines()
+                    self.assertEqual(lines[-1], f"profile={profile}")
+                    if profile == "full":
+                        self.assertEqual(lines, ["profile=full"])
+                    else:
+                        self.assertTrue(
+                            lines[0].startswith(f"consumer-binding=1275248129:{event}:{self.base}:{tested}:")
+                        )
 
     def test_shallow_history_retains_full_validation(self) -> None:
         sha = self.set_ignore()
@@ -218,7 +280,7 @@ class ValidationProfileTests(unittest.TestCase):
         candidate = self.set_ignore()
         for base in (self.base, no_planner):
             with self.subTest(base=base):
-                result = self.workflow_select("merge_group", candidate, BEFORE=base)
+                result = self.workflow_select("merge_group", candidate, MERGE_GROUP_BASE_SHA=base)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(self.output.read_text(), "profile=full\n")
 
@@ -246,6 +308,7 @@ class RequiredCITests(unittest.TestCase):
             "SMOKE_RESULT": "success",
             "HAS_PAYLOADS": "true",
             "PAYLOAD_RESULT": "success",
+            "COSIGN_RESULT": "skipped",
         }
         focused = {
             **full,
@@ -278,7 +341,7 @@ class RequiredCITests(unittest.TestCase):
     def assert_gate(self, aggregate: str, env: dict[str, str], *, succeeds: bool) -> None:
         result = subprocess.run(  # noqa: S603 - Runs the checked-in aggregate with synthetic job results.
             ["bash", "-c", aggregate],  # noqa: S607
-            env={**os.environ, **env},
+            env={**os.environ, "COSIGN_BINDING": "", "EXPECTED_BINDING": "", **env},
             capture_output=True,
             text=True,
             check=False,

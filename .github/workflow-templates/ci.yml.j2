@@ -27,6 +27,7 @@ jobs:
       contents: read
     outputs:
       profile: ${{ steps.validation-profile.outputs.profile }}
+      consumer-binding: ${{ steps.validation-profile.outputs.consumer-binding }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,21 +35,43 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           submodules: true
-      - name: Select validation and run focused ignore checks
+      - name: Select validation from the protected base
         id: validation-profile
         shell: bash
         env:
-          BASE_REF: ${{ github.event.merge_group.base_ref || github.event.pull_request.base.ref }}
-          BEFORE: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha || '' }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MERGE_GROUP_BASE_REF: ${{ github.event.merge_group.base_ref }}
+          MERGE_GROUP_BASE_SHA: ${{ github.event.merge_group.base_sha }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REPOSITORY_ID: ${{ github.repository_id }}
+          EVENT_REPOSITORY_ID: ${{ github.event.repository.id }}
+          EVENT_ACTION: ${{ github.event.action }}
+          PR_BASE_REPOSITORY_ID: ${{ github.event.pull_request.base.repo.id }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          MERGE_GROUP_HEAD: ${{ github.event.merge_group.head_sha }}
         run: |
           set -euo pipefail
 
           profile=full
+          BEFORE=""
+          BASE_REF=""
           protected_ref=""
           case "${GITHUB_EVENT_NAME}" in
-            pull_request) protected_ref="${DEFAULT_BRANCH}" ;;
-            merge_group) protected_ref="refs/heads/${DEFAULT_BRANCH}" ;;
+            pull_request)
+              if [[ -z "${MERGE_GROUP_BASE_SHA}${MERGE_GROUP_BASE_REF}" ]]; then
+                BEFORE="${PR_BASE_SHA}"
+                BASE_REF="${PR_BASE_REF}"
+                protected_ref="${DEFAULT_BRANCH}"
+              fi
+              ;;
+            merge_group)
+              if [[ -z "${PR_BASE_SHA}${PR_BASE_REF}" ]]; then
+                BEFORE="${MERGE_GROUP_BASE_SHA}"
+                BASE_REF="${MERGE_GROUP_BASE_REF}"
+                protected_ref="refs/heads/${DEFAULT_BRANCH}"
+              fi
+              ;;
           esac
           # Only the protected base can supply the planner. First adoption uses full validation.
           if [[ -n "${DEFAULT_BRANCH}" && -n "${protected_ref}" && "${BASE_REF}" == "${protected_ref}" &&
@@ -59,8 +82,19 @@ jobs:
             git --no-replace-objects show "${BEFORE}:scripts/ci_validation.py" > "${planner}"
             profile="$(python3 -I "${planner}" "${GITHUB_EVENT_NAME}" "${BEFORE}" "${GITHUB_SHA}")"
           fi
+          if [[ "${profile}" == cosign-release || "${profile}" == cosign-release:* ]]; then
+            qualification='cosign-release:v3.1.7:486746755:896918533:51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe:'
+            run_scope="1275248129:${GITHUB_EVENT_NAME}:${BEFORE}:${GITHUB_SHA}:${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:"
+            binding="${profile#"${qualification}"}"
+            if [[ "${profile}" == "${qualification}${run_scope}"* && "${binding#"${run_scope}"}" =~ ^[0-9a-f]{40}:[0-9a-f]{64}$ ]]; then
+              printf 'consumer-binding=%s\n' "${binding}" >> "${GITHUB_OUTPUT}"
+              profile=cosign-release
+            else
+              profile=full
+            fi
+          fi
           case "${profile}" in
-            full|root-ignore) ;;
+            full|root-ignore|cosign-release) ;;
             *) echo "Unknown validation profile: ${profile}." >&2; exit 1 ;;
           esac
           printf 'profile=%s\n' "${profile}" >> "${GITHUB_OUTPUT}"
@@ -69,18 +103,18 @@ jobs:
             printf 'Root ignore and whitespace checks passed for %s against %s.\n' "${GITHUB_SHA}" "${BEFORE}"
           fi
       - name: Install uv
-        if: steps.validation-profile.outputs.profile == 'full'
+        if: steps.validation-profile.outputs.profile != 'root-ignore'
         uses: ./.github/actions/setup-uv
         with:
           version: ${{ env.UV_VERSION }}
       - name: Validate GitHub workflow syntax
-        if: steps.validation-profile.outputs.profile == 'full'
+        if: steps.validation-profile.outputs.profile != 'root-ignore'
         uses: ./.github/actions/validate-workflows
         with:
           version: ${{ env.ACTIONLINT_VERSION }}
 
       - name: Validate repository
-        if: steps.validation-profile.outputs.profile == 'full'
+        if: steps.validation-profile.outputs.profile != 'root-ignore'
         shell: bash
         env:
           BEFORE: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha || '' }}
@@ -99,6 +133,105 @@ jobs:
             --json-output docs/image-catalogue.json --markdown-output docs/image-catalogue.md
           uv run --frozen --group docs --python "${PYTHON_VERSION}" python -m scripts.documentation \
             --output "${RUNNER_TEMP}/docs-preview"
+
+  cosign-release:
+    name: Qualify Cosign release without publishing
+    needs: validate
+    if: >-
+      (github.event_name == 'pull_request' || github.event_name == 'merge_group') &&
+      needs.validate.outputs.profile == 'cosign-release'
+    runs-on: <<( config.AMD64_RUNNER )>>
+    timeout-minutes: 10
+    permissions: {}
+    outputs:
+      binding: ${{ steps.cleanup.outputs.binding }}
+    steps:
+      - name: Verify the event binding and prepare disposable Cosign home
+        id: fixture
+        shell: bash
+        env:
+          BEFORE: ${{ (github.event_name == 'pull_request' && github.event.pull_request.base.sha) || (github.event_name == 'merge_group' && github.event.merge_group.base_sha) || '' }}
+          BASE_REF: ${{ (github.event_name == 'pull_request' && github.event.pull_request.base.ref) || (github.event_name == 'merge_group' && github.event.merge_group.base_ref) || '' }}
+          BINDING: ${{ needs.validate.outputs.consumer-binding }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "${RUNNER_OS}" == Linux && "${RUNNER_ARCH}" == X64 && "${RUNNER_ENVIRONMENT}" == github-hosted ]]
+          [[ ( "${GITHUB_EVENT_NAME}" == pull_request && "${BASE_REF}" == main ) ||
+             ( "${GITHUB_EVENT_NAME}" == merge_group && "${BASE_REF}" == refs/heads/main ) ]]
+          [[ "${GITHUB_REPOSITORY_ID}" == 1275248129 && "${BEFORE}" =~ ^[0-9a-f]{40}$ && "${GITHUB_SHA}" =~ ^[0-9a-f]{40}$ ]]
+          [[ "${GITHUB_RUN_ID}" =~ ^[1-9][0-9]*$ && "${GITHUB_RUN_ATTEMPT}" =~ ^[1-9][0-9]*$ ]]
+          run_scope="1275248129:${GITHUB_EVENT_NAME}:${BEFORE}:${GITHUB_SHA}:${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:"
+          [[ "${BINDING}" == "${run_scope}"* && "${BINDING#"${run_scope}"}" =~ ^[0-9a-f]{40}:[0-9a-f]{64}$ ]]
+          fixture="$(mktemp -d "${RUNNER_TEMP}/containers-cosign.XXXXXXXXXX")"
+          trap 'rm -rf -- "${fixture}"' EXIT
+          mkdir "${fixture}/bin" "${fixture}/tmp"
+          printf 'path=%s\n' "${fixture}" >> "${GITHUB_OUTPUT}"
+          trap - EXIT
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        env:
+          HOME: ${{ steps.fixture.outputs.path }}
+          TMPDIR: ${{ steps.fixture.outputs.path }}/tmp
+        with:
+          cosign-release: 'v3.1.7'
+          install-dir: ${{ steps.fixture.outputs.path }}/bin
+          use-sudo: 'false'
+          curl-retries: '0'
+      - name: Check binary identity, version and local blob verification
+        id: exercise
+        shell: bash
+        env:
+          FIXTURE: ${{ steps.fixture.outputs.path }}
+        run: |
+          set -euo pipefail
+          export PATH=/usr/bin:/bin
+          umask 077
+          [[ "${FIXTURE%/*}" == "${RUNNER_TEMP}" && "${FIXTURE##*/}" =~ ^containers-cosign\.[[:alnum:]]{10}$ ]]
+          [[ -d "${FIXTURE}" && ! -L "${FIXTURE}" ]]
+          cd "${FIXTURE}"
+          [[ -d bin && ! -L bin && -f bin/cosign && -x bin/cosign && ! -L bin/cosign ]]
+          digest=51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe
+          printf '%s  bin/cosign\n' "${digest}" | sha256sum --check
+          cosign() { env -i HOME="${FIXTURE}" TMPDIR="${FIXTURE}/tmp" PATH=/usr/bin:/bin COSIGN_PASSWORD='' "${FIXTURE}/bin/cosign" "$@"; }
+          version="$(cosign version)"
+          installed="$(awk '$1 == "GitVersion:" { if (NF != 2) exit 1; print $2 }' <<< "${version}")"
+          [[ "${installed}" == v3.1.7 ]]
+          printf 'Verified cosign-linux-amd64 %s, release 486746755, asset 896918533\n' "${installed}"
+
+          printf 'Cosign CI fixture\n' > blob
+          cosign generate-key-pair
+          cosign sign-blob --key cosign.key --bundle fixture.sigstore.json --use-signing-config=false --tlog-upload=false blob
+          verify() { cosign verify-blob --key cosign.pub --bundle fixture.sigstore.json --insecure-ignore-tlog=true blob; }
+          verify
+          printf 'Altered fixture\n' > blob
+          tampered=0
+          failure="$(verify 2>&1)" || tampered="$?"
+          if [[ "${tampered}" != 1 || "${failure}" != *'failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature'* ]]; then
+            echo 'Altered bytes did not produce the expected signature mismatch.' >&2
+            exit 1
+          fi
+          printf 'Altered fixture rejected with a signature mismatch.\n'
+          printf 'Cosign CI fixture\n' > blob
+          verify
+      - name: Remove and audit disposable Cosign state
+        id: cleanup
+        if: always() && steps.fixture.outputs.path != ''
+        shell: bash
+        env:
+          FIXTURE: ${{ steps.fixture.outputs.path }}
+          EXERCISE_OUTCOME: ${{ steps.exercise.outcome }}
+          BINDING: ${{ needs.validate.outputs.consumer-binding }}
+        run: |
+          set -euo pipefail
+          export PATH=/usr/bin:/bin
+          [[ "${FIXTURE%/*}" == "${RUNNER_TEMP}" && "${FIXTURE##*/}" =~ ^containers-cosign\.[[:alnum:]]{10}$ ]]
+          rm -rf -- "${FIXTURE}"
+          [[ ! -e "${FIXTURE}" && ! -L "${FIXTURE}" ]]
+          echo 'Disposable Cosign state removed.'
+          if [[ "${EXERCISE_OUTCOME}" == success ]]; then
+            printf 'binding=%s\n' "${BINDING}" >> "${GITHUB_OUTPUT}"
+          fi
 
   plan:
     name: Plan pull-request builds
@@ -227,6 +360,7 @@ jobs:
     if: ${{ always() }}
     needs:
       - validate
+      - cosign-release
       - plan
       - smoke-build
       - payloads
@@ -245,6 +379,11 @@ jobs:
           SMOKE_RESULT: ${{ needs.smoke-build.result }}
           VALIDATION_PROFILE: ${{ needs.validate.outputs.profile }}
           VALIDATE_RESULT: ${{ needs.validate.result }}
+          COSIGN_RESULT: ${{ needs.cosign-release.result }}
+          COSIGN_BINDING: ${{ needs.cosign-release.outputs.binding }}
+          EXPECTED_BINDING: ${{ needs.validate.outputs.consumer-binding }}
+          BEFORE: ${{ (github.event_name == 'pull_request' && github.event.pull_request.base.sha) || (github.event_name == 'merge_group' && github.event.merge_group.base_sha) || '' }}
+          BASE_REF: ${{ (github.event_name == 'pull_request' && github.event.pull_request.base.ref) || (github.event_name == 'merge_group' && github.event.merge_group.base_ref) || '' }}
         run: |
           set -euo pipefail
 
@@ -253,9 +392,9 @@ jobs:
             exit 1
           fi
           case "${VALIDATION_PROFILE}" in
-            root-ignore)
+            root-ignore|cosign-release)
               if [[ "${PLAN_RESULT}" != skipped || "${SMOKE_RESULT}" != skipped || "${PAYLOAD_RESULT}" != skipped ]]; then
-                echo "Unexpected planning or build result for root ignore validation." >&2
+                echo "Unexpected planning or build result for focused validation." >&2
                 exit 1
               fi
               ;;
@@ -275,4 +414,21 @@ jobs:
               ;;
             *) echo "Missing or unknown validation profile: ${VALIDATION_PROFILE}." >&2; exit 1 ;;
           esac
+          if [[ "${VALIDATION_PROFILE}" == cosign-release ]]; then
+            run_scope="1275248129:${GITHUB_EVENT_NAME}:${BEFORE}:${GITHUB_SHA}:${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:"
+            if [[ ! ( ( "${GITHUB_EVENT_NAME}" == pull_request && "${BASE_REF}" == main ) ||
+                      ( "${GITHUB_EVENT_NAME}" == merge_group && "${BASE_REF}" == refs/heads/main ) ) ||
+                  "${GITHUB_REPOSITORY_ID}" != 1275248129 || ! "${BEFORE}" =~ ^[0-9a-f]{40}$ ||
+                  ! "${GITHUB_SHA}" =~ ^[0-9a-f]{40}$ || ! "${GITHUB_RUN_ID}" =~ ^[1-9][0-9]*$ ||
+                  ! "${GITHUB_RUN_ATTEMPT}" =~ ^[1-9][0-9]*$ ||
+                  "${COSIGN_RESULT}" != success || "${EXPECTED_BINDING}" != "${run_scope}"* ||
+                  ! "${EXPECTED_BINDING#"${run_scope}"}" =~ ^[0-9a-f]{40}:[0-9a-f]{64}$ ||
+                  "${COSIGN_BINDING}" != "${EXPECTED_BINDING}" ]]; then
+              echo "The selected Cosign consumer did not succeed for the validated revision." >&2
+              exit 1
+            fi
+          elif [[ "${COSIGN_RESULT}" != skipped || -n "${COSIGN_BINDING}${EXPECTED_BINDING}" ]]; then
+            echo "Unexpected Cosign consumer result for ${VALIDATION_PROFILE}." >&2
+            exit 1
+          fi
           echo "Required repository checks passed."
