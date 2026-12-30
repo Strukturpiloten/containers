@@ -1,0 +1,11 @@
+ARG PYTHON_IMAGE=docker.io/library/python:3.14-slim-trixie@sha256:ac25e5afbfdb4a94ff99cc24b0345719210133144481480bcba6085efa36a341
+FROM ${PYTHON_IMAGE}
+ARG OCI_REVISION=""
+ARG OCI_VERSION=""
+LABEL org.opencontainers.image.source="https://github.com/Strukturpiloten/containers" \
+      org.opencontainers.image.revision="${OCI_REVISION}" \
+      org.opencontainers.image.version="${OCI_VERSION}"
+COPY images/hardware/nvidia-networking/provider.py /usr/lib/strukturbo/nvidia-provider.py
+RUN test -x /usr/bin/openssl && ldconfig -p | grep -Fq libstdc++.so.6
+ENTRYPOINT ["python3", "/usr/lib/strukturbo/nvidia-provider.py"]
+CMD ["assess"]
