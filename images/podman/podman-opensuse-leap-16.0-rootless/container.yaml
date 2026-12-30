@@ -27,7 +27,7 @@ build:
   runtimeBaseArg: DISTRO_IMAGE
   args:
     DISTRO_IMAGE:
-      value: registry.opensuse.org/opensuse/leap:16.0@sha256:19fd2a058fcf518d6a4d0a9d05b0391d7f37c04b6cadf3103838cd41c8c31f72
+      value: registry.opensuse.org/opensuse/leap:16.0@sha256:be705545865b63dbc111c46fa9a8c74f163db4566c30a50567933c0fc5e42529
       type: external-image
     HOME_DIR: {value: /home/podman, type: static}
     RUN_AS_USER: {value: podman, type: static}
