@@ -597,12 +597,22 @@ def _hardware(ctx: RuntimeContext, profile: dict[str, Any]) -> None:
         "admin": ("bash", "jq", "dig", "ip", "ss", "curl", "openssl", "tcpdump", "ssh"),
         "provisioning": ("kea-dhcp4", "kea-dhcp6", "nginx", "python3"),
         "lab-authority": ("unbound", "unbound-checkconf", "radvd", "python3"),
+        "fwupd": ("fwupdmgr", "python3"),
     }
     role = profile["role"]
     options = ("--read-only", "--network=none", "--cap-drop=all", "--security-opt=no-new-privileges")
+    if role == "fwupd":
+        ctx.run("fwupd provider entrypoint", "--help", options=options)
+        options = (*options, "--entrypoint", "/bin/sh")
     for tool in tools[role]:
-        ctx.run(f"hardware {role} tool {tool}", "sh", "-c", f"command -v {tool}", options=options)
-    ctx.run("recorded distribution packages", "test", "-s", "/usr/share/strukturbo/packages.txt", options=options)
+        if role == "fwupd":
+            ctx.run(f"hardware {role} tool {tool}", "-c", f"command -v {tool}", options=options)
+        else:
+            ctx.run(f"hardware {role} tool {tool}", "sh", "-c", f"command -v {tool}", options=options)
+    if role == "fwupd":
+        ctx.run("recorded distribution packages", "-c", "test -s /usr/share/strukturbo/packages.txt", options=options)
+    else:
+        ctx.run("recorded distribution packages", "test", "-s", "/usr/share/strukturbo/packages.txt", options=options)
     if role == "builder":
         expected = ctx.run("pinned mkosi package version", "mkosi", "--version", options=options)
         recorded = ctx.run("recorded mkosi version", "cat", "/usr/share/strukturbo/mkosi-version", options=options)
@@ -624,7 +634,7 @@ def _hardware(ctx: RuntimeContext, profile: dict[str, Any]) -> None:
             'assert p.returncode in (0, 1) and re.search(r"^Version: [0-9]+\\.[0-9]+", output, re.M)',
             options=options,
         )
-    else:
+    elif role == "admin":
         ctx.assert_equal(
             "admin default command",
             ctx.podman("inspect admin command", "image", "inspect", "--format", "{{json .Config.Cmd}}", ctx.image_ref),
