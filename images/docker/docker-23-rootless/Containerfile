@@ -17,7 +17,7 @@ RUN set -eux; \
     /usr/bin/curl --disable --version > /usr/share/strukturpiloten/docker/curl-version; \
     apk info -vv > /usr/share/strukturpiloten/docker/os-packages
 COPY --from=payload /payload/engine/ /usr/local/bin/
-COPY --from=payload /payload/rootless/ /usr/local/bin/
+COPY --from=payload --chown=0:0 /payload/rootless/ /usr/local/bin/
 COPY --from=payload /payload/provenance/ /usr/share/strukturpiloten/docker/
 COPY images/docker/upstream/start-rootless.sh /usr/local/bin/start-dockerd
 
@@ -51,6 +51,25 @@ ENV HOME=/home/docker \
     DOCKER_HOST=unix:///run/user/1000/docker.sock \
     DOCKERD_ROOTLESS_ROOTLESSKIT_NET=slirp4netns
 USER docker
+# Verify the installed helper and its path as the user that runs it.
+RUN set -eux; \
+    test "$(id -u):$(id -g)" = 1000:1000; \
+    for directory in / /usr /usr/local /usr/local/bin; do \
+        test ! -L "$directory"; \
+        test -d "$directory"; \
+        test -x "$directory"; \
+        test "$(stat -c '%u' "$directory")" = 0; \
+        mode="$(stat -c '%a' "$directory")"; \
+        test "$((0$mode & 0022))" -eq 0; \
+    done; \
+    helper=/usr/local/bin/rootlesskit; \
+    test ! -L "$helper"; \
+    test -f "$helper"; \
+    test -s "$helper"; \
+    test "$(stat -c '%u:%g' "$helper")" = 0:0; \
+    mode="$(stat -c '%a' "$helper")"; \
+    test "$((0$mode & 07022))" -eq 0; \
+    test -x "$helper"
 VOLUME ["/home/docker/.local/share/docker"]
 CMD ["/usr/local/bin/start-dockerd"]
 
