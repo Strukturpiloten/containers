@@ -7,7 +7,7 @@ build:
   - amd64
   - arm64
   args:
-    FEDORA_IMAGE: registry.fedoraproject.org/fedora-minimal:44@sha256:138e1ec891f6b057855372ba978154a4d3e134035c27aea3bea99241bb1e6b58
+    FEDORA_IMAGE: registry.fedoraproject.org/fedora-minimal:44@sha256:e84c6896f18cc45669e0d63423b076a36d8918a26827ed7220751f1dcd37ab98
     OCI_VERSION: 5.8.11
     PODMAN_COMMIT: 2fe8b50c2bfba110e8b9dfd28828d77c64973056
     PODMAN_REPOSITORY: https://github.com/podman-container-tools/podman.git
