@@ -36,13 +36,13 @@ build:
       value: 5.2.0
       type: static
     PHP_IMAGICK_VERSION:
-      value: 3.8.1
+      value: 3.8.2
       type: static
     PHP_REDIS_VERSION:
       value: 6.4.0
       type: static
     PHP_EXTENSION_INSTALLER_IMAGE:
-      value: ghcr.io/mlocati/install-php-extensions:0.14.2@sha256:1e6703646c99c67b957e2effec99478d77be5d7fc61efd4ac61c916d7bd5c0e2
+      value: ghcr.io/mlocati/install-php-extensions:0.14.3@sha256:1940fd9adb27098f7bae8d3073d42bceda1de7869707f5b5d67aab08c1bef90b
       type: external-image
     PODMAN_NEXTCLOUD_DATA_DIR_CONTAINER:
       value: /var/www/nextcloud
