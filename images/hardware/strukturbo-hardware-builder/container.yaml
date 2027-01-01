@@ -16,7 +16,7 @@ build:
   runtimeBaseArg: FEDORA_IMAGE
   args:
     FEDORA_IMAGE:
-      value: registry.fedoraproject.org/fedora:44@sha256:e1afb06c0420343a45578049df3082360d0b1ca5e31f320d4bef3a4697f76aca
+      value: registry.fedoraproject.org/fedora:44@sha256:0bcd9520960a6117fc458a2669c4ce40df328334edb48fa8d1b3e98510b2a24c
       type: external-image
     MKOSI_VERSION:
       value: '27.1'
